@@ -3,7 +3,10 @@
 #
 # Uso:
 #   Windows:  .\scripts\build-release-apk.ps1
-#   macOS:    ./scripts/build-release-apk.sh
+#   macOS:    ./scripts/build-release-apk.sh  (Gradle directo; ver script .sh)
+#
+# Windows: usa `flutter build apk --release`.
+# macOS: usa build-release-apk.sh (Gradle --no-daemon --max-workers=1).
 #
 # Versao: lida de pubspec.yaml (version: X.Y.Z+BUILD)
 

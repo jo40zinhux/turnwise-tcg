@@ -27,10 +27,12 @@ import {
   toRegistrationView,
 } from '../domain/mappers';
 import { PrismaService } from '../prisma/prisma.service';
+import { MercadoPagoCheckoutService } from '../mercadopago/mercadopago-checkout.service';
+import { MercadoPagoStoreService } from '../mercadopago/mercadopago-store.service';
 
 export type RegisterInput = {
   storeSlug: string;
-  eventSlug: string;
+  eventPublicId: string;
   fullName: string;
   email: string;
   phone?: string;
@@ -39,14 +41,19 @@ export type RegisterInput = {
   paymentChoice?: PaymentMethod;
   acceptedTerms: boolean;
   createPassword?: string;
+  showNamePublicly?: boolean;
 };
 
 @Injectable()
 export class RegistrationsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly mpCheckout: MercadoPagoCheckoutService,
+    private readonly mpStore: MercadoPagoStoreService,
+  ) {}
 
-  async getPublicEvent(storeSlug: string, eventSlug: string) {
-    const event = await this.findByPublicSlugs(storeSlug, eventSlug);
+  async getPublicEvent(storeSlug: string, eventPublicId: string) {
+    const event = await this.findByPublicRef(storeSlug, eventPublicId);
     if (!event || event.status === 'DRAFT') {
       throw new DomainError('Evento não encontrado.', 'NOT_FOUND', 404);
     }
@@ -55,6 +62,49 @@ export class RegistrationsService {
       await seatedCount(this.prisma, event.id),
       await waitlistCount(this.prisma, event.id),
     );
+  }
+
+  async getPublicParticipants(storeSlug: string, eventPublicId: string) {
+    const event = await this.findByPublicRef(storeSlug, eventPublicId);
+    if (!event || event.status === 'DRAFT') {
+      throw new DomainError('Evento não encontrado.', 'NOT_FOUND', 404);
+    }
+
+    const seated = await seatedCount(this.prisma, event.id);
+    const waitlist = await waitlistCount(this.prisma, event.id);
+
+    if (!event.showPublicParticipantList) {
+      return {
+        seatedCount: seated,
+        waitlistCount: waitlist,
+        visibleNames: [],
+        hiddenCount: seated,
+      };
+    }
+
+    const rows = await this.prisma.registration.findMany({
+      where: {
+        eventId: event.id,
+        status: {
+          in: [RegistrationStatus.REGISTERED, RegistrationStatus.CONFIRMED],
+        },
+      },
+      include: { user: true },
+      orderBy: { createdAt: 'asc' },
+    });
+
+    const visibleNames = rows
+      .filter((row) => row.showNamePublicly)
+      .map((row) => ({
+        displayName: row.user.displayName || row.user.fullName,
+      }));
+
+    return {
+      seatedCount: seated,
+      waitlistCount: waitlist,
+      visibleNames,
+      hiddenCount: rows.filter((row) => !row.showNamePublicly).length,
+    };
   }
 
   async register(input: RegisterInput, actor?: AuthUser) {
@@ -66,9 +116,9 @@ export class RegistrationsService {
     }
 
     return this.prisma.$transaction(async (tx) => {
-      const event = await this.findByPublicSlugs(
+      const event = await this.findByPublicRef(
         input.storeSlug,
-        input.eventSlug,
+        input.eventPublicId,
         tx,
       );
       if (!event) {
@@ -145,6 +195,7 @@ export class RegistrationsService {
           waitlistPosition: useWaitlist
             ? await nextWaitlistPosition(tx, event.id)
             : null,
+          showNamePublicly: Boolean(input.showNamePublicly),
           guestAccessToken: `tok_${randomUUID()}`,
         },
       });
@@ -312,7 +363,11 @@ export class RegistrationsService {
   async startCheckout(registrationId: string, actor: AuthUser) {
     const row = await this.prisma.registration.findUnique({
       where: { id: registrationId },
-      include: { payment: true },
+      include: {
+        payment: true,
+        user: true,
+        event: { include: { store: true } },
+      },
     });
     if (!row || row.userId !== actor.id) {
       throw new DomainError('Inscrição não encontrada.', 'NOT_FOUND', 404);
@@ -329,13 +384,40 @@ export class RegistrationsService {
     if (row.payment.status === PaymentStatus.APPROVED) {
       throw new DomainError('Pagamento já aprovado.', 'CHECKOUT_FAILED');
     }
+
+    const store = row.event.store;
+    const frontendOrigin =
+      process.env.FRONTEND_ORIGIN ?? 'http://localhost:4200';
+    const apiPublicUrl =
+      process.env.API_PUBLIC_URL ?? 'http://localhost:3000/api';
+
+    let initPoint = `/payments/checkout/${row.payment.id}`;
+    let preferenceId = `pref_${row.payment.id}`;
+
+    if (store.mpAccessToken) {
+      const accessToken = await this.mpStore.resolveAccessToken(store);
+      const preference = await this.mpCheckout.createPreference({
+        accessToken,
+        title: row.event.name,
+        amountCents: row.payment.amountCents,
+        externalReference: registrationId,
+        payerEmail: row.user.email,
+        notificationUrl: `${apiPublicUrl}/mercadopago/webhooks`,
+        successUrl: `${frontendOrigin}/payments/return/${row.payment.id}`,
+        failureUrl: `${frontendOrigin}/payments/return/${row.payment.id}?status=failed`,
+        pendingUrl: `${frontendOrigin}/payments/return/${row.payment.id}?status=pending`,
+      });
+      initPoint = preference.initPoint;
+      preferenceId = preference.id;
+    }
+
     return this.prisma.payment.update({
       where: { id: row.payment.id },
       data: {
         status: PaymentStatus.PENDING,
-        preferenceId: `pref_${row.payment.id}`,
+        preferenceId,
         externalReference: registrationId,
-        initPoint: `/payments/checkout/${row.payment.id}`,
+        initPoint,
       },
     });
   }
@@ -412,16 +494,21 @@ export class RegistrationsService {
     });
   }
 
-  private async findByPublicSlugs(
+  private async findByPublicRef(
     storeSlug: string,
-    eventSlug: string,
+    eventPublicId: string,
     db: Prisma.TransactionClient | PrismaService = this.prisma,
   ) {
+    const base = { store: { slug: storeSlug } };
+    const byPublicId = await db.event.findFirst({
+      where: { publicId: eventPublicId, ...base },
+      include: { store: true, game: true },
+    });
+    if (byPublicId) {
+      return byPublicId;
+    }
     return db.event.findFirst({
-      where: {
-        slug: eventSlug,
-        store: { slug: storeSlug },
-      },
+      where: { slug: eventPublicId, ...base },
       include: { store: true, game: true },
     });
   }

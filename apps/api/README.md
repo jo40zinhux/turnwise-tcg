@@ -12,7 +12,7 @@ O caminho padrão em **Windows, macOS e Linux** é o mesmo: **Docker Desktop + P
 - Docker Desktop (inclui `docker compose`)
 - npm
 
-Não instale Postgres nativo se for usar o Compose — os dois brigam na porta `5432`.
+O Compose expõe o Postgres na porta **`5433`** no host (container continua na `5432` interna), para não conflitar com Postgres nativo — comum no macOS via Homebrew na `5432`.
 
 ## 1. Instalar Docker
 
@@ -93,7 +93,7 @@ No container a API usa `DATABASE_URL` com host `postgres` (nome do serviço), n�
 npx prisma db seed
 ```
 
-Rode o seed **no host** (com `.env` apontando para `localhost:5432`) ou:
+Rode o seed **no host** (com `.env` apontando para `localhost:5433`) ou:
 
 ```bash
 docker compose exec api npx prisma db seed
@@ -113,9 +113,25 @@ Sobe um Postgres embutido na porta 5432. Não use junto com `docker compose`.
 
 ## Contas seed (invite-only)
 
-- `loja@nexus.demo` / `demo1234` — Arena Nexus
-- `loja@dragao.demo` / `demo1234` — Dragão de Aço
+- `admin@arena-nexus.demo` / `demo1234` — Arena Nexus
+- `admin@dragao-de-aco.demo` / `demo1234` — Dragão de Aço
+- `admin@taverna-turno-extra.demo` / `demo1234` — Taverna Turno Extra
+- `admin@ehpow-nerd.demo` / `demo1234` — Ehpow Nerd
 - `ana@player.demo` / `demo1234` — jogadora
+
+Adicionar loja sem resetar o seed completo:
+
+```bash
+cd apps/api
+npm run store:add -- --list
+npm run store:add -- \
+  --name "Minha Loja" \
+  --slug minha-loja \
+  --city "São Leopoldo" \
+  --state RS \
+  --address "Rua Exemplo, 100" \
+  --phone "(51) 99999-9999"
+```
 
 Eventos públicos:
 

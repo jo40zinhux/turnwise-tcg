@@ -1,0 +1,331 @@
+{
+  "gameId": "magic",
+  "formatId": "standard",
+  "locale": "pt",
+  "version": 3,
+  "sections": [
+    {
+      "id": "intro",
+      "title": "O que é Magic: The Gathering?",
+      "icon": "info_outline",
+      "order": 0,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Magic: The Gathering é um jogo de cartas onde você usa terrenos para gerar mana, conjura mágicas e usa criaturas para atacar e bloquear. No Standard, cada jogador começa com 20 pontos de vida e um baralho de pelo menos 60 cartas."
+        },
+        {
+          "type": "tip",
+          "content": "Para começar rápido: compre 7 cartas, decida quem joga primeiro e lembre que quem começa não compra carta no primeiro turno."
+        }
+      ]
+    },
+    {
+      "id": "win_conditions",
+      "title": "Como vencer",
+      "icon": "emoji_events_outlined",
+      "order": 1,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "As formas mais comuns de vencer (ou fazer o oponente perder) são:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Reduzir a vida do oponente de 20 para 0 ou menos",
+            "O oponente tentar comprar uma carta no início do turno com o grimório vazio",
+            "Algumas cartas criam condições especiais de vitória ou derrota (ex.: 10 contadores de veneno)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standard_format",
+      "title": "Formato Standard",
+      "icon": "style",
+      "order": 2,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Standard é um formato construído: você monta o deck antes da partida usando coleções recentes permitidas no formato."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Deck principal com no mínimo 60 cartas",
+            "Até 4 cópias de cada carta com o mesmo nome, exceto terrenos básicos (sem limite)",
+            "Sideboard de até 15 cartas para partidas melhor de três",
+            "A lista de coleções válidas muda com a rotação do Standard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how_match_works",
+      "title": "Como funciona uma partida?",
+      "icon": "sports_esports",
+      "order": 3,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Antes do primeiro turno, vocês preparam o jogo nesta ordem:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Decidam quem joga primeiro (moeda, dados, etc.)",
+            "Embaralhem os baralhos — cada grimório vira a biblioteca do jogador",
+            "Compre 7 cartas cada",
+            "Se quiser, façam mulligan: embaralhe a mão de volta, compre 7 de novo e coloque cartas no fundo da biblioteca (1 por mulligan feito)",
+            "Comecem com 20 pontos de vida e alternem turnos no sentido horário"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Pense em Magic como troca de recursos: cartas na mão, mana disponível, criaturas em campo e pontos de vida."
+        }
+      ]
+    },
+    {
+      "id": "card_types",
+      "title": "Tipos de cartas",
+      "icon": "style",
+      "order": 4,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "No Standard, estes são os tipos que você mais vai ver:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Terreno — é jogado (não conjurado); normalmente gera mana",
+            "Criatura — permanente que pode atacar e bloquear",
+            "Mágica — conjurada na fase principal com a Pilha vazia; resolve e vai para o cemitério",
+            "Instantânea — pode ser conjurada quando você tem prioridade, inclusive no turno do oponente",
+            "Artefato — permanente, muitas vezes incolor",
+            "Encantamento — permanente com efeito contínuo",
+            "Planeswalker — permanente com habilidades de lealdade",
+            "Batalha — permanente que pode ser atacada em sets que usam esse tipo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turn_structure",
+      "title": "Fases do turno",
+      "icon": "refresh",
+      "order": 5,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Todo turno tem 5 fases, nesta ordem. Memorize a espinha dorsal — o resto vem com a prática:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "1) Início — Desvirar (sem prioridade) → Manutenção → Compra",
+            "2) Fase Principal Pré-Combate — jogue terreno, conjure mágicas, ative habilidades",
+            "3) Combate — início do combate → declarar atacantes → declarar bloqueadores → dano de combate → fim do combate",
+            "4) Fase Principal Pós-Combate — mesmas ações da fase principal 1",
+            "5) Final — passo Final → passo de Limpeza (descarte até 7 cartas na mão)"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Em partidas de dois jogadores, quem joga primeiro pula a compra do primeiro turno (passo de Compra). Só o passo Desvirar não dá prioridade."
+        }
+      ]
+    },
+    {
+      "id": "sample_turn",
+      "title": "Como é um turno típico?",
+      "icon": "play_circle_outline",
+      "order": 6,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Desvire suas permanentes (automático)",
+            "Resolva efeitos de manutenção, se existirem",
+            "Compre 1 carta (exceto quem começou no turno 1)",
+            "Jogue 1 terreno, se tiver e a Pilha estiver vazia",
+            "Conjure criaturas, mágicas ou outras permanentes",
+            "Ataque com criaturas que já podem atacar",
+            "Use a segunda fase principal para jogar mais cartas",
+            "Passe o turno — descarte até 7 cartas na Limpeza, se necessário"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Na primeira partida, foque em jogar terreno todo turno, usar bem a mana e atacar quando for seguro."
+        }
+      ]
+    },
+    {
+      "id": "stack_priority",
+      "title": "Pilha e prioridade",
+      "icon": "layers_outlined",
+      "order": 7,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "A Pilha é onde mágicas e habilidades esperam para resolver. Prioridade é a chance de agir ou responder antes que algo resolva."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Conjurar uma mágica ou ativar uma habilidade coloca o efeito na Pilha",
+            "Com prioridade, o oponente pode responder com instantâneas ou habilidades",
+            "A última coisa colocada na Pilha resolve primeiro (LIFO)",
+            "Mágicas não-instantâneas só podem ser conjuradas na sua fase principal com a Pilha vazia",
+            "Instantâneas podem ser conjuradas quando você tem prioridade"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Terrenos não usam a Pilha: jogar um terreno simplesmente acontece se for permitido — ninguém pode responder."
+        }
+      ]
+    },
+    {
+      "id": "combat",
+      "title": "Combate",
+      "icon": "sports_mma",
+      "order": 8,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Na fase de Combate, o jogador ativo é o atacante. Criaturas podem atacar jogadores, planeswalkers ou batalhas."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Declare quais criaturas atacam",
+            "O defensor escolhe quais criaturas bloqueiam",
+            "Criaturas bloqueadas causam dano de combate às bloqueadoras, não ao jogador",
+            "Criaturas não bloqueadas causam dano de combate ao alvo atacado",
+            "Dano fica marcado nas criaturas; se o dano total ≥ resistência, a criatura é destruída"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Criaturas recém-conjuradas normalmente não podem atacar no mesmo turno (summoning sickness), mas podem bloquear no turno do oponente. Ímpeto ignora essa restrição."
+        }
+      ]
+    },
+    {
+      "id": "key_concepts",
+      "title": "Conceitos importantes",
+      "icon": "lightbulb_outline",
+      "order": 9,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Mana — recurso usado para pagar mágicas e habilidades; a reserva de mana esvazia no fim de cada passo/fase",
+            "Virar (Tap) / Desvirar (Untap) — girar a carta para indicar que foi usada ou está pronta",
+            "Permanente — carta que fica no campo de batalha (criatura, terreno, artefato, etc.)",
+            "Summoning sickness — criatura nova não ataca nem usa habilidades com {T} no turno em que entrou",
+            "Grimório / Biblioteca — seu deck; Cemitério — descarte; Exílio — zona fora do jogo",
+            "Tamanho máximo da mão — 7 cartas; descarte o excesso no passo de Limpeza"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "common_mistakes",
+      "title": "Erros comuns",
+      "icon": "warning_amber_rounded",
+      "order": 10,
+      "contentBlocks": [
+        {
+          "type": "warning",
+          "content": "Só 1 terreno por turno, e apenas na sua fase principal com a Pilha vazia."
+        },
+        {
+          "type": "warning",
+          "content": "Criaturas que entraram em campo neste turno não podem atacar nem usar habilidades com {T}, exceto se tiverem Ímpeto."
+        },
+        {
+          "type": "warning",
+          "content": "Criaturas, artefatos, encantamentos, planeswalkers e mágicas só podem ser conjurados na sua fase principal com a Pilha vazia."
+        },
+        {
+          "type": "warning",
+          "content": "Instantâneas podem ser conjuradas no turno do oponente, mas somente quando você tem prioridade."
+        },
+        {
+          "type": "warning",
+          "content": "Quem começa em partida de dois jogadores não compra carta no primeiro turno."
+        },
+        {
+          "type": "warning",
+          "content": "No passo Desvirar, ninguém recebe prioridade — não dá para conjurar ou ativar habilidades nesse momento."
+        }
+      ]
+    },
+    {
+      "id": "first_game_tips",
+      "title": "Dicas para sua primeira partida",
+      "icon": "school",
+      "order": 11,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Decore só 5 fases: Início → Principal 1 → Combate → Principal 2 → Final",
+            "Jogue terreno todo turno que puder — mana é o motor do jogo",
+            "Leia o custo de mana das cartas antes de tentar conjurá-las",
+            "Ataque quando tiver vantagem; bloqueie para proteger sua vida",
+            "Fale cada fase em voz alta para não pular a Limpeza nem a compra"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Meta inicial: terminar uma partida inteira sem se perder nas fases. Isso já é vitória para um iniciante."
+        }
+      ]
+    },
+    {
+      "id": "glossary",
+      "title": "Glossário",
+      "icon": "menu_book_outlined",
+      "order": 12,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Mana — recurso produzido principalmente por terrenos",
+            "Virar / Tap — girar a carta 90° para indicar uso",
+            "Desvirar / Untap — devolver a carta à posição pronta",
+            "Pilha / Stack — fila onde mágicas e habilidades aguardam resolução",
+            "Prioridade — direito de agir ou responder antes de algo resolver",
+            "Grimório / Biblioteca — seu deck",
+            "Cemitério — pilha de descarte",
+            "Exílio — zona separada para cartas removidas do jogo",
+            "Ímpeto / Haste — habilidade que ignora summoning sickness",
+            "Mulligan — trocar a mão inicial embaralhando e comprando de novo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expected_result",
+      "title": "Resultado esperado",
+      "icon": "flag_outlined",
+      "order": 13,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Depois deste guia, você deve entender a estrutura básica de uma partida Standard em poucos minutos: preparar o jogo, seguir as 5 fases do turno, jogar terrenos, conjurar mágicas, combater, usar a Pilha e vencer reduzindo a vida do oponente."
+        },
+        {
+          "type": "tip",
+          "content": "Você ainda vai precisar ler as cartas — mas já consegue acompanhar uma partida real sem se perder nas fases do turno."
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,9 @@
 # TurnWise TCG — Documentação de Funcionalidades do Produto
 
-**Versão:** 1.0  
+**Versão:** 1.1  
 **Público:** produto, design, QA, stakeholders e desenvolvimento  
-**Complemento técnico:** [`arquitetura-tecnica.md`](arquitetura-tecnica.md)
+**Complemento técnico:** [`arquitetura-tecnica.md`](arquitetura-tecnica.md)  
+**Revisão de engenharia:** [`engineering-review-and-changelog.md`](engineering-review-and-changelog.md)
 
 ---
 
@@ -16,6 +17,7 @@
 6. [Onboarding](#6-onboarding)
 7. [Home — painel principal](#7-home--painel-principal)
 8. [Catálogo de jogos](#8-catálogo-de-jogos)
+8.5. [Centro de Aprendizagem (Learn Hub)](#85-centro-de-aprendizagem-learn-hub)
 9. [Experiência de partida](#9-experiência-de-partida)
 10. [Funcionalidades por TCG](#10-funcionalidades-por-tcg)
 11. [Cronómetro e modos de tempo](#11-cronómetro-e-modos-de-tempo)
@@ -96,7 +98,7 @@ O TurnWise **não substitui** um árbitro oficial de torneio nem valida o estado
           │
           ▼
     ┌─────────────┐     Definições
-    │   PARTIDA   │◄──── (logout, hápticos)
+    │   PARTIDA   │◄──── (logout, hápticos, sons*)
     │  por gameId │
     └──────┬──────┘
            │ encerrar
@@ -104,6 +106,10 @@ O TurnWise **não substitui** um árbitro oficial de torneio nem valida o estado
     ┌─────────────┐
     │   Resumo    │  → volta à Home
     └─────────────┘
+
+    *Sons: toggle activo na UI; reprodução ainda não implementada (v1.1)
+
+    Learn Hub (/home/learn/:gameId) — guia por TCG antes da partida
 ```
 
 **Rotas principais (navegação):**
@@ -117,6 +123,7 @@ O TurnWise **não substitui** um árbitro oficial de torneio nem valida o estado
 | Conquistas | Atalho no Home ou Stats |
 | Definições | Ícone ⚙️ na AppBar do Home |
 | Resumo da partida | Ao encerrar uma partida |
+| Learn Hub (guia do jogo) | Prompt ao tocar num jogo (1.ª vez) ou FAB no ecrã de aprendizagem |
 
 ---
 
@@ -132,9 +139,10 @@ O TurnWise **não substitui** um árbitro oficial de torneio nem valida o estado
 ### 4.2 Iniciar uma partida
 
 1. No Home, toca num jogo (carousel, recentes ou lista completa).  
-2. Se for partida nova: escolhe **perfil de timer** (Casual, BO1, BO3, Round).  
-3. Na partida: define **quem joga primeiro** (moeda) — obrigatório na primeira vez.  
-4. Joga a partida física usando a app como guia.
+2. Se for a **primeira vez** nesse TCG: folha **“Queres aprender primeiro?”** — Aprender ou Ir para partida.  
+3. Se for partida nova: escolhe **perfil de timer** (Casual, BO1, BO3, Round).  
+4. Na partida: define **quem joga primeiro** (moeda) — obrigatório na primeira vez.  
+5. Joga a partida física usando a app como guia.
 
 ### 4.3 Durante a partida
 
@@ -252,6 +260,38 @@ Se há sessão activa guardada:
 
 ---
 
+## 8.5 Centro de Aprendizagem (Learn Hub)
+
+Guia introdutório **por TCG**, carregado de `assets/learn/{gameId}.json` — offline, sem rede.
+
+### Quando aparece
+
+| Momento | Comportamento |
+|---------|---------------|
+| **1.ª vez num jogo** | Folha com opções: **Aprender primeiro** ou **Ir para partida** |
+| **Long-press no Home** | Abre o Learn Hub a qualquer momento (cards recentes / catálogo) |
+| **Durante a partida** | Ícone ? na AppBar abre folha de regras básicas |
+| **Skip explícito** | Não volta a mostrar o prompt para esse jogo |
+| **Dismiss sem escolha** | Prompt pode reaparecer; não navega para partida |
+
+### Ecrã Learn Hub (`/home/learn/:gameId`)
+
+- Secções ordenadas (intro, turno, combate, erros comuns, etc.).  
+- Blocos de conteúdo: texto, dicas, listas, passos.  
+- **FAB “Iniciar partida”** no fim — marca progresso e abre a partida.  
+- Progresso local por jogo (prompt visto, skip, versão do conteúdo).
+
+### Jogos com conteúdo bundled (v1.1)
+
+Pokémon, Magic, Yu-Gi-Oh!, Lorcana, One Piece, Flesh and Blood, Riftbound.
+
+### O que o Learn Hub **não** faz
+
+- Não substitui o rulebook oficial.  
+- Não valida jogadas em tempo real — isso é função da **partida**.
+
+---
+
 ## 9. Experiência de partida
 
 A partida é o **núcleo do produto**. Combina guia de turno, registo de acções e assistência de regras.
@@ -273,6 +313,7 @@ O setup da moeda é **universal** (todos os TCGs): a ordem de turnos activa lemb
 | **Cronómetro** | Tempo decorrido ou countdown; alertas visuais/hápticos |
 | **Progresso de fases** | Fase actual + título (ex.: “Draw Phase”) |
 | **Contexto de turno** | Número do turno, quem jogou primeiro, botão **Alterar** |
+| **Life tracker** | Contadores de prémios/vida configuráveis por jogo (ex.: LP, Prize cards) |
 | **Turno do oponente** | Após “Terminar turno”, mostra estado + **Oponente terminou** |
 | **Barra de recursos** | Só em jogos que usam DON!!, AP ou Energy (ver secção 10) |
 | **Painel de tabuleiro** | Slots com flags por jogo (ver secção 9.5) |
@@ -325,9 +366,21 @@ O setup da moeda é **universal** (todos os TCGs): a ordem de turnos activa lemb
 #### Feedback imediato
 
 - **Snackbars** de sucesso, erro ou informação após cada acção ou bloqueio.  
-- **Hápticos** configuráveis (Definições).
+- **Hápticos** configuráveis (Definições) — activos por defeito.  
+- **Sons** configuráveis (Definições) — 8 SFX via `MatchFeedbackService`; placeholders em `assets/sounds/` (substituir por assets finais).
 
-### 9.5 Tabuleiro (tracker simplificado)
+### 9.5 Life tracker (prémios / vida)
+
+Contadores declarativos em `metadata.lifeTracker` de cada jogo.
+
+| Funcionalidade | Descrição |
+|----------------|-----------|
+| Barra compacta | No header da partida, quando o jogo define contadores |
+| Ajuste rápido | Toque nos contadores para abrir sheet de incremento/decremento |
+| Presets iniciais | Alguns jogos oferecem valores de partida (ex.: formato de prémios) no setup |
+| Persistência | Estado de vida incluído na sessão activa |
+
+### 9.6 Tabuleiro (tracker simplificado)
 
 **Objectivo:** representar o mínimo do tabuleiro necessário para regras com “alvo” (evoluir, challenge, posição de ataque, etc.).
 
@@ -340,7 +393,7 @@ O setup da moeda é **universal** (todos os TCGs): a ordem de turnos activa lemb
 
 **Flesh and Blood:** slots existem para referência; mensagem explica que o jogo usa **Action Points**, não estados no tabuleiro.
 
-### 9.6 Avançar fase e terminar turno
+### 9.7 Avançar fase e terminar turno
 
 | Botão | Quando |
 |-------|--------|
@@ -355,14 +408,14 @@ Ao terminar o turno:
 - Recursos podem resetar conforme regras (ex.: DON no novo turno).  
 - Entra em **turno do oponente** até o jogador confirmar que o oponente acabou.
 
-### 9.7 Menu da partida (⋮)
+### 9.8 Menu da partida (⋮)
 
 | Opção | Função |
 |-------|--------|
-| **Quem joga primeiro** | Reabre sheet da moeda (corrige erro) |
+| **Quem joga primeiro** | Reabre sheet da moeda (modo **Ajustar turno** — não reseta contadores de vida) |
 | **Encerrar partida** | Diálogo de resultado → resumo → histórico |
 
-### 9.8 Persistência automática
+### 9.9 Persistência automática
 
 - A partida **grava-se sozinha** no dispositivo (debounce ~400 ms).  
 - Fechar a app não apaga o progresso se não encerrar explicitamente.
@@ -540,7 +593,7 @@ Calculadas **a partir do histórico local** — não há servidor de analytics d
 | Opção | Efeito |
 |-------|--------|
 | **Vibração háptica** | Liga/desliga feedback tátil (acções, fases, timer, conquistas) |
-| **Sons** | Preparado na UI; marcado como “em breve” |
+| **Sons** | Liga/desliga efeitos sonoros (acções, fases, timer, conquistas) |
 | **Sair da conta** | Logout com confirmação |
 
 ---
@@ -550,6 +603,7 @@ Calculadas **a partir do histórico local** — não há servidor de analytics d
 ### O que funciona offline
 
 - Iniciar e jogar partidas (regras em assets).  
+- Consultar **Learn Hub** (conteúdo em `assets/learn/`).  
 - Guardar sessão activa e histórico local.  
 - Ver estatísticas e conquistas já no dispositivo.
 
@@ -573,7 +627,7 @@ Calculadas **a partir do histórico local** — não há servidor de analytics d
 
 | Promessa | Como se manifesta |
 |----------|-------------------|
-| Ajudar a não esquecer o fluxo do turno | Fases, CTA, coach tips |
+| Ajudar a não esquecer o fluxo do turno | Fases, CTA, coach tips, Learn Hub |
 | Registar o que já fizeste | Chips, contadores, undo |
 | Aplicar regras simples e repetíveis | Limites por turno, primeiro turno, recursos |
 | Ser honesto sobre limites | Banner tracker, badge ℹ️, long-press com regra completa |

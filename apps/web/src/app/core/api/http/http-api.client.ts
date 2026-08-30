@@ -13,6 +13,7 @@ import {
   ParticipantRow,
   Payment,
   PublicEventView,
+  PublicParticipantsView,
   RegisterInput,
   RegistrationView,
   Session,
@@ -52,12 +53,18 @@ export class HttpApiClient implements ApiClient {
   listGames(): Promise<Game[]> {
     return this.get('/games');
   }
-  getPublicEvent(storeSlug: string, eventSlug: string): Promise<PublicEventView> {
-    return this.get(`/events/${storeSlug}/${eventSlug}`);
+  getPublicEvent(storeSlug: string, eventPublicId: string): Promise<PublicEventView> {
+    return this.get(`/events/${storeSlug}/${eventPublicId}`);
+  }
+  getPublicParticipants(
+    storeSlug: string,
+    eventPublicId: string,
+  ): Promise<PublicParticipantsView> {
+    return this.get(`/events/${storeSlug}/${eventPublicId}/participants`);
   }
   register(input: RegisterInput): Promise<RegistrationView> {
     return this.post(
-      `/events/${input.storeSlug}/${input.eventSlug}/registrations`,
+      `/events/${input.storeSlug}/${input.eventPublicId}/registrations`,
       input,
     );
   }
@@ -94,6 +101,12 @@ export class HttpApiClient implements ApiClient {
   }
   getStore(): Promise<Store> {
     return this.get('/store');
+  }
+  getMercadoPagoConnectUrl(): Promise<{ authUrl: string; state: string }> {
+    return this.get('/store/mercadopago/connect-url');
+  }
+  disconnectMercadoPago(): Promise<{ ok: boolean }> {
+    return this.post('/store/mercadopago/disconnect', {});
   }
   getDashboard(): Promise<StoreDashboardView> {
     return this.get('/store/dashboard');

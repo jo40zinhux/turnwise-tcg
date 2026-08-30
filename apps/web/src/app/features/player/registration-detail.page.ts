@@ -88,7 +88,11 @@ export class RegistrationDetailPageComponent {
     try {
       const payment = await this.payments.startCheckout(data.registration.id);
       if (payment.initPoint) {
-        await this.router.navigateByUrl(payment.initPoint);
+        if (/^https?:\/\//i.test(payment.initPoint)) {
+          window.location.href = payment.initPoint;
+        } else {
+          await this.router.navigateByUrl(payment.initPoint);
+        }
       }
     } catch (err) {
       this.error.set(err instanceof ApiError ? err.message : 'Não foi possível iniciar o pagamento.');

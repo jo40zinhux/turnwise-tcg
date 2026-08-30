@@ -1,0 +1,231 @@
+{
+  "gameId": "flesh_and_blood",
+  "locale": "pt",
+  "version": 2,
+  "sections": [
+    {
+      "id": "intro",
+      "title": "O que é Flesh and Blood?",
+      "icon": "info_outline",
+      "order": 0,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Flesh and Blood é um TCG onde cada jogador controla um herói com uma classe, armas, equipamentos e um baralho. O objetivo é reduzir os pontos de vida do herói adversário a zero."
+        },
+        {
+          "type": "tip",
+          "content": "Você não compra no início do seu turno. No fim do seu turno, você normalmente coloca a mão no fundo do baralho e compra cartas até o Intelecto do seu herói."
+        }
+      ]
+    },
+    {
+      "id": "win_conditions",
+      "title": "Como vencer",
+      "icon": "emoji_events_outlined",
+      "order": 1,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Reduzir os pontos de vida do herói adversário a zero",
+            "O oponente não conseguir cumprir um efeito obrigatório de compra com o baralho vazio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turn_structure",
+      "title": "Fases do turno",
+      "icon": "refresh",
+      "order": 2,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Início do Turno — ativar efeitos de início de turno",
+            "Fase de Ação — jogar ações, atacar com armas, ativar habilidades e resolver ataques",
+            "Fim do Turno — opcionalmente colocar 1 carta no Arsenal se ele estiver vazio, devolver cartas restantes da mão ao fundo do baralho e comprar até o Intelecto"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "A defesa acontece dentro de um ataque, não como uma fase separada. Quando o oponente ataca, você decide quais cartas e equipamentos vai usar para bloquear."
+        }
+      ]
+    },
+    {
+      "id": "typical_turn",
+      "title": "Como é um turno típico?",
+      "icon": "refresh",
+      "order": 3,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Você começa com 1 ponto de ação",
+            "Escolhe uma ação: jogar uma carta de ação, atacar com uma arma ou ativar uma habilidade",
+            "Se atacar, o oponente pode defender com cartas da mão e equipamentos",
+            "Depois do bloqueio, jogadores podem usar reações de ataque e defesa",
+            "O dano é resolvido",
+            "Se a ação tiver Go Again, você ganha outro ponto de ação e pode continuar jogando"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Para começar, pense assim: uma ação por turno, a menos que uma carta ou arma te dê Go Again."
+        }
+      ]
+    },
+    {
+      "id": "card_types",
+      "title": "Tipos de cartas",
+      "icon": "style",
+      "order": 4,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Hero — define sua vida inicial, Intelecto, classe e habilidade",
+            "Action — carta jogada na sua Fase de Ação",
+            "Attack Action — ação que cria um ataque",
+            "Attack Reaction — jogada durante um ataque para aumentar ou modificar o ataque",
+            "Defense Reaction — jogada durante um ataque para aumentar a defesa",
+            "Instant — pode ser jogada em janelas específicas, inclusive no turno do oponente",
+            "Equipment — cartas que começam em jogo equipadas no herói"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weapon",
+      "title": "Weapon",
+      "icon": "sports_mma",
+      "order": 5,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Weapons são armas que começam em jogo ao lado do seu herói. Elas não ficam no baralho e normalmente podem ser usadas para atacar pagando um custo."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "A arma é escolhida antes da partida junto com seu herói",
+            "Atacar com a arma normalmente usa seu ponto de ação",
+            "Algumas armas têm Go Again ou efeitos próprios",
+            "Armas ajudam quando sua mão não tem uma boa carta de ataque"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment",
+      "title": "Equipamentos",
+      "icon": "shield_rounded",
+      "order": 6,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Equipamentos são cartas que começam em jogo no seu herói, como cabeça, peito, braços e pernas. Eles podem ter habilidades e muitos também podem defender ataques."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Use equipamentos para bloquear dano importante",
+            "Alguns equipamentos quebram ou perdem utilidade depois de defender",
+            "Equipamentos não contam como cartas da mão ao defender",
+            "Nem todo equipamento defende; confira o valor de defesa e o texto da carta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "key_concepts",
+      "title": "Conceitos importantes",
+      "icon": "lightbulb_outline",
+      "order": 7,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Recursos — usados para pagar custos; cartas azuis geram 3, amarelas geram 2 e vermelhas geram 1",
+            "Pitch — usar uma carta da mão para gerar recursos",
+            "Arsenal — 1 espaço para guardar uma carta virada para baixo entre turnos",
+            "Defesa — usar cartas da mão e equipamentos para bloquear antes do dano",
+            "Go Again — depois que a ação resolve, você ganha outro ponto de ação para continuar jogando"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pitch_stack",
+      "title": "Pitch Stack",
+      "icon": "layers_outlined",
+      "order": 8,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Quando você faz Pitch, a carta gera recursos agora e depois vai para o fundo do baralho no fim do turno. A ordem em que essas cartas voltam ao fundo é chamada de Pitch Stack."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Cartas usadas como Pitch não vão para o cemitério",
+            "Elas voltam para o fundo do baralho em uma ordem escolhida",
+            "Em partidas longas, você pode comprar essas cartas de novo",
+            "Iniciantes não precisam planejar tudo; basta lembrar que Pitch volta ao baralho"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "common_mistakes",
+      "title": "Erros comuns",
+      "icon": "warning_amber_rounded",
+      "order": 9,
+      "contentBlocks": [
+        {
+          "type": "warning",
+          "content": "Você só tem 1 ponto de ação por padrão. Go Again não é 'ação infinita': ele devolve 1 ponto de ação depois que aquela ação resolve."
+        },
+        {
+          "type": "warning",
+          "content": "Cartas usadas como Pitch vão para o fundo do baralho no fim do turno, não para o cemitério."
+        },
+        {
+          "type": "warning",
+          "content": "O Arsenal só pode conter 1 carta de cada vez. Se ele já estiver ocupado, você não pode colocar outra carta ali."
+        },
+        {
+          "type": "warning",
+          "content": "Não esqueça que equipamentos podem defender. Muitas vezes bloquear 1 ou 2 de dano com equipamento muda a partida."
+        },
+        {
+          "type": "warning",
+          "content": "No fim do seu turno, lembre de avaliar se vale colocar uma carta no Arsenal antes de comprar a nova mão."
+        }
+      ]
+    },
+    {
+      "id": "glossary",
+      "title": "Glossário",
+      "icon": "menu_book_outlined",
+      "order": 10,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Pitch — usar carta da mão como recurso; ela volta ao fundo do baralho no fim do turno",
+            "Arsenal — espaço para guardar 1 carta virada para baixo entre turnos",
+            "Go Again — habilidade que devolve 1 ponto de ação após a ação resolver",
+            "Defesa — bloquear dano usando cartas da mão",
+            "Equipment — peças do herói; algumas têm defesa e/ou habilidades",
+            "Weapon — arma que começa em jogo e pode atacar pagando custo",
+            "Pitch Stack — ordem das cartas de Pitch que voltam para o fundo do baralho",
+            "Dominate — o herói defensor não pode defender com mais de 1 carta da mão"
+          ]
+        }
+      ]
+    }
+  ]
+}

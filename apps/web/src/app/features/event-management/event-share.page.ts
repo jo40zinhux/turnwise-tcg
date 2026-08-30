@@ -1,5 +1,6 @@
 import { Component, effect, inject, input, signal } from '@angular/core';
 import { EventStatus } from '../../core/models/enums';
+import { PublicEventView } from '../../core/models/domain';
 import { EventService } from '../../core/services/app-services';
 import { QrPanelComponent } from '../../shared/ui/qr-panel/qr-panel.component';
 
@@ -15,9 +16,13 @@ import { QrPanelComponent } from '../../shared/ui/qr-panel/qr-panel.component';
           O link só abre para o público depois de <strong>Abrir inscrições</strong>.
         </p>
       }
-      @if (storeSlug() && eventSlug()) {
+      @if (storeSlug() && eventPublicId()) {
         <div class="surface">
-          <tw-qr-panel [storeSlug]="storeSlug()" [eventSlug]="eventSlug()" />
+          <tw-qr-panel
+            [storeSlug]="storeSlug()"
+            [eventPublicId]="eventPublicId()"
+            [shareView]="shareView()"
+          />
         </div>
       }
     </main>
@@ -27,14 +32,16 @@ export class EventSharePageComponent {
   private readonly events = inject(EventService);
   readonly eventId = input.required<string>();
   readonly storeSlug = signal('');
-  readonly eventSlug = signal('');
+  readonly eventPublicId = signal('');
+  readonly shareView = signal<PublicEventView | null>(null);
   readonly draft = signal(false);
 
   constructor() {
     effect(() => {
       void this.events.getStoreEvent(this.eventId()).then((view) => {
         this.storeSlug.set(view.store.slug);
-        this.eventSlug.set(view.event.slug);
+        this.eventPublicId.set(view.event.publicId);
+        this.shareView.set(view);
         this.draft.set(view.event.status === EventStatus.DRAFT);
       });
     });

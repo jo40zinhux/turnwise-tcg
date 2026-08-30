@@ -8,6 +8,7 @@ import {
   ParticipantRow,
   Payment,
   PublicEventView,
+  PublicParticipantsView,
   RegisterInput,
   RegistrationView,
   Session,
@@ -40,7 +41,11 @@ export interface ApiClient {
   addGameIdentifier(input: GameIdentifierInput): Promise<GameIdentifier>;
   listGames(): Promise<Game[]>;
 
-  getPublicEvent(storeSlug: string, eventSlug: string): Promise<PublicEventView>;
+  getPublicEvent(storeSlug: string, eventPublicId: string): Promise<PublicEventView>;
+  getPublicParticipants(
+    storeSlug: string,
+    eventPublicId: string,
+  ): Promise<PublicParticipantsView>;
   register(input: RegisterInput): Promise<RegistrationView>;
   claimGuestSession(
     registrationId: string,
@@ -59,6 +64,8 @@ export interface ApiClient {
   ): Promise<Payment>;
 
   getStore(): Promise<Store>;
+  getMercadoPagoConnectUrl(): Promise<{ authUrl: string; state: string }>;
+  disconnectMercadoPago(): Promise<{ ok: boolean }>;
   getDashboard(): Promise<StoreDashboardView>;
   listStoreEvents(): Promise<Event[]>;
   getStoreEvent(id: string): Promise<PublicEventView>;

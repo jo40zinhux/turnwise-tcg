@@ -3,7 +3,8 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     ports:
-      - "5432:5432"
+      # 5433 no host evita conflito com Postgres nativo (ex.: brew postgresql@16 na 5432).
+      - "5433:5432"
     environment:
       POSTGRES_USER: turnwise
       POSTGRES_PASSWORD: turnwise

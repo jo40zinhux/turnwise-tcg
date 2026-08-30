@@ -1,0 +1,334 @@
+{
+  "gameId": "pokemon",
+  "locale": "pt",
+  "version": 3,
+  "sections": [
+    {
+      "id": "intro",
+      "title": "O que é Pokémon TCG?",
+      "icon": "info_outline",
+      "order": 0,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Pokémon TCG é um jogo de cartas para dois jogadores. Seu baralho de 60 cartas representa seus Pokémon, Energias e cartas de Treinador. Você batalha com o Pokémon Ativo, prepara reservas no Banco e tenta nocautear os Pokémon do oponente."
+        },
+        {
+          "type": "tip",
+          "content": "Para começar rápido: cada jogador compra 7 cartas, coloca 1 Pokémon Básico Ativo, até 5 no Banco e separa 6 Cartas Prêmio. Quem nunca jogou pode aprender a estrutura em poucos minutos."
+        }
+      ]
+    },
+    {
+      "id": "win_conditions",
+      "title": "Como vencer",
+      "icon": "emoji_events_outlined",
+      "order": 1,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Existem três formas de vencer — memorize só isso no começo:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Pegar todas as suas 6 Cartas Prêmio",
+            "O oponente ficar sem Pokémon em jogo (Ativo e Banco vazios)",
+            "O oponente não conseguir comprar uma carta no início do turno"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how_match_works",
+      "title": "Como funciona uma partida?",
+      "icon": "sports_esports",
+      "order": 2,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Antes do primeiro turno, vocês preparam o campo nesta ordem:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Embaralhem os baralhos de 60 cartas e comprem 7 cartas cada",
+            "Coloquem 1 Pokémon Básico virado para baixo como Ativo",
+            "Coloquem até 5 Pokémon Básicos virados para baixo no Banco",
+            "Separem 6 cartas do topo do baralho como Cartas Prêmio (viradas para baixo)",
+            "Virem os Pokémon em jogo para cima e comecem a partida"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Sem Pokémon Básico na mão? Revele a mão, embaralhe de volta e compre 7 de novo (mulligan). Cada mulligan extra do oponente pode dar a você 1 carta extra."
+        }
+      ]
+    },
+    {
+      "id": "card_types",
+      "title": "Tipos de cartas",
+      "icon": "style",
+      "order": 3,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "O jogo tem 3 tipos de cartas. No início, foque em reconhecer cada uma:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Pokémon — lutam no Ativo ou ficam no Banco (Básico, Estágio 1 ou Estágio 2)",
+            "Energia — anexada aos Pokémon para pagar ataques e Recuo",
+            "Treinador — Itens (vários por turno), Apoiador (1 por turno), Estádio (1 em jogo) e Ferramenta Pokémon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turn_structure",
+      "title": "Partes de um turno",
+      "icon": "refresh",
+      "order": 4,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Todo turno tem 3 partes. As ações do meio podem ser feitas em qualquer ordem — o rulebook oficial as chama de A, B, C, D, E e F:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "1) Comprar 1 carta do baralho",
+            "A) Baixar Pokémon Básicos no Banco (quantos quiser, até 5 no total)",
+            "B) Evoluir Pokémon que já estavam em jogo desde o início do turno",
+            "C) Anexar 1 Energia da mão a um dos seus Pokémon",
+            "D) Jogar cartas Treinador (vários Itens; só 1 Apoiador e 1 Estádio por turno)",
+            "E) Recuar o Pokémon Ativo (1 vez por turno, pagando o custo de Recuo)",
+            "F) Usar Habilidades dos seus Pokémon",
+            "2) Atacar com o Pokémon Ativo — depois disso, o turno acaba"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Quem joga primeiro não pode atacar nem jogar Apoiador no turno 1. Ninguém evolui no primeiro turno da partida."
+        }
+      ]
+    },
+    {
+      "id": "sample_turn",
+      "title": "Como é um turno típico?",
+      "icon": "play_circle_outline",
+      "order": 5,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Compre 1 carta",
+            "Baixe um Pokémon Básico no Banco, se tiver espaço",
+            "Anexe 1 Energia ao seu Pokémon Ativo (ou a um do Banco)",
+            "Use um Item ou Apoiador, se ajudar",
+            "Ataque com o Pokémon Ativo — seu turno termina aqui",
+            "Faça o Checkup Pokémon antes do oponente começar o turno dele"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Na primeira partida, não tente fazer tudo. Comprar → anexar Energia → atacar já é um turno válido."
+        }
+      ]
+    },
+    {
+      "id": "attacking",
+      "title": "Como atacar",
+      "icon": "sports_mma",
+      "order": 6,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Atacar também segue passos simples (A, B, C no rulebook). Depois de resolver as ações do turno:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "A) Confira se o Pokémon Ativo tem Energia suficiente para o ataque escolhido",
+            "B) Aplique Fraqueza e Resistência do Pokémon Ativo do oponente (só no Ativo, nunca no Banco)",
+            "C) Coloque contadores de dano: 1 contador a cada 10 de dano (ex.: 30 de dano = 3 contadores)",
+            "Se o Pokémon atingir PV 0 ou menos, ele é Nocauteado — o atacante pega Cartas Prêmio e o defensor escolhe um Pokémon do Banco como novo Ativo"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Fraqueza costuma dobrar o dano (×2). Resistência costuma reduzir (ex.: −30). Olhe o canto inferior esquerdo da carta."
+        }
+      ]
+    },
+    {
+      "id": "key_concepts",
+      "title": "Conceitos importantes",
+      "icon": "lightbulb_outline",
+      "order": 7,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Pokémon Ativo — luta na frente; só ele ataca e recebe Condições Especiais",
+            "Banco — até 5 Pokémon reservas; se o Ativo for Nocauteado, você escolhe 1 do Banco",
+            "Cartas Prêmio — 6 cartas separadas no início; pegue ao Nocautear (1 na maioria, 2 em Pokémon ex)",
+            "Evolução — Básico → Estágio 1 → Estágio 2; mantém Energias, Ferramentas e dano; remove Condições Especiais",
+            "Recuo — troca o Ativo por um do Banco descartando Energia do custo de Recuo",
+            "PV — quando os contadores de dano iguam ou passam os PV, o Pokémon é Nocauteado"
+          ]
+        },
+        {
+          "type": "warning",
+          "content": "Pokémon recém-baixado ou recém-evoluído não pode evoluir de novo no mesmo turno. Pokémon Adormecido ou Paralisado não pode recuar."
+        }
+      ]
+    },
+    {
+      "id": "special_conditions",
+      "title": "Condições Especiais",
+      "icon": "warning_amber_rounded",
+      "order": 8,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Condições Especiais só afetam o Pokémon Ativo. Ao ir para o Banco ou evoluir, o Pokémon se recupera."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Envenenado — 1 contador de dano no Checkup Pokémon",
+            "Queimado — 2 contadores de dano no Checkup; depois jogue moeda (cara remove)",
+            "Adormecido — não ataca nem recua; jogue moeda no Checkup (cara acorda)",
+            "Paralisado — não ataca nem recua; recupera no Checkup do turno seguinte",
+            "Confuso — antes de atacar, jogue moeda (coroa = ataque falha e você leva 3 de dano)"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Adormecido, Confuso e Paralisado giram a carta — só vale o último aplicado. Envenenado e Queimado usam marcadores e podem coexistir com outros."
+        }
+      ]
+    },
+    {
+      "id": "pokemon_checkup",
+      "title": "Checkup Pokémon",
+      "icon": "check_circle_outline",
+      "order": 9,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "O Checkup Pokémon acontece entre os turnos — depois que alguém ataca e antes do próximo jogador comprar. É o momento de resolver efeitos que acontecem \"entre turnos\"."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Resolva Condições Especiais nesta ordem: Envenenado → Queimado → Adormecido → Paralisado",
+            "Resolva efeitos de cartas que pedem Checkup (ex.: cura entre turnos)",
+            "Não misture: termine todas as Condições Especiais antes de outros efeitos, ou vice-versa",
+            "Se algum Pokémon ficar sem PV, aplique Nocaute e Cartas Prêmio normalmente",
+            "Depois disso, o próximo jogador começa comprando 1 carta"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "No TurnWise, use o avanço de fase para não esquecer o Checkup — especialmente com Veneno, Queimadura e Adormecido."
+        }
+      ]
+    },
+    {
+      "id": "common_mistakes",
+      "title": "Erros comuns",
+      "icon": "warning_amber_rounded",
+      "order": 10,
+      "contentBlocks": [
+        {
+          "type": "warning",
+          "content": "Só 1 Apoiador por turno. Quem começa não pode usar Apoiador no turno 1."
+        },
+        {
+          "type": "warning",
+          "content": "Só 1 Energia anexada por turno, salvo efeito de carta que diga o contrário."
+        },
+        {
+          "type": "warning",
+          "content": "Pokémon que entrou em jogo neste turno não pode evoluir. Ninguém evolui no primeiro turno da partida."
+        },
+        {
+          "type": "warning",
+          "content": "Quem joga primeiro não ataca no turno 1. Depois de atacar, não dá para voltar e fazer mais ações."
+        },
+        {
+          "type": "warning",
+          "content": "Fraqueza e Resistência só se aplicam ao Pokémon Ativo do oponente, nunca aos do Banco."
+        },
+        {
+          "type": "warning",
+          "content": "Banco cheio (5 Pokémon)? Você não pode baixar outro Básico até abrir espaço."
+        }
+      ]
+    },
+    {
+      "id": "first_game_tips",
+      "title": "Dicas para sua primeira partida",
+      "icon": "school",
+      "order": 11,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Decore só 3 coisas: comprar, anexar Energia e atacar",
+            "Leia o custo de Energia do ataque antes de anexar cartas",
+            "Mantenha pelo menos 1 Pokémon no Banco quando possível",
+            "Fale cada etapa em voz alta: compra → ações A–F → ataque → Checkup",
+            "Não se preocupe com combos — foque em entender o fluxo do turno"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Meta inicial: terminar uma partida inteira sem se perder na ordem dos acontecimentos. Isso já é vitória para um iniciante."
+        }
+      ]
+    },
+    {
+      "id": "glossary",
+      "title": "Glossário",
+      "icon": "menu_book_outlined",
+      "order": 12,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "KO / Nocaute — Pokémon cujos PV chegaram a 0",
+            "Pokémon Ativo — Pokémon que está lutando no momento",
+            "Banco — área de reserva com até 5 Pokémon",
+            "Recuo — trocar o Ativo pelo Banco pagando custo de Energia",
+            "Cartas Prêmio — 6 cartas separadas no início; pegue ao fazer KO",
+            "PV — pontos de vida do Pokémon",
+            "Contador de dano — cada contador = 10 de dano",
+            "Checkup Pokémon — etapa entre turnos que resolve Condições Especiais",
+            "Pokémon ex — Pokémon forte; quando Nocauteado, o oponente pega 2 Cartas Prêmio",
+            "Habilidade — efeito do Pokémon que não é ataque; pode usar antes de atacar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expected_result",
+      "title": "Resultado esperado",
+      "icon": "flag_outlined",
+      "order": 13,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Depois deste guia, você deve entender a estrutura básica em menos de 5 minutos: preparar o campo, comprar, fazer as ações A–F, atacar, resolver o Checkup Pokémon e saber as 3 formas de vencer."
+        },
+        {
+          "type": "tip",
+          "content": "Você ainda vai precisar ler as cartas — mas já consegue acompanhar uma partida real sem se perder na ordem do turno."
+        }
+      ]
+    }
+  ]
+}

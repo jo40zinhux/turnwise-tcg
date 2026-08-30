@@ -14,4 +14,11 @@ abstract final class AnalyticsEvents {
   static const googleSignIn = 'google_sign_in';
   static const appleSignIn = 'apple_sign_in';
   static const achievementUnlocked = 'achievement_unlocked';
+
+  // Learning Hub
+  static const learningPromptShown = 'learning_prompt_shown';
+  static const learningPromptAnswered = 'learning_prompt_answered';
+  static const learningHubOpened = 'learning_hub_opened';
+  static const learningCompleted = 'learning_completed';
+  static const learningMatchStartedFromHub = 'learning_match_started_from_hub';
 }

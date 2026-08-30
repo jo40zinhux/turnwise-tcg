@@ -45,6 +45,10 @@ import { ToastService } from '../../core/services/toast.service';
           </select>
         </label>
         <label class="check"><input formControlName="allowWaitlist" type="checkbox" /><span>Permitir waitlist quando lotar</span></label>
+        <label class="check">
+          <input formControlName="showPublicParticipantList" type="checkbox" />
+          <span>Mostrar lista pública de inscritos (quantidade e nomes com opt-in)</span>
+        </label>
         <label class="check"><input formControlName="refundEnabled" type="checkbox" /><span>Loja oferece reembolso (via WhatsApp)</span></label>
         <label class="field"><span>Taxa de reembolso (%)</span><input formControlName="feePercent" type="number" min="0" max="100" /></label>
         <button class="btn btn-primary" [disabled]="form.invalid || saving()">Salvar</button>
@@ -79,6 +83,7 @@ export class EventFormPageComponent {
       Validators.required,
     ),
     allowWaitlist: [true],
+    showPublicParticipantList: [true],
     refundEnabled: [true],
     feePercent: [20],
   });
@@ -109,6 +114,7 @@ export class EventFormPageComponent {
       priceCents: Math.round(Number(value.price) * 100),
       paymentMode: value.paymentMode,
       allowWaitlist: value.allowWaitlist,
+      showPublicParticipantList: value.showPublicParticipantList,
       refundPolicy: {
         enabled: value.refundEnabled,
         feePercent: Number(value.feePercent),
@@ -151,6 +157,7 @@ export class EventFormPageComponent {
       price: view.event.priceCents / 100,
       paymentMode: view.event.paymentMode,
       allowWaitlist: view.event.allowWaitlist,
+      showPublicParticipantList: view.event.showPublicParticipantList,
       refundEnabled: view.event.refundPolicy.enabled,
       feePercent: view.event.refundPolicy.feePercent,
     });

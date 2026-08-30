@@ -9,6 +9,7 @@ import { PaymentsModule } from './payments/payments.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { RegistrationsModule } from './registrations/registrations.module';
 import { StoreModule } from './store/store.module';
+import { MercadoPagoModule } from './mercadopago/mercadopago.module';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { StoreModule } from './store/store.module';
     MeModule,
     StoreModule,
     PaymentsModule,
+    MercadoPagoModule,
   ],
   controllers: [HealthController],
 })

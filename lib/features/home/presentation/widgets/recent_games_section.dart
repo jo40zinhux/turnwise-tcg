@@ -15,11 +15,13 @@ import 'home_section_header.dart';
 class RecentGamesSection extends ConsumerWidget {
   final List<RecentGameSummary> games;
   final void Function(String gameId) onGameTap;
+  final void Function(String gameId)? onGameLearn;
 
   const RecentGamesSection({
     super.key,
     required this.games,
     required this.onGameTap,
+    this.onGameLearn,
   });
 
   static const int _seeAllThreshold = 2;
@@ -54,6 +56,7 @@ class RecentGamesSection extends ConsumerWidget {
                     title: 'Jogos recentes',
                     games: gridEntries(),
                     onGameTap: onGameTap,
+                    onGameLearn: onGameLearn,
                   );
                 }
               : null,
@@ -80,6 +83,9 @@ class RecentGamesSection extends ConsumerWidget {
               accent: accent,
               variant: HomeGameCardVariant.recent,
               onTap: () => onGameTap(recent.gameId),
+              onLongPress: onGameLearn == null
+                  ? null
+                  : () => onGameLearn!(recent.gameId),
             );
           },
         ),

@@ -1,0 +1,322 @@
+{
+  "gameId": "one_piece",
+  "locale": "pt",
+  "version": 3,
+  "sections": [
+    {
+      "id": "intro",
+      "title": "O que é One Piece TCG?",
+      "icon": "info_outline",
+      "order": 0,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "One Piece Card Game é um TCG onde você monta uma tripulação em torno de um Líder e batalha para reduzir as Cartas de Vida do oponente. Você usa DON!! para pagar custos, fortalecer ataques e controlar o campo."
+        },
+        {
+          "type": "tip",
+          "content": "Para começar rápido: 50 cartas no deck, 10 DON!!, compre 5 na mão inicial e lembre que quem joga primeiro não compra e só adiciona 1 DON!! no turno 1."
+        }
+      ]
+    },
+    {
+      "id": "win_conditions",
+      "title": "Como vencer",
+      "icon": "emoji_events_outlined",
+      "order": 1,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Você vence se qualquer uma destas condições acontecer:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Atacar o Líder adversário quando ele tiver 0 Cartas de Vida restantes",
+            "O baralho do oponente chegar a 0 cartas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deck_format",
+      "title": "Regras do baralho",
+      "icon": "style",
+      "order": 2,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "1 carta Líder — define as cores permitidas do deck",
+            "Main Deck: exatamente 50 cartas (Personagens, Eventos e Estágios)",
+            "Até 4 cópias de cada número de carta",
+            "Só cartas das cores indicadas no Líder",
+            "DON!! Deck: 10 cartas DON!! separadas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how_match_works",
+      "title": "Como funciona uma partida?",
+      "icon": "sports_esports",
+      "order": 3,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Antes do primeiro turno, prepare o jogo nesta ordem:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Embaralhe o Main Deck e o DON!! Deck",
+            "Coloque o Líder virado para cima na área de Líder",
+            "Decidam quem começa; o vencedor escolhe jogar primeiro ou segundo",
+            "Compre 5 cartas",
+            "Mulligan (1× cada): devolva a mão ao deck, embaralhe e compre 5 de novo — quem começa decide primeiro",
+            "Compre cartas iguais ao valor de Vida do Líder e coloque viradas na área de Vida (topo do deck = fundo da pilha de Vida)"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "O campo inclui: Líder, Personagens (até 5), Estágio (até 1), Custo (DON!!), Vida, Deck, DON!! Deck e Trash."
+        }
+      ]
+    },
+    {
+      "id": "turn_structure",
+      "title": "Fases do turno",
+      "icon": "refresh",
+      "order": 4,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Todo turno tem 5 fases. Na Main Phase, você faz as ações A–D em qualquer ordem:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "1) Refresh Phase — reative cartas e DON!! anexados; efeitos de fim de turno resolvem",
+            "2) Draw Phase — compre 1 carta (quem começou pula no turno 1)",
+            "3) DON!! Phase — adicione até 2 DON!! do DON!! Deck à área de Custo (quem começou só 1 no turno 1)",
+            "4) Main Phase — A) Jogar cartas B) Ativar efeitos C) Dar DON!! D) Batalhar",
+            "5) End Phase — efeitos de fim de turno; cancelam efeitos de \"neste turno\"; passa a vez"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Nenhum jogador pode atacar no seu primeiro turno. Declare o fim da Main Phase para ir à End Phase (não precisa batalhar)."
+        }
+      ]
+    },
+    {
+      "id": "sample_turn",
+      "title": "Como é um turno típico?",
+      "icon": "play_circle_outline",
+      "order": 5,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Reative cartas e DON!! (Refresh)",
+            "Compre 1 carta, se aplicável",
+            "Adicione 2 DON!! à área de Custo",
+            "Jogue um Personagem pagando o custo em DON!!",
+            "Anexe DON!! ao Líder ou a um Personagem para ganhar +1000 de poder",
+            "Ataque o Líder ou um Personagem adversário descansado (Rested)",
+            "Declare fim da Main Phase e passe o turno"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "No turno 1 de cada jogador, foque em DON!! e Personagens — ataques só a partir do segundo turno de cada um (salvo Rush)."
+        }
+      ]
+    },
+    {
+      "id": "don_system",
+      "title": "Como funciona o DON!!",
+      "icon": "bolt",
+      "order": 6,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "DON!! é o recurso central do jogo — usado para pagar custos e fortalecer ataques."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Pague custos descansando DON!! ativos na área de Custo",
+            "Dê DON!! ao Líder ou Personagens (fica visível embaixo da carta)",
+            "Cada DON!! anexado concede +1000 de poder durante o seu turno",
+            "No Refresh, DON!! anexados voltam à área de Custo em estado ativo",
+            "Não há limite de quantas vezes você pode dar DON!! por turno"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card_types",
+      "title": "Tipos de cartas",
+      "icon": "style",
+      "order": 7,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Líder — 1 por deck; fica sempre virado para cima; pode atacar e receber DON!!",
+            "Personagem — até 5 em campo; atacam, bloqueiam e usam Counter",
+            "Evento — efeito de uso único; vai para o Trash após resolver",
+            "Estágio — até 1 em campo; substitua descartando o anterior",
+            "DON!! — fichas de recurso do DON!! Deck (não fazem parte das 50 cartas)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "combat",
+      "title": "Como funciona a Batalha",
+      "icon": "sports_mma",
+      "order": 8,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "A Batalha acontece na Main Phase e segue estes passos:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "1) Declaração — descanse o atacante e escolha alvo: Líder adversário ou Personagem descansado (Rested)",
+            "2) Block Step — defensor pode ativar [Blocker] de 1 Personagem para redirecionar o ataque",
+            "3) Counter Step — defensor pode usar Counter de Personagens ou Eventos da mão (descartando para o Trash)",
+            "4) Damage Step — compare poder: atacante vence se ≥ defensor; Personagem perdedor vai ao Trash",
+            "5) Fim da Batalha — efeitos \"durante esta batalha\" terminam; pode declarar outro ataque"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Ao atacar o Líder: causa 1 de dano. Se ele tiver 0 Cartas de Vida, você vence. Ao receber dano, revele a carta de Vida do topo — pode ativar Trigger ou colocá-la na mão."
+        }
+      ]
+    },
+    {
+      "id": "key_concepts",
+      "title": "Conceitos importantes",
+      "icon": "lightbulb_outline",
+      "order": 9,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Active / Rested — carta pronta (vertical) ou usada/descansada (horizontal)",
+            "Cost — DON!! descansados na área de Custo para jogar ou ativar",
+            "Cartas de Vida — viradas; cada dano ao Líder remove 1; Trigger pode ativar ao revelar",
+            "KO — Personagem derrotado em batalha vai para o Trash",
+            "Counter — valor usado na Counter Step para aumentar poder na batalha",
+            "Blocker — redireciona ataque no Block Step (só com Personagem ativo)",
+            "Rush — permite atacar no turno em que o Personagem entrou",
+            "Trigger — efeito opcional quando Carta de Vida é revelada por dano"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "common_mistakes",
+      "title": "Erros comuns",
+      "icon": "warning_amber_rounded",
+      "order": 10,
+      "contentBlocks": [
+        {
+          "type": "warning",
+          "content": "Quem começa não compra na Draw Phase do turno 1 e só adiciona 1 DON!! na DON!! Phase do turno 1."
+        },
+        {
+          "type": "warning",
+          "content": "Nenhum jogador pode atacar no seu primeiro turno — exceto Personagens com Rush."
+        },
+        {
+          "type": "warning",
+          "content": "Só pode atacar Personagens adversários que estão descansados (Rested), não os ativos."
+        },
+        {
+          "type": "warning",
+          "content": "O Líder não tem Counter — só Personagens (e Eventos na Counter Step) defendem com Counter."
+        },
+        {
+          "type": "warning",
+          "content": "Efeitos de Evento na mão não ativam na Main Phase — Counter de Evento só na Counter Step, descartando a carta."
+        },
+        {
+          "type": "warning",
+          "content": "Trigger é opcional: você pode colocar a carta de Vida na mão sem revelar o efeito."
+        },
+        {
+          "type": "warning",
+          "content": "Blocker só funciona com Personagem ativo e no Block Step, antes do Counter Step."
+        }
+      ]
+    },
+    {
+      "id": "first_game_tips",
+      "title": "Dicas para sua primeira partida",
+      "icon": "school",
+      "order": 11,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Decore 5 fases: Refresh → Draw → DON!! → Main → End",
+            "Priorize gerar DON!! nos primeiros turnos — sem DON!!, não joga cartas",
+            "Anexar DON!! ao Líder antes de atacar aumenta muito suas chances",
+            "Leia Triggers com calma — muitos são opcionais",
+            "Fale cada fase em voz alta para não pular Refresh ou DON!!"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Meta inicial: terminar um duelo inteiro entendendo DON!!, Vida e Batalha. Isso já é vitória para um iniciante."
+        }
+      ]
+    },
+    {
+      "id": "glossary",
+      "title": "Glossário",
+      "icon": "menu_book_outlined",
+      "order": 12,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "DON!! — recurso usado para custos e bônus de poder (+1000 cada)",
+            "Líder — carta principal; derrotá-lo esgota as Cartas de Vida",
+            "Cartas de Vida — cartas viradas retiradas ao Líder tomar dano",
+            "Cost — DON!! descansados para jogar ou ativar",
+            "Active / Rested — pronto / descansado",
+            "KO — Personagem derrotado e enviado ao Trash",
+            "Counter — bônus de poder na Counter Step",
+            "Blocker — redireciona ataque no Block Step",
+            "Trigger — efeito ao revelar Carta de Vida por dano",
+            "Rush — ataca no turno em que entrou em jogo",
+            "Trash — pilha de descarte"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expected_result",
+      "title": "Resultado esperado",
+      "icon": "flag_outlined",
+      "order": 13,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Depois deste guia, você deve entender a estrutura básica em poucos minutos: montar o deck, seguir as 5 fases, usar DON!!, batalhar com Block/Counter/Damage e vencer esgotando as Cartas de Vida do Líder adversário."
+        },
+        {
+          "type": "tip",
+          "content": "Você ainda vai precisar ler as cartas — mas já consegue acompanhar um duelo real sem se perder nas fases do turno."
+        }
+      ]
+    }
+  ]
+}

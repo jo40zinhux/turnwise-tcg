@@ -5,6 +5,10 @@
 # Uso (a partir da raiz do repo):
 #   ./scripts/build-release-apk.sh
 #   bash scripts/build-release-apk.sh
+#
+# macOS: usa Gradle directamente (--no-daemon --max-workers=1) para evitar
+# falhas intermitentes do `flutter build apk` (corrida de tarefas R8/CMake).
+# Windows: usa scripts/build-release-apk.ps1 (flutter build apk).
 
 set -euo pipefail
 
@@ -13,7 +17,13 @@ cd "$ROOT"
 
 KEY_PROPS="${ROOT}/android/key.properties"
 KEYSTORE="${ROOT}/android/upload-keystore.jks"
-APK="${ROOT}/build/app/outputs/flutter-apk/app-release.apk"
+APK_FLUTTER="${ROOT}/build/app/outputs/flutter-apk/app-release.apk"
+APK_GRADLE="${ROOT}/build/app/outputs/apk/release/app-release.apk"
+
+if [[ -f "${ROOT}/pubspec.yaml" ]] && grep -qE '^version:' "${ROOT}/pubspec.yaml"; then
+  version="$(grep -E '^version:' "${ROOT}/pubspec.yaml" | head -1 | awk '{print $2}')"
+  echo "TurnWise ${version}"
+fi
 
 if [[ ! -f "$KEY_PROPS" ]]; then
   echo "Falta android/key.properties. Cria o keystore e key.properties primeiro." >&2
@@ -26,9 +36,19 @@ if [[ ! -f "$KEYSTORE" ]]; then
 fi
 
 echo "Building signed release APK..."
-flutter build apk --release
+flutter pub get
 
-if [[ -f "$APK" ]]; then
+# Gradle directo: mais estável no macOS que `flutter build apk --release`.
+(cd "${ROOT}/android" && ./gradlew assembleRelease --no-daemon --max-workers=1)
+
+APK=""
+if [[ -f "$APK_FLUTTER" ]]; then
+  APK="$APK_FLUTTER"
+elif [[ -f "$APK_GRADLE" ]]; then
+  APK="$APK_GRADLE"
+fi
+
+if [[ -n "$APK" ]]; then
   size_mb="$(du -m "$APK" | awk '{print $1}')"
   echo ""
   echo "APK assinado:"
@@ -37,4 +57,7 @@ if [[ -f "$APK" ]]; then
   echo ""
   echo "Próximo passo: envia o APK para o Drive (ou outro host) e coloca o link em web-page/js/config.js"
   echo "Depois: ./scripts/deploy-landing.sh"
+else
+  echo "Build terminou mas o APK não foi encontrado." >&2
+  exit 1
 fi

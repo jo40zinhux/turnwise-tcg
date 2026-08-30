@@ -53,7 +53,7 @@ class SettingsScreen extends ConsumerWidget {
                   SwitchListTile(
                     title: const Text('Sons'),
                     subtitle: const Text(
-                      'Efeitos sonoros durante a partida (em breve)',
+                      'Efeitos sonoros em ações, fases, timer e conquistas',
                     ),
                     value: prefs.soundEnabled,
                     onChanged: (value) => ref

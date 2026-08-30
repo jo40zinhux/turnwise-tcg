@@ -2,6 +2,26 @@
 
 All notable changes to TurnWise are documented in this file.
 
+## [1.1.0+7] — 2026-06-20
+
+### Added
+- **Learn Hub** — guias introdutórios por TCG (`assets/learn/`, rota `/home/learn/:gameId`)
+- Prompt "Aprender primeiro?" ao tocar num jogo pela primeira vez
+- **Long-press** nos cards do Home abre o Learn Hub a qualquer momento
+- Ícone de ajuda na partida abre folha de regras básicas
+- Analytics de learning (`learning_*` events)
+- **Efeitos sonoros** — 8 SFX via `audioplayers`, toggle em Definições
+
+### Changed
+- `MatchBody` refactorizado — side-effects, fases e tabuleiro em widgets dedicados
+- iPad: `UIRequiresFullScreen` para portrait-only com suporte multitasking
+
+### Release
+- iOS TestFlight build **7** (1.1.0)
+
+### Technical
+- 393 testes automatizados
+
 ## [1.1.0] — 2026-06-18
 
 ### Added
@@ -25,7 +45,7 @@ All notable changes to TurnWise are documented in this file.
 ### Technical
 - `CheckupDefinition.shouldFire()` — gate único para lembretes condicionados a efeitos
 - `ActionEnforcement.shouldPromptForTarget()` — skip do picker quando bloqueado
-- 363 testes automatizados
+- 390 testes automatizados
 
 ## [1.0.0] — baseline
 

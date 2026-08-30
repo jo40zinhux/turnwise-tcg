@@ -19,6 +19,13 @@ fi
 if [ ! -f .env ]; then
   cp .env.example .env
   echo "Criado .env a partir de .env.example"
+elif grep -q 'localhost:5432' .env; then
+  sed -i '' 's/localhost:5432/localhost:5433/g' .env
+  echo "Atualizado DATABASE_URL para localhost:5433 (evita conflito com Postgres nativo)."
+fi
+
+if command -v lsof >/dev/null 2>&1 && lsof -nP -iTCP:5433 -sTCP:LISTEN >/dev/null 2>&1; then
+  echo "Aviso: a porta 5433 ja esta em uso. Pare o processo ou ajuste docker-compose.yml."
 fi
 
 docker compose up -d postgres

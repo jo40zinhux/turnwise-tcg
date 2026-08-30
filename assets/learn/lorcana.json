@@ -1,0 +1,300 @@
+{
+  "gameId": "lorcana",
+  "locale": "pt",
+  "version": 3,
+  "sections": [
+    {
+      "id": "intro",
+      "title": "O que é Disney Lorcana?",
+      "icon": "info_outline",
+      "order": 0,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Disney Lorcana é um TCG onde você é um Iluminador que envia personagens Disney para o Grande Illuminary. Você acumula Lore ao fazer Quests e tenta chegar a 20 Lore antes do oponente."
+        },
+        {
+          "type": "tip",
+          "content": "Para começar rápido: baralho de 60 cartas, compre 7, comece com 0 Lore e lembre que quem joga primeiro não compra carta no turno 1."
+        }
+      ]
+    },
+    {
+      "id": "win_conditions",
+      "title": "Como vencer",
+      "icon": "emoji_events_outlined",
+      "order": 1,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "As formas principais de vencer (ou fazer o oponente perder) são:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Ser o primeiro a acumular 20 Lore",
+            "O oponente tentar comprar do baralho vazio",
+            "Em partidas multiplayer: ser o último jogador restante"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deck_format",
+      "title": "Regras do baralho",
+      "icon": "style",
+      "order": 2,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Mínimo de 60 cartas (sem limite máximo)",
+            "No máximo 2 tipos de tinta (ink) no baralho",
+            "Até 4 cópias de cada carta com o mesmo nome completo (nome + versão)",
+            "Sem cartas banidas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how_match_works",
+      "title": "Como funciona uma partida?",
+      "icon": "sports_esports",
+      "order": 3,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Antes do primeiro turno, vocês preparam o jogo nesta ordem:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Decidam quem joga primeiro (moeda, dados, etc.)",
+            "Embaralhem os baralhos de 60 cartas",
+            "Comecem com 0 Lore cada",
+            "Compre 7 cartas",
+            "Opcional: alterem a mão — coloquem cartas no fundo do baralho e compre de volta até ter 7 (uma vez por jogo, começando pelo jogador inicial)"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Pague cartas exertando (virando) cartas prontas no seu Inkwell. Só cartas com o símbolo de tinta podem ir para o Inkwell."
+        }
+      ]
+    },
+    {
+      "id": "card_types",
+      "title": "Tipos de cartas",
+      "icon": "style",
+      "order": 4,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Existem 4 tipos principais de cartas:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Personagem — fica em jogo; pode Questar, Desafiar e usar habilidades",
+            "Ação — efeito instantâneo; resolve e vai para o descarte (Canções são Ações especiais)",
+            "Item — permanece em jogo com efeito contínuo",
+            "Local — permanece em jogo; dá Lore no passo Set e Personagens podem se mover até ele"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turn_structure",
+      "title": "Fases do turno",
+      "icon": "refresh",
+      "order": 5,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Todo turno tem 3 fases. Na Fase Principal, você escolhe a ordem das ações abaixo:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "1) Início — Ready: revirar cartas em jogo e no Inkwell → Set: Personagens param de secar; Locais dão Lore → Draw: comprar 1 carta",
+            "2) Fase Principal — ações do turno (qualquer ordem, quantas vezes permitido):",
+            "   • Colocar 1 carta no Inkwell (1× por turno)",
+            "   • Jogar uma carta da mão (pagando o custo de tinta)",
+            "   • Quest — exertar um Personagem para ganhar Lore",
+            "   • Challenge — exertar um Personagem para desafiar alvo exertado (ou um Local)",
+            "   • Mover Personagem para um Local seu (pagando custo de movimento)",
+            "   • Usar habilidades ativadas",
+            "3) Fim do Turno — resolve gatilhos finais; efeitos de \"neste turno\" terminam"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Quem joga primeiro pula a compra no turno 1. Personagens recém-jogados estão \"secando\" e só podem Questar/Desafiar a partir do passo Set do seu próximo turno."
+        }
+      ]
+    },
+    {
+      "id": "sample_turn",
+      "title": "Como é um turno típico?",
+      "icon": "play_circle_outline",
+      "order": 6,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Revirar cartas (Ready) e ganhar Lore dos Locais (Set)",
+            "Comprar 1 carta",
+            "Colocar 1 carta no Inkwell, se quiser",
+            "Jogar um Personagem ou Item pagando tinta",
+            "Questar com um Personagem que não está secando",
+            "Desafiar um Personagem adversário exertado, se fizer sentido",
+            "Declarar fim do turno quando não houver efeitos pendentes"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Na primeira partida, foque em: gerar tinta → jogar Personagens → Questar. Desafiar vem depois, quando entender Lore vs combate."
+        }
+      ]
+    },
+    {
+      "id": "quest_and_challenge",
+      "title": "Quest e Challenge",
+      "icon": "sports_mma",
+      "order": 7,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Quest e Challenge são ações da Fase Principal — não são fases separadas."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Quest — você exerta um Personagem pronto e ganha Lore igual ao valor {L} dele",
+            "Challenge — você exerta um Personagem pronto e escolhe um Personagem adversário exertado ou um Local",
+            "No Challenge, cada lado causa dano igual à sua Força {S} ao outro",
+            "Coloque contadores de dano; se dano ≥ Vontade {W}, a carta é banida",
+            "Locais não têm Força e não causam dano de volta, mas podem ser desafiados a qualquer momento"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Por padrão, só se desafia alvos exertados (virados). Algumas habilidades permitem desafiar alvos prontos (Ready)."
+        }
+      ]
+    },
+    {
+      "id": "key_concepts",
+      "title": "Conceitos importantes",
+      "icon": "lightbulb_outline",
+      "order": 8,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Inkwell — cartas viradas para baixo como recurso; cada carta vale 1 tinta quando exertada",
+            "Ready / Exert — carta na vertical (pronta) / virada (usada)",
+            "Secando (drying) — Personagem recém-jogado; não Questa, não Desafia nem paga {E} até o próximo Set",
+            "Bag — fila mental onde habilidades gatilho esperam para resolver",
+            "Força {S} — dano causado em Challenge; Vontade {W} — limite antes de banir",
+            "Banish — remover carta do jogo quando dano ≥ Vontade",
+            "Canção (Song) — Ação que pode ser cantada: exertar Personagem com custo suficiente em vez de pagar tinta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "common_mistakes",
+      "title": "Erros comuns",
+      "icon": "warning_amber_rounded",
+      "order": 9,
+      "contentBlocks": [
+        {
+          "type": "warning",
+          "content": "Personagens secando não podem Questar, Desafiar nem usar habilidades com {E} — exceto se tiverem Rush."
+        },
+        {
+          "type": "warning",
+          "content": "Por padrão, só se desafia Personagens adversários exertados. Personagens prontos (Ready) não podem ser alvo."
+        },
+        {
+          "type": "warning",
+          "content": "Só 1 carta no Inkwell por turno, e somente se tiver o símbolo de tinta no custo."
+        },
+        {
+          "type": "warning",
+          "content": "Personagens exertados não podem Questar, Desafiar nem pagar custos com {E}."
+        },
+        {
+          "type": "warning",
+          "content": "Reckless impede Quest e exige Desafiar quando possível — não confunda com Rush."
+        },
+        {
+          "type": "warning",
+          "content": "Só jogue cartas na sua Fase Principal, quando não houver efeitos pendentes para resolver."
+        }
+      ]
+    },
+    {
+      "id": "first_game_tips",
+      "title": "Dicas para sua primeira partida",
+      "icon": "school",
+      "order": 10,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Decore 3 fases: Início → Principal → Fim do Turno",
+            "Priorize colocar tinta nos primeiros turnos — sem tinta, não joga cartas",
+            "Questar é a forma mais direta de ganhar Lore",
+            "Desafie para banir Personagens adversários que ameaçam sua vitória",
+            "Fale cada passo em voz alta: Ready → Set → Draw → ações → fim"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Meta inicial: terminar uma partida inteira entendendo Quest vs Challenge. Isso já é vitória para um iniciante."
+        }
+      ]
+    },
+    {
+      "id": "glossary",
+      "title": "Glossário",
+      "icon": "menu_book_outlined",
+      "order": 11,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Lore — pontos para vencer; meta é 20",
+            "Quest — exertar Personagem para ganhar Lore",
+            "Challenge — exertar Personagem para combater alvo exertado ou Local",
+            "Inkwell — zona de recursos de tinta",
+            "Banish — remover carta do jogo por dano ≥ Vontade",
+            "Ready / Exert — pronto (vertical) / exertado (virado)",
+            "Secando / Drying — Personagem que entrou em jogo neste turno",
+            "Rush — pode Desafiar no turno em que entrou",
+            "Bodyguard — oponente deve desafiar este Personagem se puder",
+            "Resist — reduz dano recebido"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expected_result",
+      "title": "Resultado esperado",
+      "icon": "flag_outlined",
+      "order": 12,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Depois deste guia, você deve entender a estrutura básica em poucos minutos: preparar o jogo, seguir as 3 fases do turno, gerar tinta, Questar para Lore, Desafiar quando necessário e vencer chegando a 20 Lore."
+        },
+        {
+          "type": "tip",
+          "content": "Você ainda vai precisar ler as cartas — mas já consegue acompanhar uma partida real sem confundir Quest com fase do turno."
+        }
+      ]
+    }
+  ]
+}

@@ -56,6 +56,7 @@ export function toStore(store: Store) {
 export function toEvent(event: Event) {
   return {
     id: event.id,
+    publicId: event.publicId,
     storeId: event.storeId,
     gameId: event.gameId,
     slug: event.slug,
@@ -69,6 +70,7 @@ export function toEvent(event: Event) {
     priceCents: event.priceCents,
     paymentMode: event.paymentMode,
     allowWaitlist: event.allowWaitlist,
+    showPublicParticipantList: event.showPublicParticipantList,
     status: event.status,
     imageUrl: event.imageUrl ?? undefined,
     refundPolicy: {
@@ -114,6 +116,7 @@ export function toRegistration(registration: Registration) {
     storeId: registration.storeId,
     status: registration.status,
     waitlistPosition: registration.waitlistPosition ?? undefined,
+    showNamePublicly: registration.showNamePublicly,
     guestAccessToken: registration.guestAccessToken,
     createdAt: registration.createdAt.toISOString(),
     cancelledAt: registration.cancelledAt?.toISOString(),

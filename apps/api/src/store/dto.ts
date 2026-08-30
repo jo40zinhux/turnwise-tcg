@@ -61,6 +61,9 @@ export class CreateEventDto {
   @IsBoolean()
   allowWaitlist!: boolean;
 
+  @IsBoolean()
+  showPublicParticipantList!: boolean;
+
   @ValidateNested()
   @Type(() => RefundPolicyDto)
   refundPolicy!: RefundPolicyDto;
@@ -112,6 +115,10 @@ export class UpdateEventDto {
   @IsOptional()
   @IsBoolean()
   allowWaitlist?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  showPublicParticipantList?: boolean;
 
   @IsOptional()
   @ValidateNested()

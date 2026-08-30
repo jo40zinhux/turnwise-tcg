@@ -29,6 +29,10 @@ export class StoreService {
     return toStore(await this.requireStore(actor.storeId!));
   }
 
+  getStoreRecord(actor: AuthUser) {
+    return this.requireStore(actor.storeId!);
+  }
+
   async dashboard(actor: AuthUser) {
     const storeId = actor.storeId!;
     const store = await this.requireStore(storeId);
@@ -135,6 +139,7 @@ export class StoreService {
         priceCents: dto.priceCents,
         paymentMode: dto.paymentMode,
         allowWaitlist: dto.allowWaitlist,
+        showPublicParticipantList: dto.showPublicParticipantList,
         status: EventStatus.DRAFT,
         refundEnabled: dto.refundPolicy.enabled,
         refundFeePercent: dto.refundPolicy.feePercent,
@@ -163,6 +168,7 @@ export class StoreService {
         priceCents: dto.priceCents,
         paymentMode: dto.paymentMode,
         allowWaitlist: dto.allowWaitlist,
+        showPublicParticipantList: dto.showPublicParticipantList,
         slug: dto.name ? await this.uniqueSlug(event.storeId, dto.name, event.id) : undefined,
         refundEnabled: dto.refundPolicy?.enabled,
         refundFeePercent: dto.refundPolicy?.feePercent,

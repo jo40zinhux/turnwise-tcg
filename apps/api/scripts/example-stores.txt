@@ -1,0 +1,13 @@
+name: Taverna Turno Extra
+slug: taverna-turno-extra
+city: São Leopoldo
+state: RS
+address: R. Bento Gonçalves, 1382 - Centro, São Leopoldo - RS, 93010-220
+phone: (51) 98973-3515
+---
+name: Ehpow Nerd
+slug: ehpow-nerd
+city: Esteio
+state: RS
+address: R. Dom Pedro, 547 - Liberdade, Esteio - RS, 93265-141
+phone: (51) 98135-5436

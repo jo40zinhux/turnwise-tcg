@@ -152,6 +152,35 @@ class AppAnalytics {
     );
   }
 
+  Future<void> logLearningPromptShown({required String gameId}) async {
+    await _log(AnalyticsEvents.learningPromptShown, {'game_id': gameId});
+  }
+
+  Future<void> logLearningPromptAnswered({
+    required String gameId,
+    required String answer,
+  }) async {
+    await _log(
+      AnalyticsEvents.learningPromptAnswered,
+      {'game_id': gameId, 'answer': answer},
+    );
+  }
+
+  Future<void> logLearningHubOpened({required String gameId}) async {
+    await _log(AnalyticsEvents.learningHubOpened, {'game_id': gameId});
+  }
+
+  Future<void> logLearningCompleted({required String gameId}) async {
+    await _log(AnalyticsEvents.learningCompleted, {'game_id': gameId});
+  }
+
+  Future<void> logLearningMatchStartedFromHub({required String gameId}) async {
+    await _log(
+      AnalyticsEvents.learningMatchStartedFromHub,
+      {'game_id': gameId},
+    );
+  }
+
   Future<void> _log(String name, Map<String, Object> parameters) async {
     final analytics = _analytics;
     if (analytics == null) return;

@@ -1,0 +1,209 @@
+{
+  "gameId": "riftbound",
+  "locale": "pt",
+  "version": 3,
+  "rulesStatus": "beta",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "O que é Riftbound?",
+      "icon": "info_outline",
+      "order": 0,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Riftbound é um TCG de controle de campo e pontuação. Em vez de vencer reduzindo vida do Nexus, você vence marcando pontos ao controlar e conquistar Battlefields."
+        },
+        {
+          "type": "tip",
+          "content": "As regras oficiais ainda estão em evolução (beta). Use este guia para começar e ajuste detalhes conforme atualizações das Core Rules."
+        }
+      ]
+    },
+    {
+      "id": "win_conditions",
+      "title": "Como vencer",
+      "icon": "emoji_events_outlined",
+      "order": 1,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "No modo 1v1 (Duel), vence quem chegar a 8 pontos primeiro",
+            "Você marca ponto por Hold (controlar Battlefield no início do seu turno)",
+            "Você marca ponto por Conquer (tomar controle de um Battlefield)",
+            "Ao alcançar a Victory Score do modo de jogo, a vitória é imediata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how_match_works",
+      "title": "Como funciona uma partida?",
+      "icon": "sports_esports",
+      "order": 2,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Cada jogador traz: 1 Champion Legend, 1 Chosen Champion, Main Deck (40+) e Rune Deck (12)",
+            "No setup, cada jogador compra 4 cartas e pode fazer mulligan de até 2",
+            "No 1v1 Duel, cada jogador escolhe 1 Battlefield entre 3",
+            "Durante a partida, você joga cartas, move Units e disputa controle dos Battlefields",
+            "Pontos são marcados por Hold e Conquer",
+            "A partida termina quando alguém atinge a Victory Score do modo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turn_structure",
+      "title": "Fases do turno",
+      "icon": "refresh",
+      "order": 3,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Awaken — prepare (ready) seus objetos que podem ser preparados",
+            "Beginning — resolve efeitos de início de turno e pontuação de Hold",
+            "Channel — canalize 2 runes do Rune Deck",
+            "Draw — compre 1 carta (se o deck estiver vazio, ocorre Burn Out)",
+            "Action — fase aberta para jogar cartas, ativar habilidades e mover Units",
+            "Combats e Showdowns podem acontecer durante a Action quando Battlefields ficam contestados"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "No 1v1 Duel, o jogador que começa não tem penalidade de compra, mas o segundo jogador canaliza 1 rune extra no primeiro Channel Phase."
+        }
+      ]
+    },
+    {
+      "id": "sample_turn",
+      "title": "Como é um turno típico?",
+      "icon": "play_circle_outline",
+      "order": 4,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Awaken: preparar cartas e permanentes",
+            "Beginning: verificar Hold e efeitos de início do turno",
+            "Channel: canalizar 2 runes para gerar recursos",
+            "Draw: comprar 1 carta",
+            "Action: jogar Units, Gear e Spells, ativar habilidades e mover Units",
+            "Se um Battlefield ficar contestado com Units de dois jogadores, abre Showdown e pode ocorrer Combat",
+            "No fim das ações, passe prioridade para encerrar fase/turno"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "A pergunta-chave em Riftbound é: este turno gera ponto por Hold ou por Conquer?"
+        }
+      ]
+    },
+    {
+      "id": "card_types",
+      "title": "Tipos de cartas",
+      "icon": "style",
+      "order": 5,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Campeão — unidade de combate com ataque e vida",
+            "Unit — permanente que entra exaurido, move e participa de Combat",
+            "Spell — vai para a Chain, resolve efeito e depois vai para o Trash",
+            "Gear — permanente que entra ready na Base do controlador",
+            "Rune — carta do Rune Deck usada para gerar recursos no Channel",
+            "Champion Legend — define identidade/domínio do deck",
+            "Chosen Champion — começa na Champion Zone e pode ser jogado normalmente"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "key_concepts",
+      "title": "Conceitos importantes",
+      "icon": "lightbulb_outline",
+      "order": 6,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Battlefield controlado gera pontos de Hold no Beginning Phase",
+            "Conquer acontece quando você toma controle de um Battlefield",
+            "Combat resolve quando há Units de jogadores opostos no mesmo Battlefield durante Cleanup",
+            "A Chain define respostas e resolução de Spells e Abilities",
+            "Priority e Focus definem quem pode agir em cada estado do turno",
+            "Burn Out ocorre ao tentar comprar com Main Deck vazio: embaralhe o Trash no deck, dê 1 ponto a um oponente e continue a ação"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "common_mistakes",
+      "title": "Erros comuns",
+      "icon": "warning_amber_rounded",
+      "order": 7,
+      "contentBlocks": [
+        {
+          "type": "warning",
+          "content": "Units entram exauridas no board. Planeje que muitas delas não estarão prontas para todas as ações imediatamente."
+        },
+        {
+          "type": "warning",
+          "content": "Esquecer que Gear jogado em Battlefield será Recall para a Base no próximo Cleanup pode quebrar seu plano."
+        },
+        {
+          "type": "warning",
+          "content": "Confundir condição de vitória é erro comum: não é zerar Nexus, é atingir a Victory Score por pontos."
+        },
+        {
+          "type": "warning",
+          "content": "Ignorar o timing da Chain (Open/Closed e Showdown) faz perder janelas importantes de reação."
+        }
+      ]
+    },
+    {
+      "id": "glossary",
+      "title": "Glossário",
+      "icon": "menu_book_outlined",
+      "order": 8,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Victory Score — quantidade de pontos necessária para vencer (8 no 1v1 Duel)",
+            "Hold — pontuar por controlar Battlefield no Beginning Phase",
+            "Conquer — pontuar ao conquistar um Battlefield",
+            "Base — localização própria do jogador para Units e Gear",
+            "Battlefield — local disputado que gera pontuação",
+            "Rune Deck — deck separado de 12 runes para Channel",
+            "Chain — fila de efeitos e respostas",
+            "Burn Out — regra de deck vazio que dá 1 ponto a um oponente"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first_game_tips",
+      "title": "Dicas para sua primeira partida",
+      "icon": "school",
+      "order": 9,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Jogue focando em 3 coisas: controlar Battlefield, marcar Hold e buscar Conquer",
+            "Decore só a espinha do turno: Awaken -> Beginning -> Channel -> Draw -> Action",
+            "Lembre que Combat nasce de Battlefield contestado, não de um 'ataque livre' ao Nexus",
+            "Acompanhe pontos o tempo todo; eles encerram a partida rapidamente",
+            "Quando errar timing da Chain, volte um passo e reexecute com calma"
+          ]
+        }
+      ]
+    }
+  ]
+}

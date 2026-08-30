@@ -40,6 +40,14 @@ export interface RefundPolicy {
   note?: string;
 }
 
+export interface StoreMercadoPagoStatus {
+  configured: boolean;
+  connected: boolean;
+  mpUserId?: string;
+  connectedAt?: string;
+  tokenExpiresAt?: string;
+}
+
 export interface Store {
   id: string;
   name: string;
@@ -50,6 +58,7 @@ export interface Store {
   address: string;
   whatsapp: string;
   defaultRefundPolicy: RefundPolicy;
+  mercadoPago?: StoreMercadoPagoStatus;
 }
 
 export interface StoreMember {
@@ -68,6 +77,7 @@ export interface EventCapacity {
 
 export interface Event {
   id: string;
+  publicId: string;
   storeId: string;
   gameId: string;
   slug: string;
@@ -81,6 +91,7 @@ export interface Event {
   priceCents: number;
   paymentMode: PaymentMode;
   allowWaitlist: boolean;
+  showPublicParticipantList: boolean;
   status: EventStatus;
   imageUrl?: string;
   refundPolicy: RefundPolicy;
@@ -107,6 +118,7 @@ export interface Registration {
   storeId: string;
   status: RegistrationStatus;
   waitlistPosition?: number;
+  showNamePublicly: boolean;
   guestAccessToken: string;
   createdAt: string;
   cancelledAt?: string;
@@ -123,6 +135,17 @@ export interface PublicEventView {
   store: Store;
   game: Game;
   capacity: EventCapacity;
+}
+
+export interface PublicParticipantEntry {
+  displayName: string;
+}
+
+export interface PublicParticipantsView {
+  seatedCount: number;
+  waitlistCount: number;
+  visibleNames: PublicParticipantEntry[];
+  hiddenCount: number;
 }
 
 export interface RegistrationView {
@@ -172,7 +195,7 @@ export interface SignupInput {
 
 export interface RegisterInput {
   storeSlug: string;
-  eventSlug: string;
+  eventPublicId: string;
   fullName: string;
   email: string;
   phone?: string;
@@ -181,6 +204,7 @@ export interface RegisterInput {
   paymentChoice?: PaymentMethod;
   acceptedTerms: boolean;
   createPassword?: string;
+  showNamePublicly?: boolean;
 }
 
 export interface CreateEventInput {
@@ -195,6 +219,7 @@ export interface CreateEventInput {
   priceCents: number;
   paymentMode: PaymentMode;
   allowWaitlist: boolean;
+  showPublicParticipantList: boolean;
   refundPolicy: RefundPolicy;
 }
 

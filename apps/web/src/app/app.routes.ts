@@ -36,14 +36,14 @@ export const routes: Routes = [
           import('./features/legal/privacy.page').then((m) => m.PrivacyPageComponent),
       },
       {
-        path: 'events/:storeSlug/:eventSlug',
+        path: 'events/:storeSlug/:eventPublicId',
         loadComponent: () =>
           import('./features/public-event/public-event.page').then(
             (m) => m.PublicEventPageComponent,
           ),
       },
       {
-        path: 'events/:storeSlug/:eventSlug/register',
+        path: 'events/:storeSlug/:eventPublicId/register',
         loadComponent: () =>
           import('./features/public-event/register.page').then(
             (m) => m.RegisterPageComponent,
