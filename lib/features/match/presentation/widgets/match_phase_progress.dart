@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Turn position in the pinned header: "Fase X de N" and a linear progress bar.
 ///
@@ -26,12 +27,12 @@ class MatchPhaseProgress extends StatelessWidget {
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
 
     return Semantics(
-      label: 'Fase ${currentPhase + 1} de $totalPhases',
+      label: context.l10n.phaseProgress(currentPhase + 1, totalPhases),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Fase ${currentPhase + 1} de $totalPhases',
+            context.l10n.phaseProgress(currentPhase + 1, totalPhases),
             style: AppTypography.label(context).copyWith(
               fontWeight: FontWeight.w600,
               color: theme.colorScheme.onSurface,

@@ -8,6 +8,7 @@ import '../../domain/life_counter_config.dart';
 import '../../domain/life_tracker_config.dart';
 import '../../domain/match_life_state.dart';
 import 'match_life_adjust_sheet.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Compact life / prizes / lore tracker; opens a sheet for numeric adjustments.
 class MatchLifeBar extends StatelessWidget {
@@ -76,7 +77,8 @@ class MatchLifeBar extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
-                  '${primary.label} · Você $playerValue · Oponente $opponentValue',
+                  context.l10n.lifeBarSemantics(
+                      primary.label, playerValue, opponentValue),
                   style: AppTypography.label(context),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

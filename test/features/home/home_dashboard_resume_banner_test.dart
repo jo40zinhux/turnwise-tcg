@@ -16,6 +16,7 @@ import 'package:turnwise_tcg/features/match/presentation/providers/match_provide
 import 'package:turnwise_tcg/features/match/presentation/providers/match_session_providers.dart';
 import 'package:turnwise_tcg/features/stats/domain/match_stats.dart';
 import 'package:turnwise_tcg/features/stats/presentation/providers/match_stats_providers.dart';
+import '../../support/l10n_test_helpers.dart';
 
 const _games = [
   GameSummary(
@@ -50,6 +51,9 @@ void main() {
         ProviderScope(
           overrides: _dashboardOverrides(prefs),
           child: MaterialApp(
+            localizationsDelegates: testLocalizationsDelegates,
+            supportedLocales: testSupportedLocales,
+            locale: testLocale,
             theme: AppTheme.darkTheme,
             home: Scaffold(
               body: HomeDashboardContent(
@@ -81,6 +85,9 @@ void main() {
         ProviderScope(
           overrides: _dashboardOverrides(prefs),
           child: MaterialApp(
+            localizationsDelegates: testLocalizationsDelegates,
+            supportedLocales: testSupportedLocales,
+            locale: testLocale,
             theme: AppTheme.darkTheme,
             home: Scaffold(
               body: HomeDashboardContent(
@@ -116,6 +123,9 @@ void main() {
           ProviderScope(
             overrides: _dashboardOverrides(prefs),
             child: MaterialApp(
+              localizationsDelegates: testLocalizationsDelegates,
+              supportedLocales: testSupportedLocales,
+              locale: testLocale,
               theme: AppTheme.darkTheme,
               home: const _HomeDashboardWithActiveSessionProbe(),
             ),

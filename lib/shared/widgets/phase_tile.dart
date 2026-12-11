@@ -5,6 +5,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/utils/icon_mapper.dart';
 import '../../features/match/domain/turn_phase.dart';
+import '../../core/l10n/l10n.dart';
 
 class PhaseTile extends StatelessWidget {
   final TurnPhase phase;
@@ -118,7 +119,7 @@ class PhaseTile extends StatelessWidget {
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(ctx),
-                        child: const Text('Entendi'),
+                        child: Text(context.l10n.commonGotIt),
                       ),
                     ],
                   ),

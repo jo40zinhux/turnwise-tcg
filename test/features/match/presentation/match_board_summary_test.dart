@@ -3,6 +3,7 @@ import 'package:turnwise_tcg/features/match/domain/board_target.dart';
 import 'package:turnwise_tcg/features/match/domain/match_board_state.dart';
 import 'package:turnwise_tcg/features/match/presentation/utils/match_board_summary.dart';
 import 'package:turnwise_tcg/features/match/domain/board_game_config.dart';
+import '../../../support/l10n_test_helpers.dart';
 
 void main() {
   group('buildMatchBoardCollapsedSummary', () {
@@ -16,7 +17,8 @@ void main() {
       final specs = BoardGameConfig.flagSpecs('pokemon');
 
       expect(
-        buildMatchBoardCollapsedSummary(board: board, specs: specs),
+        buildMatchBoardCollapsedSummary(
+            l10n: testL10n, board: board, specs: specs),
         'Ativo · Banco 1 · nenhum estado marcado',
       );
     });
@@ -35,7 +37,8 @@ void main() {
       final specs = BoardGameConfig.flagSpecs('pokemon');
 
       expect(
-        buildMatchBoardCollapsedSummary(board: board, specs: specs),
+        buildMatchBoardCollapsedSummary(
+            l10n: testL10n, board: board, specs: specs),
         'Ativo (Entrou em jogo neste turno) — 1 estado ativo',
       );
     });
@@ -49,7 +52,8 @@ void main() {
       );
 
       expect(
-        buildMatchBoardCollapsedSummary(board: board, specs: const []),
+        buildMatchBoardCollapsedSummary(
+            l10n: testL10n, board: board, specs: const []),
         'Herói · Equipamento',
       );
     });

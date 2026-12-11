@@ -7,6 +7,7 @@ import 'package:turnwise_tcg/features/match/presentation/providers/match_provide
 import 'package:turnwise_tcg/features/match/presentation/widgets/match_setup_sheet.dart';
 
 import '../support/rules_test_harness.dart';
+import '../../../support/l10n_test_helpers.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -23,6 +24,9 @@ void main() {
         gameRulesProvider(gameId).overrideWith((ref) async => rules),
       ],
       child: MaterialApp(
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: testSupportedLocales,
+        locale: testLocale,
         theme: AppTheme.darkTheme,
         home: Builder(
           builder: (context) => Scaffold(

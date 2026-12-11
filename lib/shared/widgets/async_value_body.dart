@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'empty_state_view.dart';
 import 'error_state_view.dart';
 import 'list_screen_skeleton.dart';
+import '../../core/l10n/l10n.dart';
 
 class AsyncValueBody<T> extends StatelessWidget {
   final AsyncValue<T> value;
@@ -32,8 +33,8 @@ class AsyncValueBody<T> extends StatelessWidget {
       error: (err, stack) {
         if (error != null) return error!(err, stack);
         return ErrorStateView(
-          message: 'Não foi possível carregar os dados.',
-          retryLabel: onRetry != null ? 'Tentar novamente' : null,
+          message: context.l10n.commonLoadDataError,
+          retryLabel: onRetry != null ? context.l10n.commonRetry : null,
           onRetry: onRetry,
         );
       },

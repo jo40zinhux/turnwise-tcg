@@ -15,6 +15,7 @@ import 'home_section_header.dart';
 import 'recent_games_section.dart';
 import '../../domain/recent_game_summary.dart';
 import '../providers/home_dashboard_providers.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Dashboard body: hero, resume, stats, shortcuts, recent games, full catalog.
 class HomeDashboardContent extends ConsumerWidget {
@@ -65,17 +66,17 @@ class HomeDashboardContent extends ConsumerWidget {
                 shortcuts: [
                   HomeDashboardShortcut(
                     icon: Icons.history_rounded,
-                    label: 'Histórico',
+                    label: context.l10n.navHistory,
                     onTap: () => context.goNamed('history'),
                   ),
                   HomeDashboardShortcut(
                     icon: Icons.emoji_events_outlined,
-                    label: 'Conquistas',
+                    label: context.l10n.navAchievements,
                     onTap: () => context.goNamed('achievements'),
                   ),
                   HomeDashboardShortcut(
                     icon: Icons.bar_chart_rounded,
-                    label: 'Estatísticas',
+                    label: context.l10n.navStats,
                     onTap: () => context.goNamed('stats'),
                   ),
                 ],
@@ -110,10 +111,10 @@ class _RecentGamesDashboardSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return recentGamesAsync.when(
-      loading: () => const Column(
+      loading: () => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          HomeSectionHeader(title: 'Jogos recentes'),
+          HomeSectionHeader(title: context.l10n.homeRecentGames),
           AppSpacing.gapMd,
           SizedBox(
             height: HomeGameCarousel.height,

@@ -118,7 +118,7 @@
         "coachTips": [
             {
                 "id": "fab_action_points",
-                "message": "Tens 1 Action Point por turno para jogar ações ou atacar (Go Again dá mais)."
+                "message": "Você tem 1 Action Point por turno para jogar ações ou atacar (Go Again dá mais)."
             }
         ],
         "lifeTracker": {

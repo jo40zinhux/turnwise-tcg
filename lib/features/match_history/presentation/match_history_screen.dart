@@ -8,6 +8,7 @@ import '../../../shared/widgets/async_value_body.dart';
 import '../../games/presentation/providers/game_catalog_providers.dart';
 import 'providers/match_history_providers.dart';
 import 'widgets/match_history_tile.dart';
+import '../../../core/l10n/l10n.dart';
 
 class MatchHistoryScreen extends ConsumerWidget {
   const MatchHistoryScreen({super.key});
@@ -19,16 +20,17 @@ class MatchHistoryScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Histórico', style: AppTypography.title(context)),
+        title:
+            Text(context.l10n.navHistory, style: AppTypography.title(context)),
       ),
       body: SafeArea(
         child: AsyncListBody(
           value: historyAsync,
           isEmpty: (records) => records.isEmpty,
           emptyIcon: Icons.history_rounded,
-          emptyTitle: 'Ainda sem partidas guardadas',
-          emptyMessage: 'Encerra uma partida para ver o histórico aqui.',
-          emptyActionLabel: 'Escolher jogo',
+          emptyTitle: context.l10n.historyEmptyTitle,
+          emptyMessage: context.l10n.historyEmptyMessage,
+          emptyActionLabel: context.l10n.historyChooseGame,
           onEmptyAction: () => context.goNamed('home'),
           onRetry: () => ref.invalidate(recentMatchHistoryProvider),
           data: (records) {

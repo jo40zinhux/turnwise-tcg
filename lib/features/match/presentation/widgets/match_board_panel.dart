@@ -10,6 +10,7 @@ import '../../domain/board_metadata.dart';
 import '../../domain/board_target.dart';
 import '../../domain/match_board_state.dart';
 import '../utils/match_board_summary.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Toggle chips for a single board target's trackable flags.
 class BoardTargetFlagChips extends StatelessWidget {
@@ -113,10 +114,10 @@ class _MatchBoardPanelState extends State<MatchBoardPanel> {
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('$label removido'),
+        content: Text(context.l10n.boardTargetRemoved(label)),
         behavior: SnackBarBehavior.floating,
         action: SnackBarAction(
-          label: 'Desfazer',
+          label: context.l10n.commonUndo,
           onPressed: widget.onUndo!,
         ),
       ),
@@ -144,18 +145,20 @@ class _MatchBoardPanelState extends State<MatchBoardPanel> {
     );
     final canAdd = widget.board.targets.length < BoardGameConfig.maxTargets;
     final collapsedSummary = buildMatchBoardCollapsedSummary(
+      l10n: context.l10n,
       board: widget.board,
       specs: specs,
     );
-    final expandLabel = _expanded ? 'Recolher tabuleiro' : 'Expandir tabuleiro';
+    final expandLabel =
+        _expanded ? context.l10n.boardCollapse : context.l10n.boardExpand;
 
     return Semantics(
       container: true,
       expanded: _expanded,
       explicitChildNodes: true,
       label: _expanded
-          ? 'Tabuleiro expandido'
-          : 'Tabuleiro recolhido. $collapsedSummary',
+          ? context.l10n.boardExpanded
+          : context.l10n.boardCollapsed(collapsedSummary),
       child: Container(
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.md,
@@ -191,7 +194,7 @@ class _MatchBoardPanelState extends State<MatchBoardPanel> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Tabuleiro',
+                                context.l10n.boardTitle,
                                 style: AppTypography.label(context),
                               ),
                               if (!_expanded &&
@@ -213,10 +216,10 @@ class _MatchBoardPanelState extends State<MatchBoardPanel> {
                             widget.canUndo &&
                             widget.onUndo != null)
                           Tooltip(
-                            message: 'Desfazer última alteração',
+                            message: context.l10n.boardUndoLast,
                             child: Semantics(
                               button: true,
-                              label: 'Desfazer última alteração no tabuleiro',
+                              label: context.l10n.boardUndoLastSemantics,
                               child: IconButton(
                                 onPressed: widget.onUndo,
                                 iconSize: 18,
@@ -247,7 +250,7 @@ class _MatchBoardPanelState extends State<MatchBoardPanel> {
             if (!_expanded && widget.showIntroHint) ...[
               AppSpacing.gapXs,
               Text(
-                'Marca aqui o que está no tabuleiro físico — toca para expandir.',
+                context.l10n.boardHint,
                 style: AppTypography.caption(context).copyWith(
                   color: theme.colorScheme.primary,
                   height: 1.35,
@@ -290,7 +293,7 @@ class _MatchBoardPanelState extends State<MatchBoardPanel> {
                       tapTargetSize: MaterialTapTargetSize.padded,
                     ),
                     icon: const Icon(Icons.add_rounded, size: 18),
-                    label: const Text('Adicionar alvo'),
+                    label: Text(context.l10n.boardAddTarget),
                   ),
                 ),
               ],
@@ -343,10 +346,10 @@ class _TargetRow extends StatelessWidget {
               ),
               if (canRemove)
                 Tooltip(
-                  message: 'Remover ${target.label}',
+                  message: context.l10n.boardRemoveTarget(target.label),
                   child: Semantics(
                     button: true,
-                    label: 'Remover ${target.label}',
+                    label: context.l10n.boardRemoveTarget(target.label),
                     child: IconButton(
                       onPressed: onRemove,
                       iconSize: 18,

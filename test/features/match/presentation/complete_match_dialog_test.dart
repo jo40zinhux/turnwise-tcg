@@ -3,12 +3,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:turnwise_tcg/core/theme/app_theme.dart';
 import 'package:turnwise_tcg/features/match/presentation/widgets/complete_match_dialog.dart';
 import 'package:turnwise_tcg/features/match_history/domain/match_outcome.dart';
+import '../../../support/l10n_test_helpers.dart';
 
 void main() {
   group('showCompleteMatchDialog', () {
     testWidgets('lists every MatchOutcome as a tappable card', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: testLocalizationsDelegates,
+          supportedLocales: testSupportedLocales,
+          locale: testLocale,
           theme: AppTheme.darkTheme,
           home: Builder(
             builder: (context) => Scaffold(
@@ -41,6 +45,9 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: testLocalizationsDelegates,
+          supportedLocales: testSupportedLocales,
+          locale: testLocale,
           theme: AppTheme.darkTheme,
           home: Builder(
             builder: (context) => Scaffold(
@@ -61,7 +68,7 @@ void main() {
       await tester.tap(find.text('Derrota'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Guardar e encerrar'));
+      await tester.tap(find.text(testL10n.matchSaveAndEnd));
       await tester.pumpAndSettle();
 
       expect(result, isNotNull);
@@ -74,6 +81,9 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: testLocalizationsDelegates,
+          supportedLocales: testSupportedLocales,
+          locale: testLocale,
           theme: AppTheme.darkTheme,
           home: Builder(
             builder: (context) => Scaffold(

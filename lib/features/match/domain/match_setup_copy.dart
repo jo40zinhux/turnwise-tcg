@@ -10,7 +10,7 @@ abstract final class MatchSetupCopy {
   static String firstTurnHintByGameId(String gameId) => _fallbackHint(gameId);
 
   static String _fallbackHint(String gameId) {
-    return 'A moeda define a ordem de turnos. O app usa isto para lembretes '
+    return 'A moeda define a ordem de turnos. O app usa isso para lembretes '
         'e bloqueios do primeiro turno quando aplicável.';
   }
 }

@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:turnwise_tcg/core/theme/app_theme.dart';
 import 'package:turnwise_tcg/shared/widgets/match_action_chip.dart';
+import '../../support/l10n_test_helpers.dart';
 
 Widget _wrap(Widget child) {
   return MaterialApp(
+    localizationsDelegates: testLocalizationsDelegates,
+    supportedLocales: testSupportedLocales,
+    locale: testLocale,
     theme: AppTheme.darkTheme,
     home:
         Scaffold(body: Padding(padding: const EdgeInsets.all(8), child: child)),

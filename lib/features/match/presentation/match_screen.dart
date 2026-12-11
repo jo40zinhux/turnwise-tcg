@@ -19,6 +19,7 @@ import 'providers/match_session_providers.dart';
 import 'widgets/complete_match_dialog.dart';
 import 'widgets/match_body.dart';
 import 'widgets/match_setup_sheet.dart';
+import '../../../core/l10n/l10n.dart';
 
 class MatchScreen extends ConsumerStatefulWidget {
   final String gameId;
@@ -116,12 +117,12 @@ class _MatchScreenState extends ConsumerState<MatchScreen> {
       appBar: AppBar(
         title: rulesAsync.when(
           data: (rules) => Text(rules.name),
-          loading: () => const Text('A carregar...'),
-          error: (_, __) => const Text('Não foi possível carregar'),
+          loading: () => Text(context.l10n.matchLoading),
+          error: (_, __) => Text(context.l10n.matchLoadError),
         ),
         actions: [
           PopupMenuButton<_MatchMenuAction>(
-            tooltip: 'Opções da partida',
+            tooltip: context.l10n.matchOptionsTooltip,
             onSelected: (action) async {
               switch (action) {
                 case _MatchMenuAction.endMatch:
@@ -142,23 +143,23 @@ class _MatchScreenState extends ConsumerState<MatchScreen> {
               }
             },
             itemBuilder: (context) => [
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: _MatchMenuAction.editSetup,
                 child: Row(
                   children: [
-                    Icon(Icons.swap_horiz_rounded, size: 20),
-                    SizedBox(width: AppSpacing.md),
-                    Text('Quem joga primeiro'),
+                    const Icon(Icons.swap_horiz_rounded, size: 20),
+                    const SizedBox(width: AppSpacing.md),
+                    Text(context.l10n.matchWhoGoesFirst),
                   ],
                 ),
               ),
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: _MatchMenuAction.endMatch,
                 child: Row(
                   children: [
-                    Icon(Icons.flag_outlined, size: 20),
-                    SizedBox(width: AppSpacing.md),
-                    Text('Encerrar partida'),
+                    const Icon(Icons.flag_outlined, size: 20),
+                    const SizedBox(width: AppSpacing.md),
+                    Text(context.l10n.matchEnd),
                   ],
                 ),
               ),
@@ -185,8 +186,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen> {
             ),
           ),
           error: (error, stack) => ErrorStateView(
-            message: 'Não foi possível carregar as regras deste jogo.',
-            retryLabel: 'Voltar ao início',
+            message: context.l10n.matchRulesLoadError,
+            retryLabel: context.l10n.matchBackToHome,
             onRetry: () => context.goNamed('home'),
           ),
         ),

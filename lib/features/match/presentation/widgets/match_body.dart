@@ -23,6 +23,7 @@ import 'match_body_phase_button.dart';
 import 'match_body_play_area.dart';
 import 'match_resource_bar.dart';
 import 'match_target_picker_sheet.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Scrollable match play area: phases, effects, actions, phase advance CTA.
 class MatchBody extends ConsumerStatefulWidget {
@@ -275,7 +276,7 @@ class _MatchBodyState extends ConsumerState<MatchBody> {
                             icon:
                                 const Icon(Icons.unfold_more_rounded, size: 18),
                             label: Text(
-                              'Ver todas as fases (${phases.length})',
+                              context.l10n.phasesShowAll(phases.length),
                             ),
                           ),
                         ),
@@ -292,7 +293,7 @@ class _MatchBodyState extends ConsumerState<MatchBody> {
                             }),
                             icon:
                                 const Icon(Icons.unfold_less_rounded, size: 18),
-                            label: const Text('Mostrar só fase atual'),
+                            label: Text(context.l10n.phasesShowCurrentOnly),
                           ),
                         ),
                       ),

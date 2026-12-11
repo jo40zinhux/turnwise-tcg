@@ -10,6 +10,7 @@ import '../../domain/board_metadata.dart';
 import '../../domain/board_target.dart';
 import '../../domain/match_board_state.dart';
 import 'match_board_panel.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Result of picking a board target for an action.
 class MatchTargetSelection {
@@ -102,7 +103,7 @@ class _MatchTargetPickerSheetState extends State<_MatchTargetPickerSheet> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Escolhe o alvo',
+                context.l10n.targetPickerTitle,
                 style: AppTypography.headline(context),
               ),
               AppSpacing.gapXs,
@@ -113,7 +114,7 @@ class _MatchTargetPickerSheetState extends State<_MatchTargetPickerSheet> {
               AppSpacing.gapMd,
               if (_board.targets.isEmpty)
                 Text(
-                  'Sem alvos no tabuleiro.',
+                  context.l10n.targetPickerEmpty,
                   style: AppTypography.bodyMuted(context),
                 )
               else
@@ -164,7 +165,7 @@ class _MatchTargetPickerSheetState extends State<_MatchTargetPickerSheet> {
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(52),
                 ),
-                child: const Text('Confirmar alvo'),
+                child: Text(context.l10n.targetPickerConfirm),
               ),
             ],
           ),

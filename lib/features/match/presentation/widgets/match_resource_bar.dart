@@ -5,6 +5,7 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/match_resources_state.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Manual resource tracker for games with cost validations.
 class MatchResourceBar extends StatelessWidget {
@@ -26,7 +27,7 @@ class MatchResourceBar extends StatelessWidget {
 
     if (gameId == 'one_piece') {
       rows.add(_ResourceRow(
-        label: 'DON!!',
+        label: context.l10n.resourcesDon,
         value: resources.don,
         onDecrement: () {
           HapticFeedback.selectionClick();
@@ -41,7 +42,7 @@ class MatchResourceBar extends StatelessWidget {
 
     if (gameId == 'flesh_and_blood') {
       rows.add(_ResourceRow(
-        label: 'Pontos de ação',
+        label: context.l10n.resourcesActionPoints,
         value: resources.actionPoints,
         onDecrement: () {
           HapticFeedback.selectionClick();
@@ -62,7 +63,7 @@ class MatchResourceBar extends StatelessWidget {
 
     if (gameId == 'riftbound') {
       rows.add(_ResourceRow(
-        label: 'Energia',
+        label: context.l10n.resourcesEnergy,
         value: resources.energy,
         onDecrement: () {
           HapticFeedback.selectionClick();
@@ -96,7 +97,8 @@ class MatchResourceBar extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Recursos', style: AppTypography.label(context)),
+          Text(context.l10n.resourcesTitle,
+              style: AppTypography.label(context)),
           AppSpacing.gapSm,
           for (var i = 0; i < rows.length; i++) ...[
             if (i > 0) AppSpacing.gapSm,
@@ -131,7 +133,7 @@ class _ResourceRow extends StatelessWidget {
         IconButton(
           constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
           onPressed: value > 0 ? onDecrement : null,
-          tooltip: 'Diminuir $label',
+          tooltip: context.l10n.resourcesDecrease(label),
           icon: const Icon(Icons.remove_circle_outline, size: 22),
         ),
         SizedBox(
@@ -145,7 +147,7 @@ class _ResourceRow extends StatelessWidget {
         IconButton(
           constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
           onPressed: onIncrement,
-          tooltip: 'Aumentar $label',
+          tooltip: context.l10n.resourcesIncrease(label),
           icon: const Icon(Icons.add_circle_outline, size: 22),
         ),
       ],

@@ -4,6 +4,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../shared/widgets/skeleton_box.dart';
 import 'home_game_carousel.dart';
 import 'home_section_header.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class HomeDashboardSkeleton extends StatelessWidget {
   const HomeDashboardSkeleton({super.key});
@@ -27,11 +28,11 @@ class HomeDashboardSkeleton extends StatelessWidget {
           ],
         ),
         AppSpacing.gapLg,
-        const HomeSectionHeader(title: 'Jogos recentes'),
+        HomeSectionHeader(title: context.l10n.homeRecentGames),
         AppSpacing.gapMd,
         _CarouselSkeleton(),
         AppSpacing.gapLg,
-        const HomeSectionHeader(title: 'Todos os jogos'),
+        HomeSectionHeader(title: context.l10n.homeAllGames),
         AppSpacing.gapMd,
         const _CarouselSkeleton(),
         AppSpacing.gapLg,
