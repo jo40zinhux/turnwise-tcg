@@ -52,10 +52,10 @@ class EffectDuration {
       'turns' => (EffectDurationKind.turns, null),
       'phases' => (EffectDurationKind.phases, null),
       'permanent' || 'continuous' => (EffectDurationKind.permanent, null),
-      'until_end_turn' ||
-      'until_end_opponent_turn' ||
-      'until_next_turn' =>
-        (EffectDurationKind.turns, 1),
+      'until_end_turn' || 'until_end_opponent_turn' || 'until_next_turn' => (
+          EffectDurationKind.turns,
+          1
+        ),
       null => (EffectDurationKind.permanent, null),
       _ => (EffectDurationKind.turns, 1),
     };

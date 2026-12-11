@@ -109,7 +109,8 @@ void main() {
           actionUsageCount: const {},
           updatedAt: DateTime.now(),
         );
-        await SharedPreferencesMatchSessionRepository(prefs).saveSession(session);
+        await SharedPreferencesMatchSessionRepository(prefs)
+            .saveSession(session);
 
         await tester.pumpWidget(
           ProviderScope(

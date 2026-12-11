@@ -19,13 +19,13 @@ class HomeCarouselHintState {
 }
 
 /// Scroll-hint orchestration for the home game carousel (survives widget rebuilds).
-final homeCarouselScrollHintSeenProvider =
-    StateNotifierProvider<HomeCarouselScrollHintNotifier, HomeCarouselHintState>(
-        (ref) {
+final homeCarouselScrollHintSeenProvider = StateNotifierProvider<
+    HomeCarouselScrollHintNotifier, HomeCarouselHintState>((ref) {
   return HomeCarouselScrollHintNotifier(ref.watch(sharedPreferencesProvider));
 });
 
-class HomeCarouselScrollHintNotifier extends StateNotifier<HomeCarouselHintState> {
+class HomeCarouselScrollHintNotifier
+    extends StateNotifier<HomeCarouselHintState> {
   final SharedPreferences _prefs;
   int _completedNudges = 0;
   Timer? _idleTimer;

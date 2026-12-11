@@ -147,8 +147,7 @@ class _MatchBoardPanelState extends State<MatchBoardPanel> {
       board: widget.board,
       specs: specs,
     );
-    final expandLabel =
-        _expanded ? 'Recolher tabuleiro' : 'Expandir tabuleiro';
+    final expandLabel = _expanded ? 'Recolher tabuleiro' : 'Expandir tabuleiro';
 
     return Semantics(
       container: true,
@@ -210,7 +209,9 @@ class _MatchBoardPanelState extends State<MatchBoardPanel> {
                           ),
                         ),
                         const SizedBox(width: AppSpacing.sm),
-                        if (_expanded && widget.canUndo && widget.onUndo != null)
+                        if (_expanded &&
+                            widget.canUndo &&
+                            widget.onUndo != null)
                           Tooltip(
                             message: 'Desfazer última alteração',
                             child: Semantics(

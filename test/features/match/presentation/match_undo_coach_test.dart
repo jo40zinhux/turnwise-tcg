@@ -60,7 +60,8 @@ class _MatchUndoCoachHarnessState extends State<MatchUndoCoachHarness> {
 }
 
 void main() {
-  testWidgets('undo coach hidden until an action is registered', (tester) async {
+  testWidgets('undo coach hidden until an action is registered',
+      (tester) async {
     await tester.pumpWidget(
       const MatchUndoCoachHarness(usage: {}),
     );

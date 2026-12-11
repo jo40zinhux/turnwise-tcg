@@ -6,7 +6,8 @@ import 'package:turnwise_tcg/shared/widgets/match_action_chip.dart';
 Widget _wrap(Widget child) {
   return MaterialApp(
     theme: AppTheme.darkTheme,
-    home: Scaffold(body: Padding(padding: const EdgeInsets.all(8), child: child)),
+    home:
+        Scaffold(body: Padding(padding: const EdgeInsets.all(8), child: child)),
   );
 }
 
@@ -82,7 +83,8 @@ void main() {
       expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
     });
 
-    testWidgets('exhausted chip without onExhaustedTap does nothing on tap', (tester) async {
+    testWidgets('exhausted chip without onExhaustedTap does nothing on tap',
+        (tester) async {
       var pressed = 0;
       await tester.pumpWidget(_wrap(MatchActionChip(
         label: 'Atacar',
@@ -96,6 +98,5 @@ void main() {
 
       expect(pressed, 0);
     });
-
   });
 }

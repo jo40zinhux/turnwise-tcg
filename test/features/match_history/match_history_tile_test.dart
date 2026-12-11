@@ -22,7 +22,8 @@ MatchRecord _record(MatchOutcome outcome) {
 
 Widget _wrap(Widget child) => MaterialApp(
       theme: AppTheme.darkTheme,
-      home: Scaffold(body: Padding(padding: const EdgeInsets.all(16), child: child)),
+      home: Scaffold(
+          body: Padding(padding: const EdgeInsets.all(16), child: child)),
     );
 
 void main() {

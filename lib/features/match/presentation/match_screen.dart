@@ -45,8 +45,10 @@ class _MatchScreenState extends ConsumerState<MatchScreen> {
 
   Future<void> _ensureMatchSetup(GameRules rules) async {
     if (_setupShown || !mounted) return;
-    final wentFirst =
-        ref.read(matchStateProvider(widget.gameId)).effectsState.playerWentFirst;
+    final wentFirst = ref
+        .read(matchStateProvider(widget.gameId))
+        .effectsState
+        .playerWentFirst;
     if (wentFirst != null) return;
 
     _setupShown = true;

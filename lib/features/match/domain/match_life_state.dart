@@ -66,8 +66,8 @@ class MatchLifeState {
     if (delta == 0) return this;
 
     final map = Map<String, int>.from(isPlayer ? player : opponent);
-    final current =
-        map[counterId] ?? (isPlayer ? config.playerStart : config.opponentStart);
+    final current = map[counterId] ??
+        (isPlayer ? config.playerStart : config.opponentStart);
     map[counterId] = config.clamp(current + delta);
 
     return MatchLifeState(

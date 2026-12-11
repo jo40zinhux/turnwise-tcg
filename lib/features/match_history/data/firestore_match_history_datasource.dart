@@ -31,7 +31,8 @@ class FirestoreMatchHistoryDataSource {
     for (final doc in snapshot.docs) {
       try {
         final data = doc.data();
-        records.add(MatchRecord.fromJson({...data, 'id': data['id'] ?? doc.id}));
+        records
+            .add(MatchRecord.fromJson({...data, 'id': data['id'] ?? doc.id}));
       } catch (_) {
         // Skip malformed documents.
       }

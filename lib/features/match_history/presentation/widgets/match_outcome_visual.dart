@@ -16,7 +16,8 @@ class MatchOutcomeVisual {
     required this.headline,
   });
 
-  factory MatchOutcomeVisual.of(MatchOutcome outcome, AppSemanticTheme semantic) {
+  factory MatchOutcomeVisual.of(
+      MatchOutcome outcome, AppSemanticTheme semantic) {
     return switch (outcome) {
       MatchOutcome.playerWin => MatchOutcomeVisual(
           icon: Icons.emoji_events_outlined,

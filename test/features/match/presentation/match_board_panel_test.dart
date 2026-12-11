@@ -33,7 +33,8 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.text('Marca aqui o que está no tabuleiro físico — toca para expandir.'),
+      find.text(
+          'Marca aqui o que está no tabuleiro físico — toca para expandir.'),
       findsOneWidget,
     );
     expect(find.text('Ativo'), findsNothing);
@@ -73,7 +74,8 @@ void main() {
     expect(board.targets.first.enteredThisTurn, isTrue);
   });
 
-  testWidgets('MatchBoardPanel shows undo when canUndo is true', (tester) async {
+  testWidgets('MatchBoardPanel shows undo when canUndo is true',
+      (tester) async {
     var undoCount = 0;
 
     await tester.pumpWidget(
@@ -105,7 +107,7 @@ void main() {
   testWidgets('MatchBoardPanel offers undo snackbar after removing a slot',
       (tester) async {
     var undoCount = 0;
-  MatchBoardState board = MatchBoardState(
+    MatchBoardState board = MatchBoardState(
       targets: const [
         BoardTarget(id: 'slot_0', label: 'Ativo'),
         BoardTarget(id: 'slot_1', label: 'Banco'),

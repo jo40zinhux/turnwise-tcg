@@ -68,7 +68,8 @@ class MatchBodyPlayArea extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: AppSpacing.md),
             child: MatchCheckupBanner(
               reminder: _effects.pendingCheckups.first,
-              onDismiss: () => onDismissCheckup(_effects.pendingCheckups.first.id),
+              onDismiss: () =>
+                  onDismissCheckup(_effects.pendingCheckups.first.id),
             ),
           ),
         MatchEffectsPanel(

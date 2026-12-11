@@ -25,8 +25,7 @@ void main() {
         });
 
         test('action validations reference known rules', () {
-          final validationIds =
-              rules.validations.map((v) => v.id).toSet();
+          final validationIds = rules.validations.map((v) => v.id).toSet();
 
           for (final action in rules.actions) {
             for (final validationId in action.validations) {

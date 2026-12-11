@@ -7,9 +7,7 @@ import 'trigger_definition.dart';
 /// Parses `assets/rules/effects/{gameId}_effects.json` (effectsLibrary format).
 abstract final class EffectsLibraryParser {
   static List<EffectDefinition> parseEffects(List<dynamic> raw) {
-    return raw
-        .map((e) => _parseEffect(e as Map<String, dynamic>))
-        .toList();
+    return raw.map((e) => _parseEffect(e as Map<String, dynamic>)).toList();
   }
 
   static List<CheckupDefinition> parseDerivedCheckups(
@@ -62,8 +60,7 @@ abstract final class EffectsLibraryParser {
       if (json['params'] is Map<String, dynamic>)
         ...json['params'] as Map<String, dynamic>,
       if (blocked.isNotEmpty) 'lockedActionIds': blocked,
-      if (json['effect'] is Map<String, dynamic>)
-        'effect': json['effect'],
+      if (json['effect'] is Map<String, dynamic>) 'effect': json['effect'],
       if (json['skippedPhase'] != null) 'skippedPhase': json['skippedPhase'],
     };
 

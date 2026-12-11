@@ -7,7 +7,8 @@ void main() {
       expect(const GameRulesMetadata().requiresWentFirstSetup, isTrue);
       expect(GameRulesMetadata.fromJson(null).requiresWentFirstSetup, isTrue);
       expect(
-        GameRulesMetadata.fromJson({'themeColor': 'red'}).requiresWentFirstSetup,
+        GameRulesMetadata.fromJson({'themeColor': 'red'})
+            .requiresWentFirstSetup,
         isTrue,
       );
     });

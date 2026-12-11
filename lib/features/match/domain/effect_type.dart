@@ -18,7 +18,9 @@ enum EffectType {
       'summon_lock' ||
       'movement_lock' =>
         EffectType.actionLock,
-      'attack_restriction' || 'block_restriction' => EffectType.attackRestriction,
+      'attack_restriction' ||
+      'block_restriction' =>
+        EffectType.attackRestriction,
       'modifier' || 'targeting_modifier' => EffectType.modifier,
       'trigger' => EffectType.trigger,
       'phase_skip' => EffectType.phaseSkip,

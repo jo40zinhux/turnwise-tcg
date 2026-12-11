@@ -59,7 +59,9 @@ void main() {
         name: 'Cannot attack',
         type: EffectType.actionLock,
         duration: EffectDuration(kind: EffectDurationKind.turns, value: 1),
-        params: {'lockedActionIds': ['attack']},
+        params: {
+          'lockedActionIds': ['attack']
+        },
         reminderMessage: 'Blocked by sleep',
       ),
     ],

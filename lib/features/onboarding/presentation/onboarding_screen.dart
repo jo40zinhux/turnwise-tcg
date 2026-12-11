@@ -131,8 +131,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           horizontal: AppSpacing.xs,
                         ),
                         height: AppSpacing.sm,
-                        width:
-                            _currentPage == index ? AppSpacing.lg : AppSpacing.sm,
+                        width: _currentPage == index
+                            ? AppSpacing.lg
+                            : AppSpacing.sm,
                         decoration: BoxDecoration(
                           color: _currentPage == index
                               ? AppTheme.primaryColor

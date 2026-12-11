@@ -42,9 +42,8 @@ class MatchActionChip extends StatelessWidget {
     final semantic = context.semantic;
 
     final style = _resolveStyle(theme);
-    final iconColor = isUsed && (!isExhausted || canUndoOnTap)
-        ? primary
-        : semantic.success;
+    final iconColor =
+        isUsed && (!isExhausted || canUndoOnTap) ? primary : semantic.success;
 
     void handleTap() {
       if (canUndoOnTap) {
@@ -111,7 +110,7 @@ class MatchActionChip extends StatelessWidget {
               child: Icon(
                 Icons.info_outline_rounded,
                 size: 14,
-                  color: theme.colorScheme.primary.withValues(alpha: 0.85),
+                color: theme.colorScheme.primary.withValues(alpha: 0.85),
               ),
             ),
         ],

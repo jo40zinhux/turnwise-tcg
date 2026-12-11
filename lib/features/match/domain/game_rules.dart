@@ -62,11 +62,13 @@ class GameRules {
           [],
       effects: parsedEffects,
       checkups: (json['checkups'] as List<dynamic>?)
-              ?.map((e) => CheckupDefinition.fromJson(e as Map<String, dynamic>))
+              ?.map(
+                  (e) => CheckupDefinition.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
       triggers: (json['triggers'] as List<dynamic>?)
-              ?.map((e) => TriggerDefinition.fromJson(e as Map<String, dynamic>))
+              ?.map(
+                  (e) => TriggerDefinition.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
       metadata: GameRulesMetadata.fromJson(

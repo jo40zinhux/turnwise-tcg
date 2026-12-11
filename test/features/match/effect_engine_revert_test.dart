@@ -29,7 +29,9 @@ void main() {
         name: 'Attack',
         allowedPhases: ['main'],
         validations: [],
-        metadata: {'applyEffects': ['stun']},
+        metadata: {
+          'applyEffects': ['stun']
+        },
       ),
     ],
     validations: const [],
@@ -38,8 +40,11 @@ void main() {
         id: 'stun',
         name: 'Stun',
         type: EffectType.actionLock,
-        duration: const EffectDuration(kind: EffectDurationKind.turns, value: 1),
-        params: const {'lockedActionIds': ['attack']},
+        duration:
+            const EffectDuration(kind: EffectDurationKind.turns, value: 1),
+        params: const {
+          'lockedActionIds': ['attack']
+        },
       ),
     ],
   );
@@ -70,6 +75,7 @@ void main() {
 
     final reverted = engine.removeLastEffectsFromAction(state, rules, 'attack');
     expect(reverted.effectsState.activeEffects, hasLength(1));
-    expect(reverted.effectsState.activeEffects.first.instanceId, isNot('second'));
+    expect(
+        reverted.effectsState.activeEffects.first.instanceId, isNot('second'));
   });
 }

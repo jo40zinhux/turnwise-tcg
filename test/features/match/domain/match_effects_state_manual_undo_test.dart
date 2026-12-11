@@ -16,8 +16,8 @@ void main() {
         initial.targets.first.copyWith(enteredThisTurn: true),
       );
 
-      final effects = MatchEffectsState(board: edited)
-          .pushManualBoardUndo(initial);
+      final effects =
+          MatchEffectsState(board: edited).pushManualBoardUndo(initial);
 
       expect(effects.board.targets.first.enteredThisTurn, isTrue);
       expect(effects.manualBoardUndoStack, hasLength(1));

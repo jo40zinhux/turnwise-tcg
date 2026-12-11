@@ -48,8 +48,7 @@ class HomeScreen extends ConsumerWidget {
               return const EmptyStateView(
                 icon: Icons.style_outlined,
                 title: 'Nenhum jogo disponível',
-                message:
-                    'Ainda não temos TCGs configurados. Volta em breve.',
+                message: 'Ainda não temos TCGs configurados. Volta em breve.',
               );
             }
 

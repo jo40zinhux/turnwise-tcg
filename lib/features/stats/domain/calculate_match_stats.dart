@@ -41,8 +41,7 @@ class CalculateMatchStats {
 
     final totalMatches = records.length;
     final decisive = wins + losses;
-    final winRatePercent =
-        decisive > 0 ? (wins / decisive) * 100 : null;
+    final winRatePercent = decisive > 0 ? (wins / decisive) * 100 : null;
 
     final averageDuration = Duration(
       seconds: (totalDurationSeconds / totalMatches).round(),
@@ -114,8 +113,18 @@ class CalculateMatchStats {
 
   String _weekLabel(DateTime weekStart) {
     const months = [
-      'jan', 'fev', 'mar', 'abr', 'mai', 'jun',
-      'jul', 'ago', 'set', 'out', 'nov', 'dez',
+      'jan',
+      'fev',
+      'mar',
+      'abr',
+      'mai',
+      'jun',
+      'jul',
+      'ago',
+      'set',
+      'out',
+      'nov',
+      'dez',
     ];
     return '${weekStart.day} ${months[weekStart.month - 1]}';
   }
