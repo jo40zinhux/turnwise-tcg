@@ -8,6 +8,7 @@ class SharedPrefsFeedbackPreferencesRepository
     implements FeedbackPreferencesRepository {
   static const _hapticKey = 'settings.feedback.haptic_enabled';
   static const _soundKey = 'settings.feedback.sound_enabled';
+  static const _keepScreenAwakeKey = 'settings.match.keep_screen_awake';
 
   final SharedPreferences _prefs;
 
@@ -20,6 +21,8 @@ class SharedPrefsFeedbackPreferencesRepository
           FeedbackPreferences.defaults.hapticEnabled,
       soundEnabled: _prefs.getBool(_soundKey) ??
           FeedbackPreferences.defaults.soundEnabled,
+      keepScreenAwake: _prefs.getBool(_keepScreenAwakeKey) ??
+          FeedbackPreferences.defaults.keepScreenAwake,
     );
   }
 
@@ -28,6 +31,7 @@ class SharedPrefsFeedbackPreferencesRepository
     await Future.wait([
       _prefs.setBool(_hapticKey, preferences.hapticEnabled),
       _prefs.setBool(_soundKey, preferences.soundEnabled),
+      _prefs.setBool(_keepScreenAwakeKey, preferences.keepScreenAwake),
     ]);
   }
 }

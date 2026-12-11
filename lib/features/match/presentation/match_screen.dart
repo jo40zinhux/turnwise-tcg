@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/observability/app_analytics_provider.dart';
+import '../../../core/platform/screen_wakelock.dart';
+import '../../settings/presentation/providers/feedback_preferences_providers.dart';
+import 'services/match_wakelock_controller.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared/widgets/error_state_view.dart';
 import '../../../shared/widgets/list_screen_skeleton.dart';
@@ -34,14 +37,25 @@ class _MatchScreenState extends ConsumerState<MatchScreen> {
   bool _loggedMatchStart = false;
   bool _pickerShown = false;
   bool _setupShown = false;
+  late final MatchWakelockController _wakelock;
 
   @override
   void initState() {
     super.initState();
+    _wakelock = MatchWakelockController(ref.read(screenWakelockProvider));
+    _wakelock.sync(
+      keepAwake: ref.read(feedbackPreferencesProvider).keepScreenAwake,
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _logMatchStarted();
       _ensureTimerProfile();
     });
+  }
+
+  @override
+  void dispose() {
+    _wakelock.release();
+    super.dispose();
   }
 
   Future<void> _ensureMatchSetup(GameRules rules) async {
@@ -112,6 +126,10 @@ class _MatchScreenState extends ConsumerState<MatchScreen> {
   @override
   Widget build(BuildContext context) {
     final rulesAsync = ref.watch(gameRulesProvider(widget.gameId));
+    ref.listen<bool>(
+      feedbackPreferencesProvider.select((prefs) => prefs.keepScreenAwake),
+      (_, keepAwake) => _wakelock.sync(keepAwake: keepAwake),
+    );
 
     return Scaffold(
       appBar: AppBar(
