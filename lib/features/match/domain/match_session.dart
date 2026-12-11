@@ -9,9 +9,15 @@ class MatchSession {
   final DateTime updatedAt;
   final DateTime? startedAt;
   final TimerProfile? timerProfile;
+
+  /// Segundos acumulados antes do trecho em andamento do timer.
   final int timerElapsedSeconds;
   final int? timerRemainingSeconds;
   final bool timerIsRunning;
+
+  /// Quando o trecho atual do timer começou (relógio de parede); `null` se
+  /// pausado ou em sessões salvas antes desse campo existir.
+  final DateTime? timerRunningSince;
   final int bo3PlayerWins;
   final int bo3OpponentWins;
   final int bo3CurrentGame;
@@ -27,6 +33,7 @@ class MatchSession {
     this.timerElapsedSeconds = 0,
     this.timerRemainingSeconds,
     this.timerIsRunning = true,
+    this.timerRunningSince,
     this.bo3PlayerWins = 0,
     this.bo3OpponentWins = 0,
     this.bo3CurrentGame = 1,
@@ -52,6 +59,9 @@ class MatchSession {
       timerElapsedSeconds: json['timerElapsedSeconds'] as int? ?? 0,
       timerRemainingSeconds: json['timerRemainingSeconds'] as int?,
       timerIsRunning: json['timerIsRunning'] as bool? ?? true,
+      timerRunningSince: json['timerRunningSince'] != null
+          ? DateTime.parse(json['timerRunningSince'] as String)
+          : null,
       bo3PlayerWins: json['bo3PlayerWins'] as int? ?? 0,
       bo3OpponentWins: json['bo3OpponentWins'] as int? ?? 0,
       bo3CurrentGame: json['bo3CurrentGame'] as int? ?? 1,
@@ -71,6 +81,8 @@ class MatchSession {
       if (timerRemainingSeconds != null)
         'timerRemainingSeconds': timerRemainingSeconds,
       'timerIsRunning': timerIsRunning,
+      if (timerRunningSince != null)
+        'timerRunningSince': timerRunningSince!.toIso8601String(),
       'bo3PlayerWins': bo3PlayerWins,
       'bo3OpponentWins': bo3OpponentWins,
       'bo3CurrentGame': bo3CurrentGame,
@@ -88,6 +100,8 @@ class MatchSession {
     int? timerElapsedSeconds,
     int? timerRemainingSeconds,
     bool? timerIsRunning,
+    DateTime? timerRunningSince,
+    bool clearTimerRunningSince = false,
     int? bo3PlayerWins,
     int? bo3OpponentWins,
     int? bo3CurrentGame,
@@ -104,6 +118,9 @@ class MatchSession {
       timerRemainingSeconds:
           timerRemainingSeconds ?? this.timerRemainingSeconds,
       timerIsRunning: timerIsRunning ?? this.timerIsRunning,
+      timerRunningSince: clearTimerRunningSince
+          ? null
+          : (timerRunningSince ?? this.timerRunningSince),
       bo3PlayerWins: bo3PlayerWins ?? this.bo3PlayerWins,
       bo3OpponentWins: bo3OpponentWins ?? this.bo3OpponentWins,
       bo3CurrentGame: bo3CurrentGame ?? this.bo3CurrentGame,
