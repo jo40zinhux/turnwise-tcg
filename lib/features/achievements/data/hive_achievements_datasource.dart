@@ -2,12 +2,24 @@ import 'dart:convert';
 
 import 'package:hive_flutter/hive_flutter.dart';
 
+import '../../../core/storage/user_scoped_box_name.dart';
+
 import '../domain/user_achievement.dart';
 
+/// Conquistas desbloqueadas de um usuário, numa caixa do Hive só dele.
 class HiveAchievementsDataSource {
-  static const boxName = 'achievements';
+  /// Caixa compartilhada usada antes dos dados por usuário; só é apagada.
+  static const legacyBoxName = 'achievements';
 
+  final String boxName;
   Box<String>? _box;
+
+  HiveAchievementsDataSource({required this.boxName});
+
+  factory HiveAchievementsDataSource.forUser(String? userId) {
+    return HiveAchievementsDataSource(
+        boxName: userScopedBoxName(legacyBoxName, userId));
+  }
 
   Future<Box<String>> get box async {
     if (_box != null && _box!.isOpen) return _box!;

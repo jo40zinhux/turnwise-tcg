@@ -13,6 +13,9 @@ class _FakeMatchLocal implements HiveMatchHistoryDataSource {
   final List<MatchRecord> store = [];
 
   @override
+  String get boxName => 'fake_match_history';
+
+  @override
   Future<List<MatchRecord>> getAll() async => List.of(store);
 
   @override
@@ -48,6 +51,9 @@ class _FakeMatchRemote implements FirestoreMatchHistoryDataSource {
 
 class _FakeAchievementsLocal implements HiveAchievementsDataSource {
   final List<UserAchievement> store = [];
+
+  @override
+  String get boxName => 'fake_achievements';
 
   @override
   Future<List<UserAchievement>> getAll() async => List.of(store);

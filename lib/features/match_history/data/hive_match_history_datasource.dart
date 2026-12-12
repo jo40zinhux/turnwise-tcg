@@ -2,12 +2,24 @@ import 'dart:convert';
 
 import 'package:hive_flutter/hive_flutter.dart';
 
+import '../../../core/storage/user_scoped_box_name.dart';
+
 import '../domain/match_record.dart';
 
+/// Histórico de partidas de um usuário, numa caixa do Hive só dele.
 class HiveMatchHistoryDataSource {
-  static const boxName = 'match_history';
+  /// Caixa compartilhada usada antes dos dados por usuário; só é apagada.
+  static const legacyBoxName = 'match_history';
 
+  final String boxName;
   Box<String>? _box;
+
+  HiveMatchHistoryDataSource({required this.boxName});
+
+  factory HiveMatchHistoryDataSource.forUser(String? userId) {
+    return HiveMatchHistoryDataSource(
+        boxName: userScopedBoxName(legacyBoxName, userId));
+  }
 
   Future<Box<String>> get box async {
     if (_box != null && _box!.isOpen) return _box!;

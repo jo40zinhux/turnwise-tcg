@@ -18,7 +18,7 @@ import '../../../stats/presentation/providers/match_stats_providers.dart';
 
 final hiveMatchHistoryDataSourceProvider =
     Provider<HiveMatchHistoryDataSource>((ref) {
-  return HiveMatchHistoryDataSource();
+  return HiveMatchHistoryDataSource.forUser(ref.watch(currentUserIdProvider));
 });
 
 final firestoreMatchHistoryDataSourceProvider =
