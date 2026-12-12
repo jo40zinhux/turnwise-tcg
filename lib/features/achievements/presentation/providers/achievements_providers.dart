@@ -18,7 +18,7 @@ final bundledAchievementsDataSourceProvider =
 
 final hiveAchievementsDataSourceProvider =
     Provider<HiveAchievementsDataSource>((ref) {
-  return HiveAchievementsDataSource();
+  return HiveAchievementsDataSource.forUser(ref.watch(currentUserIdProvider));
 });
 
 final firestoreAchievementsDataSourceProvider =

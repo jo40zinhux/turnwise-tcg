@@ -15,15 +15,12 @@ void main() {
   setUp(() async {
     tempDir = await Directory.systemTemp.createTemp('turnwise_hive_test');
     Hive.init(tempDir.path);
-    dataSource = HiveMatchHistoryDataSource();
+    dataSource = HiveMatchHistoryDataSource.forUser('user-a');
     repository = MatchHistoryRepositoryImpl(dataSource);
   });
 
   tearDown(() async {
-    if (Hive.isBoxOpen(HiveMatchHistoryDataSource.boxName)) {
-      await Hive.box<String>(HiveMatchHistoryDataSource.boxName).close();
-    }
-    await Hive.deleteBoxFromDisk(HiveMatchHistoryDataSource.boxName);
+    await Hive.close();
     if (tempDir.existsSync()) {
       await tempDir.delete(recursive: true);
     }
