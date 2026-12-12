@@ -17,6 +17,9 @@ class MatchSessionPersistCoordinator {
   Timer? _debounce;
   bool _isFlushing = false;
   bool _abandoned = false;
+
+  /// Há mudança em memória ainda não gravada.
+  bool _dirty = false;
   Completer<void>? _flushCompleter;
 
   bool get isAbandoned => _abandoned;
@@ -53,6 +56,7 @@ class MatchSessionPersistCoordinator {
     if (_abandoned) return;
     final base = _pending ?? _emptySession();
     _pending = apply(base);
+    _dirty = true;
     _scheduleFlush();
   }
 
@@ -73,6 +77,8 @@ class MatchSessionPersistCoordinator {
     if (_isFlushing) {
       final inFlight = _flushCompleter;
       if (inFlight != null) await inFlight.future;
+      // Mudanças feitas durante a gravação anterior ainda precisam ir.
+      if (_dirty) await _flush();
       return;
     }
 
@@ -82,7 +88,9 @@ class MatchSessionPersistCoordinator {
     try {
       if (_abandoned || _pending == null) return;
 
-      final session = _pending!.copyWith(updatedAt: DateTime.now());
+      final snapshot = _pending!;
+      final session = snapshot.copyWith(updatedAt: DateTime.now());
+      _dirty = false;
       if (_abandoned) return;
 
       await _repository.saveSession(session);
@@ -91,7 +99,8 @@ class MatchSessionPersistCoordinator {
         return;
       }
 
-      _pending = session;
+      // Só troca se nada mudou durante a gravação; senão manteria dado velho.
+      if (identical(_pending, snapshot)) _pending = session;
       _ref.invalidate(activeMatchSessionProvider);
     } finally {
       _isFlushing = false;
