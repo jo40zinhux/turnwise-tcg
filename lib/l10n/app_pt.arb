@@ -344,6 +344,8 @@
   "settingsExperience": "Experiência",
   "settingsHaptics": "Vibração",
   "settingsHapticsDescription": "Feedback tátil em ações, fases e timer",
+  "settingsKeepScreenAwake": "Manter tela ligada",
+  "settingsKeepScreenAwakeDescription": "Evita que a tela apague durante a partida",
   "settingsSounds": "Sons",
   "settingsSoundsDescription": "Efeitos sonoros durante a partida (em breve)",
   "settingsAccount": "Conta",

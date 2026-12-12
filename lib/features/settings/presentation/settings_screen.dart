@@ -52,6 +52,17 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   const Divider(height: 1),
                   SwitchListTile(
+                    title: Text(context.l10n.settingsKeepScreenAwake),
+                    subtitle: Text(
+                      context.l10n.settingsKeepScreenAwakeDescription,
+                    ),
+                    value: prefs.keepScreenAwake,
+                    onChanged: (value) => ref
+                        .read(feedbackPreferencesProvider.notifier)
+                        .setKeepScreenAwake(value),
+                  ),
+                  const Divider(height: 1),
+                  SwitchListTile(
                     title: Text(context.l10n.settingsSounds),
                     subtitle: Text(context.l10n.settingsSoundsDescription),
                     value: prefs.soundEnabled,

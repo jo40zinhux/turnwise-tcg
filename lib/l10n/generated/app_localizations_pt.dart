@@ -784,6 +784,13 @@ class AppLocalizationsPt extends AppLocalizations {
       'Feedback tátil em ações, fases e timer';
 
   @override
+  String get settingsKeepScreenAwake => 'Manter tela ligada';
+
+  @override
+  String get settingsKeepScreenAwakeDescription =>
+      'Evita que a tela apague durante a partida';
+
+  @override
   String get settingsSounds => 'Sons';
 
   @override

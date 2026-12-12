@@ -1387,6 +1387,18 @@ abstract class AppLocalizations {
   /// **'Feedback tátil em ações, fases e timer'**
   String get settingsHapticsDescription;
 
+  /// No description provided for @settingsKeepScreenAwake.
+  ///
+  /// In pt, this message translates to:
+  /// **'Manter tela ligada'**
+  String get settingsKeepScreenAwake;
+
+  /// No description provided for @settingsKeepScreenAwakeDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Evita que a tela apague durante a partida'**
+  String get settingsKeepScreenAwakeDescription;
+
   /// No description provided for @settingsSounds.
   ///
   /// In pt, this message translates to:
