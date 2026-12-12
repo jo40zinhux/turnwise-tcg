@@ -76,15 +76,14 @@ class _MatchBodyState extends ConsumerState<MatchBody> {
   }
 
   Future<void> _handleActionPressed(String actionId) async {
-    final action =
-        widget.rules.actions.firstWhere((a) => a.id == actionId);
+    final action = widget.rules.actions.firstWhere((a) => a.id == actionId);
     final matchState = ref.read(matchStateProvider(widget.gameId));
 
     if (!ActionEnforcement.shouldPromptForTarget(
-          rules: widget.rules,
-          action: action,
-          state: matchState.engineState,
-        )) {
+      rules: widget.rules,
+      action: action,
+      state: matchState.engineState,
+    )) {
       ref.read(matchStateProvider(widget.gameId).notifier).attemptAction(
             actionId,
           );
@@ -122,10 +121,9 @@ class _MatchBodyState extends ConsumerState<MatchBody> {
     final engine = ref.read(matchEngineProvider);
     final feedbackService = ref.read(matchFeedbackServiceProvider);
 
-    final actionUsageTotal = matchState.actionUsageCount.values
-        .fold(0, (sum, count) => sum + count);
-    final showActionUndoCoach =
-        actionUsageTotal > 0 && !_undoCoachDismissed;
+    final actionUsageTotal =
+        matchState.actionUsageCount.values.fold(0, (sum, count) => sum + count);
+    final showActionUndoCoach = actionUsageTotal > 0 && !_undoCoachDismissed;
 
     final timerState = ref.watch(matchTimerProvider(widget.gameId));
 
@@ -158,8 +156,7 @@ class _MatchBodyState extends ConsumerState<MatchBody> {
       dismissedTipIds: _dismissedCoachTipIds,
     );
 
-    final showResourceBar =
-        GameRulesMetadata.showResourceBarFor(widget.gameId);
+    final showResourceBar = GameRulesMetadata.showResourceBarFor(widget.gameId);
     final board = matchState.effectsState.board;
     final showBoardPanel = board.targets.isNotEmpty;
     final boardPrefs = ref.watch(matchBoardPanelPreferencesProvider);
@@ -184,9 +181,8 @@ class _MatchBodyState extends ConsumerState<MatchBody> {
             playerWentFirst: matchState.effectsState.playerWentFirst,
             isOpponentTurn: isOpponentTurn,
             onPlayerWentFirst: notifier.setPlayerWentFirst,
-            onCompleteOpponentTurn: isOpponentTurn
-                ? notifier.completeOpponentTurn
-                : null,
+            onCompleteOpponentTurn:
+                isOpponentTurn ? notifier.completeOpponentTurn : null,
             lifeTracker: widget.rules.metadata.lifeTracker,
             effectsState: matchState.effectsState,
             onLifeAdjust: ({
@@ -226,9 +222,8 @@ class _MatchBodyState extends ConsumerState<MatchBody> {
                   onBoardChanged: notifier.updateBoard,
                   canUndoBoard: notifier.hasManualBoardUndo,
                   onUndoBoard: notifier.revertLastBoardEdit,
-                  boardInitialExpanded:
-                      boardPrefs.isExpanded(widget.gameId) ||
-                          !boardPrefs.introSeen,
+                  boardInitialExpanded: boardPrefs.isExpanded(widget.gameId) ||
+                      !boardPrefs.introSeen,
                   showBoardIntroHint: !boardPrefs.introSeen,
                   onBoardExpandedChanged: (expanded) async {
                     await boardPrefs.setExpanded(widget.gameId, expanded);

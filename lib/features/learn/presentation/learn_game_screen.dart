@@ -28,9 +28,8 @@ class LearnGameScreen extends ConsumerWidget {
     final catalogAsync = ref.watch(gameCatalogProvider);
     final theme = Theme.of(context);
 
-    final gameSummary = catalogAsync.valueOrNull
-        ?.where((g) => g.id == gameId)
-        .firstOrNull;
+    final gameSummary =
+        catalogAsync.valueOrNull?.where((g) => g.id == gameId).firstOrNull;
     final accent = gameSummary != null
         ? colorFromHex(gameSummary.accent)
         : theme.colorScheme.primary;
@@ -204,7 +203,9 @@ class _StartMatchFab extends ConsumerWidget {
           .read(learningProgressProvider(gameId).notifier)
           .markCompleted(contentVersion: contentVersion!);
     }
-    ref.read(appAnalyticsProvider).logLearningMatchStartedFromHub(gameId: gameId);
+    ref
+        .read(appAnalyticsProvider)
+        .logLearningMatchStartedFromHub(gameId: gameId);
     if (!context.mounted) return;
     context.goNamed('match', pathParameters: {'gameId': gameId});
   }

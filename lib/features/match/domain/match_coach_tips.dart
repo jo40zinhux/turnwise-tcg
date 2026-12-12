@@ -32,14 +32,15 @@ abstract final class MatchCoachTips {
 
     if (wentFirst == null) return null;
 
-    final fallbackId = '${rules.gameId}_turn_order_${wentFirst ? 'first' : 'second'}';
+    final fallbackId =
+        '${rules.gameId}_turn_order_${wentFirst ? 'first' : 'second'}';
     if (dismissedTipIds.contains(fallbackId)) return null;
 
     return MatchCoachTip(
       id: fallbackId,
       message: wentFirst
-          ? 'Você joga primeiro — confere os lembretes desta fase.'
-          : 'Oponente joga primeiro — no teu turno 1 aplicam-se as tuas regras de abertura.',
+          ? 'Você joga primeiro: confira os lembretes desta fase.'
+          : 'Oponente joga primeiro: no seu turno 1 valem as suas regras de abertura.',
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -19,23 +20,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
-  final List<Map<String, String>> _onboardingData = [
-    {
-      'headline': 'Jogue com confiança.',
-      'text':
-          'TurnWise é seu assistente inteligente para partidas presenciais de TCG.',
-    },
-    {
-      'headline': 'Nunca perca uma ação importante.',
-      'text':
-          'Checklist de turno, controle de prêmios e lembretes inteligentes durante a partida.',
-    },
-    {
-      'headline': 'Evolua a cada partida.',
-      'text':
-          'Histórico, estatísticas e conquistas para acompanhar a tua jornada.',
-    },
-  ];
+  static const _pageCount = 3;
+
+  List<({String headline, String text})> _pages(AppLocalizations l10n) => [
+        (headline: l10n.onboardingHeadline1, text: l10n.onboardingPage1),
+        (headline: l10n.onboardingHeadline2, text: l10n.onboardingPage2),
+        (headline: l10n.onboardingHeadline3, text: l10n.onboardingPage3),
+      ];
 
   @override
   void dispose() {
@@ -50,7 +41,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     }
   }
 
-  bool get _isLastPage => _currentPage == _onboardingData.length - 1;
+  bool get _isLastPage => _currentPage == _pageCount - 1;
 
   void _handlePrimaryTap() {
     if (_isLastPage) {
@@ -74,13 +65,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               alignment: Alignment.topRight,
               child: TextButton(
                 onPressed: _completeOnboarding,
-                child: Text('Pular', style: AppTypography.bodyMuted(context)),
+                child: Text(context.l10n.onboardingSkip,
+                    style: AppTypography.bodyMuted(context)),
               ),
             ),
             Expanded(
               child: PageView.builder(
                 controller: _pageController,
-                itemCount: _onboardingData.length,
+                itemCount: _pageCount,
                 onPageChanged: (index) => setState(() => _currentPage = index),
                 itemBuilder: (context, index) {
                   return Padding(
@@ -92,7 +84,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       children: [
                         AppSpacing.gapXl,
                         Text(
-                          _onboardingData[index]['headline']!,
+                          _pages(context.l10n)[index].headline,
                           textAlign: TextAlign.center,
                           style: AppTypography.headline(context).copyWith(
                             fontSize: 28,
@@ -100,7 +92,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         ),
                         AppSpacing.gapLg,
                         Text(
-                          _onboardingData[index]['text']!,
+                          _pages(context.l10n)[index].text,
                           textAlign: TextAlign.center,
                           style: AppTypography.body(context).copyWith(
                             color: AppTheme.onSurfaceMuted,
@@ -124,15 +116,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: List.generate(
-                      _onboardingData.length,
+                      _pageCount,
                       (index) => AnimatedContainer(
                         duration: const Duration(milliseconds: 250),
                         margin: const EdgeInsets.symmetric(
                           horizontal: AppSpacing.xs,
                         ),
                         height: AppSpacing.sm,
-                        width:
-                            _currentPage == index ? AppSpacing.lg : AppSpacing.sm,
+                        width: _currentPage == index
+                            ? AppSpacing.lg
+                            : AppSpacing.sm,
                         decoration: BoxDecoration(
                           color: _currentPage == index
                               ? AppTheme.primaryColor
@@ -151,7 +144,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       child: AnimatedSwitcher(
                         duration: const Duration(milliseconds: 200),
                         child: Text(
-                          _isLastPage ? 'Começar' : 'Seguinte',
+                          _isLastPage
+                              ? context.l10n.onboardingStart
+                              : context.l10n.onboardingNext,
                           key: ValueKey(_isLastPage),
                           style: AppTypography.button(context).copyWith(
                             fontSize: 18,

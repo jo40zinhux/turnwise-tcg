@@ -8,11 +8,15 @@ import 'package:turnwise_tcg/features/auth/providers/auth_providers.dart';
 import 'package:turnwise_tcg/features/games/domain/game_summary.dart';
 import 'package:turnwise_tcg/features/home/presentation/widgets/all_games_section.dart';
 
+import '../../support/l10n_test_helpers.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('long press on catalog card opens learn hub route', (tester) async {
-    SharedPreferences.setMockInitialValues({'home_carousel_scroll_hint_seen': true});
+  testWidgets('long press on catalog card opens learn hub route',
+      (tester) async {
+    SharedPreferences.setMockInitialValues(
+        {'home_carousel_scroll_hint_seen': true});
     final prefs = await SharedPreferences.getInstance();
 
     const games = [
@@ -33,8 +37,8 @@ void main() {
             body: AllGamesSection(
               games: games,
               onGameTap: (_) {},
-              onGameLearn: (gameId) =>
-                  context.pushNamed('learnGame', pathParameters: {'gameId': gameId}),
+              onGameLearn: (gameId) => context
+                  .pushNamed('learnGame', pathParameters: {'gameId': gameId}),
             ),
           ),
           routes: [
@@ -57,6 +61,9 @@ void main() {
         ],
         child: MaterialApp.router(
           theme: AppTheme.darkTheme,
+          localizationsDelegates: testLocalizationsDelegates,
+          supportedLocales: testSupportedLocales,
+          locale: testLocale,
           routerConfig: router,
         ),
       ),

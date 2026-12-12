@@ -21,9 +21,8 @@ class BoardMetadata {
     final flags = json['flags'];
 
     return BoardMetadata(
-      slotLabels: labels is List
-          ? labels.map((e) => e.toString()).toList()
-          : const [],
+      slotLabels:
+          labels is List ? labels.map((e) => e.toString()).toList() : const [],
       flagSpecs: flags is List
           ? flags
               .map((e) => _flagSpecFromJson(e as Map<String, dynamic>))

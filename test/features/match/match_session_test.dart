@@ -60,6 +60,23 @@ void main() {
       expect(restored.timerElapsedSeconds, 120);
       expect(restored.bo3CurrentGame, 2);
     });
+
+    test('serializes timerRunningSince and omits it when paused', () {
+      final since = DateTime.parse('2026-12-11T20:00:00.000');
+      final running = MatchSession(
+        gameId: 'pokemon',
+        currentPhaseIndex: 0,
+        actionUsageCount: const {},
+        updatedAt: since,
+        timerRunningSince: since,
+      );
+
+      expect(MatchSession.fromJson(running.toJson()).timerRunningSince, since);
+
+      final paused = running.copyWith(clearTimerRunningSince: true);
+      expect(paused.toJson().containsKey('timerRunningSince'), isFalse);
+      expect(MatchSession.fromJson(paused.toJson()).timerRunningSince, isNull);
+    });
   });
 
   group('SharedPreferencesMatchSessionRepository', () {

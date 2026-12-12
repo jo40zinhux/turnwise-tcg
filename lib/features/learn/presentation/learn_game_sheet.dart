@@ -12,7 +12,8 @@ import 'widgets/learning_section_card.dart';
 
 /// Shows a modal bottom sheet with the learning hub for use inside a match.
 /// Does NOT navigate away from the current route.
-Future<void> showLearnGameSheet(BuildContext context, {required String gameId}) {
+Future<void> showLearnGameSheet(BuildContext context,
+    {required String gameId}) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -34,9 +35,8 @@ class _LearnGameSheet extends ConsumerWidget {
     final catalogAsync = ref.watch(gameCatalogProvider);
     final theme = Theme.of(context);
 
-    final gameSummary = catalogAsync.valueOrNull
-        ?.where((g) => g.id == gameId)
-        .firstOrNull;
+    final gameSummary =
+        catalogAsync.valueOrNull?.where((g) => g.id == gameId).firstOrNull;
     final accent = gameSummary != null
         ? colorFromHex(gameSummary.accent)
         : theme.colorScheme.primary;

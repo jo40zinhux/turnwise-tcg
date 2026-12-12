@@ -46,13 +46,15 @@ void main() {
       );
     });
 
-    test('actionUsed triggers selection haptic and action tick sound', () async {
+    test('actionUsed triggers selection haptic and action tick sound',
+        () async {
       await service.actionUsed();
       expect(haptics.events, ['selection']);
       expect(sounds.events, [MatchSound.actionTick]);
     });
 
-    test('actionUnavailable triggers light haptic and unavailable sound', () async {
+    test('actionUnavailable triggers light haptic and unavailable sound',
+        () async {
       await service.actionUnavailable();
       expect(haptics.events, ['light']);
       expect(sounds.events, [MatchSound.actionUnavailable]);
@@ -76,7 +78,8 @@ void main() {
       expect(sounds.events, [MatchSound.turnEnd]);
     });
 
-    test('achievementUnlocked triggers heavy haptic and unlock sound', () async {
+    test('achievementUnlocked triggers heavy haptic and unlock sound',
+        () async {
       await service.achievementUnlocked();
       expect(haptics.events, ['heavy']);
       expect(sounds.events, [MatchSound.achievementUnlock]);

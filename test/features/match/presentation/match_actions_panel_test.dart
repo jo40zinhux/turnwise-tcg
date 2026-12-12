@@ -4,12 +4,20 @@ import 'package:turnwise_tcg/core/theme/app_theme.dart';
 import 'package:turnwise_tcg/features/match/domain/action_rule.dart';
 import 'package:turnwise_tcg/features/match/presentation/widgets/match_actions_panel.dart';
 import 'package:turnwise_tcg/shared/widgets/match_action_chip.dart';
+import '../../../support/l10n_test_helpers.dart';
 
 const _actions = [
-  ActionRule(id: 'attack', name: 'Atacar', allowedPhases: ['main'], validations: []),
-  ActionRule(id: 'defend', name: 'Defender', allowedPhases: ['main'], validations: []),
-  ActionRule(id: 'play', name: 'Jogar carta', allowedPhases: ['main'], validations: []),
-  ActionRule(id: 'pass', name: 'Passar', allowedPhases: ['main'], validations: []),
+  ActionRule(
+      id: 'attack', name: 'Atacar', allowedPhases: ['main'], validations: []),
+  ActionRule(
+      id: 'defend', name: 'Defender', allowedPhases: ['main'], validations: []),
+  ActionRule(
+      id: 'play',
+      name: 'Jogar carta',
+      allowedPhases: ['main'],
+      validations: []),
+  ActionRule(
+      id: 'pass', name: 'Passar', allowedPhases: ['main'], validations: []),
 ];
 
 Widget _wrap({
@@ -20,6 +28,9 @@ Widget _wrap({
   VoidCallback? onUnavailable,
 }) {
   return MaterialApp(
+    localizationsDelegates: testLocalizationsDelegates,
+    supportedLocales: testSupportedLocales,
+    locale: testLocale,
     theme: AppTheme.darkTheme,
     home: Scaffold(
       body: Padding(
@@ -50,7 +61,8 @@ void main() {
       expect(find.byType(MatchActionChip), findsNWidgets(_actions.length));
     });
 
-    testWidgets('does not use horizontal scroll (no SingleChildScrollView)', (tester) async {
+    testWidgets('does not use horizontal scroll (no SingleChildScrollView)',
+        (tester) async {
       await tester.pumpWidget(_wrap(
         usage: const {},
         maxUsage: (_) => null,
@@ -77,7 +89,9 @@ void main() {
       expect(pressed, 'defend');
     });
 
-    testWidgets('exhausted action calls onActionUnavailable instead of onAction', (tester) async {
+    testWidgets(
+        'exhausted action calls onActionUnavailable instead of onAction',
+        (tester) async {
       String? pressed;
       var unavailable = 0;
       await tester.pumpWidget(_wrap(
@@ -97,6 +111,9 @@ void main() {
 
     testWidgets('empty actions list renders nothing', (tester) async {
       await tester.pumpWidget(MaterialApp(
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: testSupportedLocales,
+        locale: testLocale,
         theme: AppTheme.darkTheme,
         home: Scaffold(
           body: MatchActionsPanel(
@@ -128,7 +145,8 @@ void main() {
       expect(reverted, 'attack');
     });
 
-    testWidgets('long press on multi-use used action triggers revert', (tester) async {
+    testWidgets('long press on multi-use used action triggers revert',
+        (tester) async {
       String? reverted;
       await tester.pumpWidget(_wrap(
         usage: const {'attack': 1},

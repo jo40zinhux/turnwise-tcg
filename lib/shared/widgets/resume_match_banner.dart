@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
+import '../../core/l10n/l10n.dart';
 
 class ResumeMatchBanner extends StatelessWidget {
   final String gameName;
@@ -39,26 +40,26 @@ class ResumeMatchBanner extends StatelessWidget {
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Text(
-                    'Partida em andamento',
+                    context.l10n.resumeInProgress,
                     style: AppTypography.cardTitle(context),
                   ),
                 ),
                 IconButton(
                   onPressed: onDismiss,
                   icon: const Icon(Icons.close, size: 20),
-                  tooltip: 'Descartar partida',
+                  tooltip: context.l10n.resumeDiscard,
                 ),
               ],
             ),
             AppSpacing.gapXs,
             Text(
-              'Continuar $gameName',
+              context.l10n.resumeContinueGame(gameName),
               style: AppTypography.bodyMuted(context),
             ),
             AppSpacing.gapMd,
             ElevatedButton(
               onPressed: onResume,
-              child: const Text('Retomar partida'),
+              child: Text(context.l10n.resumeMatch),
             ),
           ],
         ),

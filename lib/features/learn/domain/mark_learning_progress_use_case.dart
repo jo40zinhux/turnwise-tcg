@@ -17,7 +17,8 @@ class MarkLearningProgressUseCase {
     );
   }
 
-  Future<void> markCompleted(String gameId, {required int contentVersion}) async {
+  Future<void> markCompleted(String gameId,
+      {required int contentVersion}) async {
     final current = _repository.getProgress(gameId);
     await _repository.saveProgress(
       current.copyWith(

@@ -7,6 +7,7 @@ import 'package:turnwise_tcg/features/match/domain/game_rules.dart';
 import 'package:turnwise_tcg/features/match/presentation/widgets/match_actions_panel.dart';
 
 import '../support/rules_test_harness.dart';
+import '../../../support/l10n_test_helpers.dart';
 
 /// Actions expected to show manual-reminder badges per game.
 const kExpectedReminderActions = {
@@ -21,6 +22,9 @@ const kExpectedReminderActions = {
 
 Widget _panelFor(GameRules rules, List<ActionRule> actions) {
   return MaterialApp(
+    localizationsDelegates: testLocalizationsDelegates,
+    supportedLocales: testSupportedLocales,
+    locale: testLocale,
     theme: AppTheme.darkTheme,
     home: Scaffold(
       body: Padding(
@@ -43,7 +47,8 @@ void main() {
 
   group('Reminder badges across all games', () {
     for (final gameId in kAllGameIds) {
-      testWidgets('$gameId shows info badge on condition actions', (tester) async {
+      testWidgets('$gameId shows info badge on condition actions',
+          (tester) async {
         final rules = await RulesTestHarness.loadRules(gameId);
         final expectedIds = kExpectedReminderActions[gameId] ?? [];
 
@@ -63,9 +68,8 @@ void main() {
           return;
         }
 
-        final reminderActions = rules.actions
-            .where((a) => expectedIds.contains(a.id))
-            .toList();
+        final reminderActions =
+            rules.actions.where((a) => expectedIds.contains(a.id)).toList();
 
         await tester.pumpWidget(_panelFor(rules, reminderActions));
         await tester.pumpAndSettle();

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../shared/widgets/phase_tile.dart';
 import '../../domain/turn_phase.dart';
@@ -49,7 +50,7 @@ class MatchPhaseSliver extends StatelessWidget {
                             onPhaseViewModeChanged();
                           },
                           icon: const Icon(Icons.unfold_less_rounded, size: 18),
-                          label: const Text('Mostrar só fase atual'),
+                          label: Text(context.l10n.phasesShowCurrentOnly),
                         )
                       : TextButton.icon(
                           onPressed: () {
@@ -57,9 +58,8 @@ class MatchPhaseSliver extends StatelessWidget {
                             onPhaseViewModeChanged();
                           },
                           icon: const Icon(Icons.unfold_more_rounded, size: 18),
-                          label: Text(
-                            'Ver todas as fases (${phases.length})',
-                          ),
+                          label:
+                              Text(context.l10n.phasesShowAll(phases.length)),
                         ),
                 ),
               ),

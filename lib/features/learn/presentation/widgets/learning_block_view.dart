@@ -16,7 +16,8 @@ class LearningBlockView extends StatelessWidget {
     final semantic = context.semantic;
     return switch (block.type) {
       LearningBlockType.text => _TextBlock(content: block.content ?? ''),
-      LearningBlockType.bulletList => _BulletListBlock(items: block.items ?? []),
+      LearningBlockType.bulletList =>
+        _BulletListBlock(items: block.items ?? []),
       LearningBlockType.warning => _CalloutBlock(
           content: block.content ?? '',
           icon: Icons.warning_amber_rounded,

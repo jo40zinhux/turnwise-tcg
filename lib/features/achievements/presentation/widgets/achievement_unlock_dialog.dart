@@ -8,6 +8,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/icon_mapper.dart';
 import '../../domain/achievement_definition.dart';
+import '../../../../core/l10n/l10n.dart';
 
 Future<void> showAchievementUnlockDialog(
   BuildContext context,
@@ -61,10 +62,8 @@ class _UnlockDialogState extends ConsumerState<_UnlockDialog>
 
   @override
   Widget build(BuildContext context) {
-    final isMultiple = widget.achievements.length > 1;
-    final title = isMultiple
-        ? '${widget.achievements.length} conquistas desbloqueadas!'
-        : 'Conquista desbloqueada!';
+    final title =
+        context.l10n.achievementsUnlockedCount(widget.achievements.length);
 
     return FadeTransition(
       opacity: _fade,
@@ -79,8 +78,7 @@ class _UnlockDialogState extends ConsumerState<_UnlockDialog>
               children: [
                 for (final achievement in widget.achievements) ...[
                   _AchievementContent(achievement: achievement),
-                  if (achievement != widget.achievements.last)
-                    AppSpacing.gapMd,
+                  if (achievement != widget.achievements.last) AppSpacing.gapMd,
                 ],
               ],
             ),
@@ -88,7 +86,7 @@ class _UnlockDialogState extends ConsumerState<_UnlockDialog>
           actions: [
             FilledButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Continuar'),
+              child: Text(context.l10n.commonContinue),
             ),
           ],
         ),
@@ -133,7 +131,8 @@ class _AchievementContent extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(achievement.title, style: AppTypography.cardTitle(context)),
+                Text(achievement.title,
+                    style: AppTypography.cardTitle(context)),
                 AppSpacing.gapXs,
                 Text(
                   achievement.description,

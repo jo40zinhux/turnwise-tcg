@@ -20,8 +20,7 @@ class GameRulesMetadata {
   });
 
   /// Coin-flip setup is shown for every game unless explicitly opted out.
-  bool get requiresWentFirstSetup =>
-      !setupPrompts.contains('skip_coin_flip');
+  bool get requiresWentFirstSetup => !setupPrompts.contains('skip_coin_flip');
 
   static const resourceGameIds = {'one_piece', 'flesh_and_blood', 'riftbound'};
 
@@ -47,7 +46,8 @@ class GameRulesMetadata {
       firstTurnHint: json['firstTurnHint'] as String?,
       coachTips: tips is List
           ? tips
-              .map((e) => CoachTipDefinition.fromJson(e as Map<String, dynamic>))
+              .map(
+                  (e) => CoachTipDefinition.fromJson(e as Map<String, dynamic>))
               .toList()
           : const [],
       board: BoardMetadata.fromJson(json['board'] as Map<String, dynamic>?),

@@ -41,6 +41,27 @@ void main() {
       expect(loaded.hapticEnabled, true);
       expect(loaded.soundEnabled, false);
     });
+
+    test('keepScreenAwake defaults to on', () async {
+      final prefs = await SharedPreferences.getInstance();
+      final repo = SharedPrefsFeedbackPreferencesRepository(prefs);
+
+      expect(repo.load().keepScreenAwake, isTrue);
+    });
+
+    test('keepScreenAwake round-trips without touching other flags', () async {
+      final prefs = await SharedPreferences.getInstance();
+      final repo = SharedPrefsFeedbackPreferencesRepository(prefs);
+
+      await repo.save(
+        FeedbackPreferences.defaults.copyWith(keepScreenAwake: false),
+      );
+
+      final loaded = repo.load();
+      expect(loaded.keepScreenAwake, isFalse);
+      expect(loaded.hapticEnabled, isTrue);
+      expect(loaded.soundEnabled, isTrue);
+    });
   });
 
   group('FeedbackPreferences value equality', () {
@@ -54,7 +75,15 @@ void main() {
     test('not equal when a field differs', () {
       expect(
         const FeedbackPreferences(hapticEnabled: true, soundEnabled: true),
-        isNot(const FeedbackPreferences(hapticEnabled: false, soundEnabled: true)),
+        isNot(const FeedbackPreferences(
+            hapticEnabled: false, soundEnabled: true)),
+      );
+    });
+
+    test('not equal when keepScreenAwake differs', () {
+      expect(
+        FeedbackPreferences.defaults,
+        isNot(FeedbackPreferences.defaults.copyWith(keepScreenAwake: false)),
       );
     });
   });

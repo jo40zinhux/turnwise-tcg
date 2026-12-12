@@ -4,9 +4,13 @@ import 'package:turnwise_tcg/core/theme/app_semantic_colors.dart';
 import 'package:turnwise_tcg/core/theme/app_theme.dart';
 import 'package:turnwise_tcg/features/match/domain/match_feedback.dart';
 import 'package:turnwise_tcg/features/match/presentation/utils/match_feedback_snackbar.dart';
+import '../../../support/l10n_test_helpers.dart';
 
 Widget _scaffold({required void Function(BuildContext) onReady}) {
   return MaterialApp(
+    localizationsDelegates: testLocalizationsDelegates,
+    supportedLocales: testSupportedLocales,
+    locale: testLocale,
     theme: AppTheme.darkTheme,
     home: Scaffold(
       body: Builder(
@@ -21,12 +25,14 @@ Widget _scaffold({required void Function(BuildContext) onReady}) {
 
 void main() {
   group('showMatchFeedbackSnackBar', () {
-    testWidgets('renders error variant using danger tokens and 3s duration', (tester) async {
+    testWidgets('renders error variant using danger tokens and 3s duration',
+        (tester) async {
       await tester.pumpWidget(_scaffold(
         onReady: (ctx) {
           showMatchFeedbackSnackBar(
             ctx,
-            const MatchFeedback(message: 'Erro de fase', type: MatchFeedbackType.error),
+            const MatchFeedback(
+                message: 'Erro de fase', type: MatchFeedbackType.error),
           );
         },
       ));
@@ -45,7 +51,8 @@ void main() {
         onReady: (ctx) {
           showMatchFeedbackSnackBar(
             ctx,
-            const MatchFeedback(message: 'Pronto!', type: MatchFeedbackType.success),
+            const MatchFeedback(
+                message: 'Pronto!', type: MatchFeedbackType.success),
           );
         },
       ));

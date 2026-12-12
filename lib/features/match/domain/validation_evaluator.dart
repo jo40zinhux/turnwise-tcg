@@ -66,7 +66,8 @@ abstract final class ValidationEvaluator {
     return state.effectsState.playerWentFirst == true;
   }
 
-  static bool _resourceBlocked(ValidationRule validation, MatchEngineState state) {
+  static bool _resourceBlocked(
+      ValidationRule validation, MatchEngineState state) {
     final cost = validation.params['cost'] as int? ?? 1;
     final pool = state.effectsState.resources;
 

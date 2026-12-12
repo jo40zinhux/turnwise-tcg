@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:turnwise_tcg/core/theme/app_semantic_colors.dart';
 import 'package:turnwise_tcg/core/theme/app_theme.dart';
+import '../../support/l10n_test_helpers.dart';
 
 void main() {
   group('AppSemanticTheme', () {
@@ -30,9 +31,13 @@ void main() {
     });
   });
 
-  testWidgets('dark theme registers AppSemanticTheme extension', (tester) async {
+  testWidgets('dark theme registers AppSemanticTheme extension',
+      (tester) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: testSupportedLocales,
+        locale: testLocale,
         theme: AppTheme.darkTheme,
         home: Builder(
           builder: (context) {
@@ -46,9 +51,13 @@ void main() {
     );
   });
 
-  testWidgets('context.semantic shortcut works without dependency on Theme', (tester) async {
+  testWidgets('context.semantic shortcut works without dependency on Theme',
+      (tester) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: testSupportedLocales,
+        locale: testLocale,
         theme: AppTheme.darkTheme,
         home: Builder(
           builder: (context) {
@@ -60,9 +69,13 @@ void main() {
     );
   });
 
-  testWidgets('context.semantic falls back to dark when extension missing', (tester) async {
+  testWidgets('context.semantic falls back to dark when extension missing',
+      (tester) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: testSupportedLocales,
+        locale: testLocale,
         home: Builder(
           builder: (context) {
             expect(context.semantic.danger, AppSemanticTheme.dark.danger);

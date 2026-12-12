@@ -5,7 +5,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../domain/match_session.dart';
 import '../domain/match_session_repository.dart';
 
-class SharedPreferencesMatchSessionRepository implements MatchSessionRepository {
+class SharedPreferencesMatchSessionRepository
+    implements MatchSessionRepository {
   static const _storageKey = 'active_match_session';
 
   final SharedPreferences _prefs;

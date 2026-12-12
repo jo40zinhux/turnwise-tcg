@@ -102,8 +102,7 @@ class MatchEffectsState {
       life: life ?? this.life,
       board: board ?? this.board,
       boardUndoStack: boardUndoStack ?? this.boardUndoStack,
-      manualBoardUndoStack:
-          manualBoardUndoStack ?? this.manualBoardUndoStack,
+      manualBoardUndoStack: manualBoardUndoStack ?? this.manualBoardUndoStack,
       isOpponentTurn: isOpponentTurn ?? this.isOpponentTurn,
     );
   }

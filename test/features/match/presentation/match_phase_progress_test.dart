@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:turnwise_tcg/features/match/presentation/widgets/match_phase_progress.dart';
+import '../../../support/l10n_test_helpers.dart';
 
 Widget _wrap(Widget child) => MaterialApp(
+      localizationsDelegates: testLocalizationsDelegates,
+      supportedLocales: testSupportedLocales,
+      locale: testLocale,
       theme: ThemeData.dark(),
       home: Scaffold(
         body: Padding(padding: const EdgeInsets.all(16), child: child),

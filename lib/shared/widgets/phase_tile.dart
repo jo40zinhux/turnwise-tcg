@@ -5,6 +5,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/utils/icon_mapper.dart';
 import '../../features/match/domain/turn_phase.dart';
+import '../../core/l10n/l10n.dart';
 
 class PhaseTile extends StatelessWidget {
   final TurnPhase phase;
@@ -68,7 +69,9 @@ class PhaseTile extends StatelessWidget {
               milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 250,
             ),
             child: Icon(
-              isPast ? Icons.check_circle_rounded : getIconFromString(phase.iconCode),
+              isPast
+                  ? Icons.check_circle_rounded
+                  : getIconFromString(phase.iconCode),
               key: ValueKey(isPast),
               color: iconColor,
               size: 28,
@@ -87,7 +90,8 @@ class PhaseTile extends StatelessWidget {
                 ),
                 if (isCurrent) ...[
                   AppSpacing.gapXs,
-                  Text(phase.description, style: AppTypography.caption(context)),
+                  Text(phase.description,
+                      style: AppTypography.caption(context)),
                 ],
               ],
             ),
@@ -115,7 +119,7 @@ class PhaseTile extends StatelessWidget {
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(ctx),
-                        child: const Text('Entendi'),
+                        child: Text(context.l10n.commonGotIt),
                       ),
                     ],
                   ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -86,7 +87,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
               const TurnWiseLogo(size: 80),
               AppSpacing.gapLg,
               Text(
-                'TurnWise',
+                context.l10n.appTitle,
                 style: AppTypography.headline(context).copyWith(
                   fontSize: 32,
                   fontWeight: FontWeight.w200,

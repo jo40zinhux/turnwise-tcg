@@ -7,7 +7,8 @@ import '../../domain/recent_game_summary.dart';
 
 const _recentGamesLimit = 4;
 
-final recentGamesProvider = FutureProvider<List<RecentGameSummary>>((ref) async {
+final recentGamesProvider =
+    FutureProvider<List<RecentGameSummary>>((ref) async {
   final records =
       await ref.watch(matchHistoryRepositoryProvider).getRecent(limit: 50);
   if (records.isEmpty) return const [];

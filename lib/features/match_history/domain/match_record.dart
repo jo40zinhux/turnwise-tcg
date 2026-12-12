@@ -75,7 +75,8 @@ class MatchRecord {
       outcome: MatchOutcome.fromStorageKey(json['outcome'] as String?) ??
           MatchOutcome.abandoned,
       notes: json['notes'] as String?,
-      timerProfile: TimerProfile.fromStorageKey(json['timerProfile'] as String?),
+      timerProfile:
+          TimerProfile.fromStorageKey(json['timerProfile'] as String?),
       roundsPlayed: json['roundsPlayed'] as int?,
       lifePlayer: _parseLifeMap(json['lifePlayer']),
       lifeOpponent: _parseLifeMap(json['lifeOpponent']),

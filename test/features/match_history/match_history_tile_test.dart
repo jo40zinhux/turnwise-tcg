@@ -6,6 +6,7 @@ import 'package:turnwise_tcg/features/match_history/domain/match_outcome.dart';
 import 'package:turnwise_tcg/features/match_history/domain/match_record.dart';
 import 'package:turnwise_tcg/features/match_history/domain/sync_status.dart';
 import 'package:turnwise_tcg/features/match_history/presentation/widgets/match_history_tile.dart';
+import '../../support/l10n_test_helpers.dart';
 
 MatchRecord _record(MatchOutcome outcome) {
   final now = DateTime(2026, 5, 19, 20, 0);
@@ -21,8 +22,12 @@ MatchRecord _record(MatchOutcome outcome) {
 }
 
 Widget _wrap(Widget child) => MaterialApp(
+      localizationsDelegates: testLocalizationsDelegates,
+      supportedLocales: testSupportedLocales,
+      locale: testLocale,
       theme: AppTheme.darkTheme,
-      home: Scaffold(body: Padding(padding: const EdgeInsets.all(16), child: child)),
+      home: Scaffold(
+          body: Padding(padding: const EdgeInsets.all(16), child: child)),
     );
 
 void main() {

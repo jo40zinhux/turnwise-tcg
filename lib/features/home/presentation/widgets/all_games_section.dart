@@ -11,6 +11,7 @@ import '../providers/home_carousel_hint_provider.dart';
 import 'home_game_carousel.dart';
 import 'home_games_grid_sheet.dart';
 import 'home_section_header.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class AllGamesSection extends ConsumerStatefulWidget {
   final List<GameSummary> games;
@@ -37,7 +38,8 @@ class _AllGamesSectionState extends ConsumerState<AllGamesSection> {
   void initState() {
     super.initState();
     _hintNotifier = ref.read(homeCarouselScrollHintSeenProvider.notifier);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _syncCarouselLifecycle());
+    WidgetsBinding.instance
+        .addPostFrameCallback((_) => _syncCarouselLifecycle());
   }
 
   @override
@@ -72,20 +74,20 @@ class _AllGamesSectionState extends ConsumerState<AllGamesSection> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         HomeSectionHeader(
-          title: 'Todos os jogos (${widget.games.length})',
-          actionLabel: showSeeAll ? 'Ver todos' : null,
+          title: context.l10n.homeAllGamesCount(widget.games.length),
+          actionLabel: showSeeAll ? context.l10n.commonSeeAll : null,
           onAction: showSeeAll
               ? () {
                   hintNotifier.markHintSeen();
                   showHomeGamesGridSheet(
                     context,
-                    title: 'Todos os jogos',
+                    title: context.l10n.homeAllGames,
                     games: [
                       for (final game in widget.games)
                         HomeGamesGridEntry(
                           gameId: game.id,
                           title: game.name,
-                          subtitle: 'Jogar!',
+                          subtitle: context.l10n.homePlayGame,
                           icon: getIconFromString(game.iconCode),
                           accent: colorFromHex(game.accent),
                           variant: HomeGameCardVariant.catalog,
@@ -100,8 +102,7 @@ class _AllGamesSectionState extends ConsumerState<AllGamesSection> {
         if (!hintState.seen && showSeeAll) ...[
           AppSpacing.gapSm,
           CoachTipBanner(
-            message:
-                'Desliza para ver mais jogos, ou toca em Ver todos para a lista completa.',
+            message: context.l10n.homeCarouselHint,
             onDismiss: () {
               hintNotifier.markHintSeen();
               ref.read(appAnalyticsProvider).logCoachTipDismissed(
@@ -122,7 +123,7 @@ class _AllGamesSectionState extends ConsumerState<AllGamesSection> {
 
             return HomeGameCarouselCard(
               title: game.name,
-              subtitle: 'Jogar!',
+              subtitle: context.l10n.homePlayGame,
               icon: getIconFromString(game.iconCode),
               accent: accent,
               variant: HomeGameCardVariant.catalog,

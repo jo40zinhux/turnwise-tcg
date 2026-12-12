@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:turnwise_tcg/features/match/domain/board_target.dart';
 import 'package:turnwise_tcg/features/match/domain/match_board_state.dart';
 import 'package:turnwise_tcg/features/match/presentation/widgets/match_board_panel.dart';
+import '../../../support/l10n_test_helpers.dart';
 
 void main() {
   testWidgets('MatchBoardPanel shows collapsed summary before expanding',
@@ -15,6 +16,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: testSupportedLocales,
+        locale: testLocale,
         theme: ThemeData.dark(),
         home: Scaffold(
           body: MatchBoardPanel(
@@ -33,7 +37,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.text('Marca aqui o que está no tabuleiro físico — toca para expandir.'),
+      find.text(testL10n.boardHint),
       findsOneWidget,
     );
     expect(find.text('Ativo'), findsNothing);
@@ -55,6 +59,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: testSupportedLocales,
+        locale: testLocale,
         theme: ThemeData.dark(),
         home: Scaffold(
           body: MatchBoardPanel(
@@ -73,11 +80,15 @@ void main() {
     expect(board.targets.first.enteredThisTurn, isTrue);
   });
 
-  testWidgets('MatchBoardPanel shows undo when canUndo is true', (tester) async {
+  testWidgets('MatchBoardPanel shows undo when canUndo is true',
+      (tester) async {
     var undoCount = 0;
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: testSupportedLocales,
+        locale: testLocale,
         theme: ThemeData.dark(),
         home: Scaffold(
           body: MatchBoardPanel(
@@ -105,7 +116,7 @@ void main() {
   testWidgets('MatchBoardPanel offers undo snackbar after removing a slot',
       (tester) async {
     var undoCount = 0;
-  MatchBoardState board = MatchBoardState(
+    MatchBoardState board = MatchBoardState(
       targets: const [
         BoardTarget(id: 'slot_0', label: 'Ativo'),
         BoardTarget(id: 'slot_1', label: 'Banco'),
@@ -114,6 +125,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: testSupportedLocales,
+        locale: testLocale,
         theme: ThemeData.dark(),
         home: Scaffold(
           body: MatchBoardPanel(
@@ -146,6 +160,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: testSupportedLocales,
+        locale: testLocale,
         theme: ThemeData.dark(),
         home: Scaffold(
           body: MatchBoardPanel(

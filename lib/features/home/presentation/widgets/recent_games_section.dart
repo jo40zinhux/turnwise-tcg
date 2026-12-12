@@ -11,6 +11,7 @@ import '../providers/home_carousel_hint_provider.dart';
 import 'home_game_carousel.dart';
 import 'home_games_grid_sheet.dart';
 import 'home_section_header.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class RecentGamesSection extends ConsumerWidget {
   final List<RecentGameSummary> games;
@@ -38,7 +39,7 @@ class RecentGamesSection extends ConsumerWidget {
     List<HomeGamesGridEntry> gridEntries() {
       return [
         for (final recent in games)
-          _gridEntryFor(recent, catalogById, Theme.of(context)),
+          _gridEntryFor(context, recent, catalogById, Theme.of(context)),
       ];
     }
 
@@ -46,14 +47,14 @@ class RecentGamesSection extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         HomeSectionHeader(
-          title: 'Jogos recentes (${games.length})',
-          actionLabel: showSeeAll ? 'Ver todos' : null,
+          title: context.l10n.homeRecentGamesCount(games.length),
+          actionLabel: showSeeAll ? context.l10n.commonSeeAll : null,
           onAction: showSeeAll
               ? () {
                   hintNotifier.markHintSeen();
                   showHomeGamesGridSheet(
                     context,
-                    title: 'Jogos recentes',
+                    title: context.l10n.homeRecentGames,
                     games: gridEntries(),
                     onGameTap: onGameTap,
                     onGameLearn: onGameLearn,
@@ -77,8 +78,7 @@ class RecentGamesSection extends ConsumerWidget {
 
             return HomeGameCarouselCard(
               title: recent.gameName,
-              subtitle:
-                  '${recent.recentMatchCount} partida${recent.recentMatchCount == 1 ? '' : 's'}',
+              subtitle: context.l10n.homeMatchCount(recent.recentMatchCount),
               icon: icon,
               accent: accent,
               variant: HomeGameCardVariant.recent,
@@ -94,6 +94,7 @@ class RecentGamesSection extends ConsumerWidget {
   }
 
   HomeGamesGridEntry _gridEntryFor(
+    BuildContext context,
     RecentGameSummary recent,
     Map<String, GameSummary> catalogById,
     ThemeData theme,
@@ -109,8 +110,7 @@ class RecentGamesSection extends ConsumerWidget {
     return HomeGamesGridEntry(
       gameId: recent.gameId,
       title: recent.gameName,
-      subtitle:
-          '${recent.recentMatchCount} partida${recent.recentMatchCount == 1 ? '' : 's'}',
+      subtitle: context.l10n.homeMatchCount(recent.recentMatchCount),
       icon: icon,
       accent: accent,
       variant: HomeGameCardVariant.recent,

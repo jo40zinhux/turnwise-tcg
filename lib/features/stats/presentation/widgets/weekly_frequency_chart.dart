@@ -4,6 +4,7 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/weekly_play_count.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class WeeklyFrequencyChart extends StatelessWidget {
   final List<WeeklyPlayCount> weeks;
@@ -20,7 +21,8 @@ class WeeklyFrequencyChart extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Frequência semanal', style: AppTypography.label(context)),
+        Text(context.l10n.statsWeeklyFrequency,
+            style: AppTypography.label(context)),
         AppSpacing.gapMd,
         SizedBox(
           height: 120,

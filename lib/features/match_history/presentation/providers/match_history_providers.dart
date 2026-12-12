@@ -26,8 +26,7 @@ final firestoreMatchHistoryDataSourceProvider =
   return FirestoreMatchHistoryDataSource();
 });
 
-final matchHistoryRepositoryProvider =
-    Provider<MatchHistoryRepository>((ref) {
+final matchHistoryRepositoryProvider = Provider<MatchHistoryRepository>((ref) {
   return MatchHistoryRepositoryImpl(
     ref.watch(hiveMatchHistoryDataSourceProvider),
   );

@@ -26,8 +26,14 @@ class ActionRule {
   factory ActionRule.fromJson(Map<String, dynamic> json) {
     // Extract unknown keys into metadata
     final knownKeys = {
-      'id', 'name', 'allowedPhases', 'validations',
-      'trackUsage', 'cooldown', 'requiresTarget', 'opponentTurnOnly',
+      'id',
+      'name',
+      'allowedPhases',
+      'validations',
+      'trackUsage',
+      'cooldown',
+      'requiresTarget',
+      'opponentTurnOnly',
     };
     final meta = <String, dynamic>{};
     json.forEach((key, value) {
@@ -47,4 +53,3 @@ class ActionRule {
     );
   }
 }
-

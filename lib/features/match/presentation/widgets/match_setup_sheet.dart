@@ -10,6 +10,7 @@ import '../../domain/match_life_state.dart';
 import '../../domain/match_setup_copy.dart';
 import '../../domain/match_setup_result.dart';
 import '../providers/match_providers.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Controls whether the sheet is opened for an initial setup or an in-match
 /// order correction.
@@ -99,20 +100,21 @@ class _MatchSetupSheetState extends ConsumerState<_MatchSetupSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              _isEditing ? 'Ajustar turno' : 'Preparar partida',
+              _isEditing
+                  ? context.l10n.setupEditTitle
+                  : context.l10n.setupTitle,
               style: AppTypography.headline(context),
             ),
             AppSpacing.gapXs,
             Text(
-              'Quem joga primeiro?',
+              context.l10n.setupQuestion,
               style: AppTypography.cardTitle(context),
             ),
             AppSpacing.gapSm,
             Text(
               _isEditing
-                  ? 'Corrija a ordem de turno sem alterar o placar em andamento.'
-                  : 'Em qualquer TCG a moeda define a ordem. '
-                      'Isto ativa lembretes e validações do primeiro turno.',
+                  ? context.l10n.setupEditDescription
+                  : context.l10n.setupDescription,
               style: AppTypography.bodyMuted(context),
             ),
             AppSpacing.gapMd,
@@ -138,12 +140,9 @@ class _MatchSetupSheetState extends ConsumerState<_MatchSetupSheet> {
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: Text(
-                      _isEditing
-                          ? 'O placar de vida atual não é afetado. '
-                              'Use o controle de vida para ajustar pontos durante a partida.'
-                          : hint,
-                      style: AppTypography.caption(context)
-                          .copyWith(height: 1.35),
+                      _isEditing ? context.l10n.setupEditLifeNote : hint,
+                      style:
+                          AppTypography.caption(context).copyWith(height: 1.35),
                     ),
                   ),
                 ],
@@ -154,7 +153,7 @@ class _MatchSetupSheetState extends ConsumerState<_MatchSetupSheet> {
             if (!_isEditing && lifeTracker.startingPresets.isNotEmpty) ...[
               AppSpacing.gapLg,
               Text(
-                'Pontos de vida iniciais',
+                context.l10n.setupInitialLife,
                 style: AppTypography.cardTitle(context),
               ),
               AppSpacing.gapSm,
@@ -167,30 +166,29 @@ class _MatchSetupSheetState extends ConsumerState<_MatchSetupSheet> {
                   return ChoiceChip(
                     label: Text(preset.label),
                     selected: selected,
-                    onSelected: (_) =>
-                        setState(() => _selectedPreset = preset),
+                    onSelected: (_) => setState(() => _selectedPreset = preset),
                   );
                 }).toList(),
               ),
             ],
             AppSpacing.gapLg,
             _SetupChoiceCard(
-              title: 'Eu jogo primeiro',
-              subtitle: 'Ganhei a moeda',
+              title: context.l10n.setupIGoFirst,
+              subtitle: context.l10n.setupIWonCoin,
               icon: Icons.looks_one_outlined,
               onTap: () => _confirm(true, lifeTracker),
             ),
             AppSpacing.gapMd,
             _SetupChoiceCard(
-              title: 'Oponente joga primeiro',
-              subtitle: 'Começo em segundo',
+              title: context.l10n.setupOpponentGoesFirst,
+              subtitle: context.l10n.setupISecond,
               icon: Icons.looks_two_outlined,
               onTap: () => _confirm(false, lifeTracker),
             ),
             AppSpacing.gapMd,
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancelar'),
+              child: Text(context.l10n.commonCancel),
             ),
           ],
         ),

@@ -41,8 +41,6 @@ abstract final class MatchActionFilter {
     List<ActionRule> actions,
     Iterable<String> actionIds,
   ) {
-    return actionIds
-        .map((id) => actionDisplayName(actions, id) ?? id)
-        .toList();
+    return actionIds.map((id) => actionDisplayName(actions, id) ?? id).toList();
   }
 }

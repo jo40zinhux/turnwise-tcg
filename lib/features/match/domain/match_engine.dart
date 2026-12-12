@@ -43,7 +43,7 @@ class MatchEngine {
       return state.copyWith(
         feedback: const MatchFeedback(
           message:
-              'O oponente ainda está a jogar. Toca em "Oponente terminou" antes de avançar.',
+              'O oponente ainda está jogando. Toque em "Oponente terminou" antes de avançar.',
           type: MatchFeedbackType.error,
           reason: 'opponent_turn',
         ),
@@ -102,7 +102,7 @@ class MatchEngine {
         return state.copyWith(
           feedback: const MatchFeedback(
             message:
-                'Aguarda o turno do oponente. Toca em "Oponente terminou" quando acabar.',
+                'Aguarde o turno do oponente. Toque em "Oponente terminou" quando ele acabar.',
             type: MatchFeedbackType.error,
             reason: 'opponent_turn',
           ),
@@ -125,7 +125,8 @@ class MatchEngine {
 
     final currentPhaseId = rules.phases[state.currentPhaseIndex].id;
 
-    if (!action.opponentTurnOnly && !action.allowedPhases.contains(currentPhaseId)) {
+    if (!action.opponentTurnOnly &&
+        !action.allowedPhases.contains(currentPhaseId)) {
       return state.copyWith(
         feedback: MatchFeedback(
           message: _phaseErrorMessage(action, rules),
@@ -215,7 +216,7 @@ class MatchEngine {
     if (!state.effectsState.isOpponentTurn) {
       return state.copyWith(
         feedback: const MatchFeedback(
-          message: 'Não estás no turno do oponente.',
+          message: 'Você não está no turno do oponente.',
           type: MatchFeedbackType.info,
         ),
       );
@@ -241,7 +242,7 @@ class MatchEngine {
     if (currentUsage <= 0) {
       return state.copyWith(
         feedback: const MatchFeedback(
-          message: 'Nenhuma utilização para desfazer.',
+          message: 'Nenhum uso para desfazer.',
           type: MatchFeedbackType.error,
         ),
       );
@@ -322,7 +323,8 @@ class MatchEngine {
     MatchEngineState state,
     GameRules rules,
   ) {
-    final phaseIndex = state.currentPhaseIndex.clamp(0, rules.phases.length - 1);
+    final phaseIndex =
+        state.currentPhaseIndex.clamp(0, rules.phases.length - 1);
     final phaseId = rules.phases[phaseIndex].id;
 
     // Process declarative phase-start checkups from rules JSON.
@@ -413,7 +415,8 @@ class MatchEngine {
       }
       if (validation == null || validation.type != 'condition') continue;
 
-      if (targetId != null && ConditionEvaluator.isAutoEnforceable(validation)) {
+      if (targetId != null &&
+          ConditionEvaluator.isAutoEnforceable(validation)) {
         final target = state.effectsState.board.targetById(targetId);
         if (target != null &&
             ConditionEvaluator.isMet(validation: validation, target: target)) {

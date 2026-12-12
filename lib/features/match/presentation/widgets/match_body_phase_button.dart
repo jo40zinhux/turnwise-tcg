@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Sticky CTA to advance phase or end turn.
 class MatchBodyPhaseButton extends StatelessWidget {
@@ -20,8 +21,8 @@ class MatchBodyPhaseButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final label = isOpponentTurn
-        ? 'Aguarda o turno do oponente'
-        : (isLastPhase ? 'Terminar turno' : 'Próxima fase');
+        ? context.l10n.phaseWaitOpponent
+        : (isLastPhase ? context.l10n.phaseEndTurn : context.l10n.phaseNext);
 
     return Material(
       elevation: 8,
@@ -36,7 +37,7 @@ class MatchBodyPhaseButton extends StatelessWidget {
             children: [
               if (isOpponentTurn) ...[
                 Text(
-                  'Usa "Oponente terminou" acima quando o oponente acabar o turno.',
+                  context.l10n.phaseOpponentHint,
                   style: AppTypography.caption(context),
                   textAlign: TextAlign.center,
                 ),

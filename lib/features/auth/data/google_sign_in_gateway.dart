@@ -10,9 +10,8 @@ class GoogleSignInGateway {
   GoogleSignInGateway._();
 
   static final GoogleSignIn instance = GoogleSignIn(
-    clientId: (!kIsWeb && Platform.isIOS)
-        ? AuthOAuthConfig.googleIosClientId
-        : null,
+    clientId:
+        (!kIsWeb && Platform.isIOS) ? AuthOAuthConfig.googleIosClientId : null,
     serverClientId: AuthOAuthConfig.googleWebClientId,
     scopes: const ['email', 'profile'],
   );

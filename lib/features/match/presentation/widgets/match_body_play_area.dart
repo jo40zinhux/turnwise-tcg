@@ -12,6 +12,7 @@ import 'match_actions_panel.dart';
 import 'match_checkup_banner.dart';
 import 'match_effects_panel.dart';
 import 'match_tracker_notice.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Effects, coach banners, and phase actions.
 class MatchBodyPlayArea extends StatelessWidget {
@@ -68,7 +69,8 @@ class MatchBodyPlayArea extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: AppSpacing.md),
             child: MatchCheckupBanner(
               reminder: _effects.pendingCheckups.first,
-              onDismiss: () => onDismissCheckup(_effects.pendingCheckups.first.id),
+              onDismiss: () =>
+                  onDismissCheckup(_effects.pendingCheckups.first.id),
             ),
           ),
         MatchEffectsPanel(
@@ -80,7 +82,7 @@ class MatchBodyPlayArea extends StatelessWidget {
         ),
         AppSpacing.gapLg,
         Text(
-          'Ações',
+          context.l10n.actionsTitle,
           style: AppTypography.label(context),
         ),
         if (showTrackerNotice) ...[
@@ -97,15 +99,14 @@ class MatchBodyPlayArea extends StatelessWidget {
         if (showActionUndoCoach) ...[
           AppSpacing.gapSm,
           CoachTipBanner(
-            message:
-                'Tocaste sem querer? Toca outra vez (ou mantém premido) para desfazer.',
+            message: context.l10n.actionsUndoHint,
             onDismiss: onDismissActionUndoCoach,
           ),
         ],
         AppSpacing.gapMd,
         if (phaseActions.isEmpty)
           Text(
-            'Nenhuma ação nesta fase. Avança para a próxima.',
+            context.l10n.actionsNoneInPhase,
             style: AppTypography.bodyMuted(context),
           )
         else

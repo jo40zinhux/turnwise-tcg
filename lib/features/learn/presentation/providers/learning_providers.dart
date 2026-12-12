@@ -86,9 +86,7 @@ class LearningProgressNotifier extends StateNotifier<LearningProgress> {
 }
 
 final learningProgressProvider = StateNotifierProvider.family<
-    LearningProgressNotifier,
-    LearningProgress,
-    String>((ref, gameId) {
+    LearningProgressNotifier, LearningProgress, String>((ref, gameId) {
   final useCase = ref.watch(markLearningProgressUseCaseProvider);
   final repo = ref.watch(learningProgressRepositoryProvider);
   return LearningProgressNotifier(

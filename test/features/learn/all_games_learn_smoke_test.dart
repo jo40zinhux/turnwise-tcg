@@ -22,7 +22,8 @@ void main() {
       expect(
         ids,
         containsAll(['intro', 'win_conditions', 'card_types']),
-        reason: '$gameId must have intro, win_conditions and card_types sections',
+        reason:
+            '$gameId must have intro, win_conditions and card_types sections',
       );
 
       for (final section in content.sections) {

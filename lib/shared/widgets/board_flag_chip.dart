@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'match_chip_surface.dart';
 import '../../core/theme/app_typography.dart';
+import '../../core/l10n/l10n.dart';
 
 /// Toggle chip for board target flags inside [MatchBoardPanel].
 ///
@@ -32,12 +33,14 @@ class BoardFlagChip extends StatelessWidget {
     }
 
     return Tooltip(
-      message: isSelected ? 'Toca para desmarcar' : 'Toca para marcar',
+      message: isSelected
+          ? context.l10n.boardFlagTapToUnmark
+          : context.l10n.boardFlagTapToMark,
       preferBelow: false,
       child: Semantics(
         button: true,
         toggled: isSelected,
-        label: isSelected ? '$label, marcado' : label,
+        label: isSelected ? context.l10n.boardFlagMarked(label) : label,
         child: MatchChipSurface(
           backgroundColor: style.backgroundColor,
           borderSide: style.borderSide,
@@ -60,8 +63,7 @@ class BoardFlagChip extends StatelessWidget {
                   label,
                   softWrap: true,
                   style: AppTypography.label(context).copyWith(
-                    fontWeight:
-                        isSelected ? FontWeight.w600 : FontWeight.w500,
+                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
                     color: style.foregroundColor,
                     height: 1.3,
                   ),

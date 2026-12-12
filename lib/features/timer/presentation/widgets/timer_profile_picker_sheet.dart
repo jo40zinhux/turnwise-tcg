@@ -4,7 +4,8 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/timer_profile.dart';
-import '../../domain/timer_profile_labels.dart';
+import '../timer_profile_l10n.dart';
+import '../../../../core/l10n/l10n.dart';
 
 Future<TimerProfile?> showTimerProfilePickerSheet(BuildContext context) {
   return showModalBottomSheet<TimerProfile>(
@@ -30,12 +31,12 @@ class _TimerProfilePickerSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Escolhe o timer',
+              context.l10n.timerPickerTitle,
               style: AppTypography.headline(context),
             ),
             AppSpacing.gapSm,
             Text(
-              'Podes mudar o modo em cada nova partida.',
+              context.l10n.timerPickerHint,
               style: AppTypography.bodyMuted(context),
             ),
             AppSpacing.gapLg,
@@ -65,12 +66,12 @@ class _TimerProfilePickerSheet extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  TimerProfileLabels.title(profile),
+                                  profile.title(context.l10n),
                                   style: AppTypography.cardTitle(context),
                                 ),
                                 AppSpacing.gapXs,
                                 Text(
-                                  TimerProfileLabels.description(profile),
+                                  profile.description(context.l10n),
                                   style: AppTypography.caption(context),
                                 ),
                               ],

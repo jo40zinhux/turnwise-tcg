@@ -10,12 +10,13 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/duration_format.dart';
 import '../../../core/utils/icon_mapper.dart';
 import '../../achievements/domain/achievement_definition.dart';
-import '../../timer/domain/timer_profile_labels.dart';
+import '../../timer/presentation/timer_profile_l10n.dart';
 import '../domain/match_outcome.dart';
-import '../domain/match_outcome_labels.dart';
+import 'match_outcome_l10n.dart';
 import '../domain/match_record.dart';
 import '../domain/match_summary_args.dart';
 import 'widgets/match_outcome_visual.dart';
+import '../../../core/l10n/l10n.dart';
 
 class MatchSummaryScreen extends ConsumerStatefulWidget {
   final MatchSummaryArgs args;
@@ -51,7 +52,11 @@ class _MatchSummaryScreenState extends ConsumerState<MatchSummaryScreen> {
   @override
   Widget build(BuildContext context) {
     final semantic = context.semantic;
-    final visual = MatchOutcomeVisual.of(_record.outcome, semantic);
+    final visual = MatchOutcomeVisual.of(
+      _record.outcome,
+      semantic,
+      context.l10n,
+    );
 
     return PopScope(
       canPop: false,
@@ -73,7 +78,7 @@ class _MatchSummaryScreenState extends ConsumerState<MatchSummaryScreen> {
                 _OutcomeHero(
                   visual: visual,
                   gameName: widget.args.gameName,
-                  outcomeLabel: MatchOutcomeLabels.label(_record.outcome),
+                  outcomeLabel: _record.outcome.label(context.l10n),
                 ),
                 AppSpacing.gapLg,
                 _StatsCard(record: _record),
@@ -90,8 +95,8 @@ class _MatchSummaryScreenState extends ConsumerState<MatchSummaryScreen> {
                   AppSpacing.gapLg,
                   Text(
                     _achievements.length == 1
-                        ? 'Nova conquista'
-                        : 'Novas conquistas',
+                        ? context.l10n.summaryNewAchievement
+                        : context.l10n.summaryNewAchievements,
                     style: AppTypography.cardTitle(context),
                   ),
                   AppSpacing.gapMd,
@@ -164,19 +169,19 @@ class _SummaryActions extends StatelessWidget {
           children: [
             FilledButton(
               onPressed: onGoHome,
-              child: const Text('Ir para o início'),
+              child: Text(context.l10n.summaryGoHome),
             ),
             AppSpacing.gapSm,
             OutlinedButton(
               onPressed: onViewHistory,
-              child: const Text('Ver histórico'),
+              child: Text(context.l10n.summarySeeHistory),
             ),
             if (showPlayAgain) ...[
               AppSpacing.gapXs,
               TextButton(
                 onPressed: onPlayAgain,
                 child: Text(
-                  'Nova partida — $gameName',
+                  context.l10n.summaryNewMatch(gameName),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -261,22 +266,22 @@ class _StatsCard extends StatelessWidget {
           children: [
             _StatRow(
               icon: Icons.timer_outlined,
-              label: 'Duração',
+              label: context.l10n.summaryDuration,
               value: DurationFormat.short(record.duration),
             ),
             if (record.timerProfile != null) ...[
               const Divider(height: AppSpacing.lg),
               _StatRow(
                 icon: Icons.sports_esports_outlined,
-                label: 'Formato',
-                value: TimerProfileLabels.title(record.timerProfile!),
+                label: context.l10n.summaryFormat,
+                value: record.timerProfile!.title(context.l10n),
               ),
             ],
             if (record.roundsPlayed != null && record.roundsPlayed! > 0) ...[
               const Divider(height: AppSpacing.lg),
               _StatRow(
                 icon: Icons.format_list_numbered_rounded,
-                label: 'Jogos disputados',
+                label: context.l10n.summaryGamesPlayed,
                 value: '${record.roundsPlayed}',
               ),
             ],
@@ -357,12 +362,13 @@ class _LifeSnapshotCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Placar final', style: AppTypography.label(context)),
+            Text(context.l10n.summaryFinalScore,
+                style: AppTypography.label(context)),
             AppSpacing.gapSm,
             if (playerValue != null)
               _StatRow(
                 icon: Icons.person_outline_rounded,
-                label: 'Você',
+                label: context.l10n.commonYou,
                 value: '$playerValue',
               ),
             if (playerValue != null && opponentValue != null)
@@ -370,7 +376,7 @@ class _LifeSnapshotCard extends StatelessWidget {
             if (opponentValue != null)
               _StatRow(
                 icon: Icons.groups_outlined,
-                label: 'Oponente',
+                label: context.l10n.commonOpponent,
                 value: '$opponentValue',
               ),
           ],
@@ -403,7 +409,8 @@ class _NotesCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Observações', style: AppTypography.label(context)),
+            Text(context.l10n.summaryNotes,
+                style: AppTypography.label(context)),
             AppSpacing.gapSm,
             Text(notes, style: AppTypography.body(context)),
           ],

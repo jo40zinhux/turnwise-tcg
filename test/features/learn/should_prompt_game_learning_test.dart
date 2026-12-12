@@ -28,7 +28,8 @@ void main() {
       expect(useCase.call('pokemon'), isFalse);
     });
 
-    test('returns false even when completed = false if prompt was shown', () async {
+    test('returns false even when completed = false if prompt was shown',
+        () async {
       final prefs = await SharedPreferences.getInstance();
       final repo = SharedPreferencesLearningProgressRepository(prefs);
       final useCase = ShouldPromptGameLearningUseCase(repo);

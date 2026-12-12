@@ -10,8 +10,9 @@ import '../../../../core/utils/time_format.dart';
 import '../../domain/match_timer_state.dart';
 import '../../domain/timer_config.dart';
 import '../../domain/timer_profile.dart';
-import '../../domain/timer_profile_labels.dart';
+import '../timer_profile_l10n.dart';
 import '../providers/match_timer_providers.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class MatchTimerBar extends ConsumerStatefulWidget {
   final String gameId;
@@ -74,117 +75,123 @@ class _MatchTimerBarState extends ConsumerState<MatchTimerBar> {
         vertical: AppSpacing.sm,
       ),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
+        color:
+            theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
         borderRadius: AppRadius.mdAll,
         border: Border.all(
           color: theme.colorScheme.outlineVariant.withValues(alpha: 0.3),
         ),
       ),
       child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              _ProfileChip(
+                label: timerState.profile.title(context.l10n),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  TimeFormat.mmSs(timerState.displaySeconds),
+                  style: AppTypography.cardTitle(context).copyWith(
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                    color: timerColor,
+                  ),
+                ),
+              ),
+              IconButton(
+                constraints: const BoxConstraints(
+                  minWidth: 44,
+                  minHeight: 44,
+                ),
+                tooltip: timerState.isRunning
+                    ? context.l10n.timerPause
+                    : context.l10n.timerResume,
+                onPressed: notifier.togglePause,
+                icon: Icon(
+                  timerState.isRunning
+                      ? Icons.pause_rounded
+                      : Icons.play_arrow_rounded,
+                  size: 22,
+                ),
+              ),
+              IconButton(
+                constraints: const BoxConstraints(
+                  minWidth: 44,
+                  minHeight: 44,
+                ),
+                tooltip: context.l10n.timerResetRound,
+                onPressed: notifier.resetRound,
+                icon: const Icon(Icons.replay_rounded, size: 22),
+              ),
+            ],
+          ),
+          if (progress != null) ...[
+            AppSpacing.gapXs,
+            ClipRRect(
+              borderRadius: AppRadius.smAll,
+              child: LinearProgressIndicator(
+                value: progress,
+                minHeight: 5,
+                backgroundColor: theme.colorScheme.surfaceContainerHighest
+                    .withValues(alpha: 0.6),
+                color: progressColor,
+              ),
+            ),
+          ],
+          if (timerState.profile == TimerProfile.bo3) ...[
+            AppSpacing.gapXs,
             Row(
               children: [
-                _ProfileChip(
-                  label: TimerProfileLabels.title(timerState.profile),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Text(
-                    TimeFormat.mmSs(timerState.displaySeconds),
-                    style: AppTypography.cardTitle(context).copyWith(
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                      color: timerColor,
-                    ),
+                Text(
+                  context.l10n.timerBo3Game(
+                    timerState.currentBo3Game,
+                    timerState.playerGamesWon,
+                    timerState.opponentGamesWon,
                   ),
+                  style: AppTypography.caption(context),
                 ),
-                IconButton(
-                  constraints: const BoxConstraints(
-                    minWidth: 44,
-                    minHeight: 44,
+                const Spacer(),
+                if (!timerState.isBo3SeriesComplete) ...[
+                  _CompactBo3Button(
+                    label: '+V',
+                    tooltip: context.l10n.outcomeWin,
+                    onPressed: notifier.recordPlayerGameWin,
                   ),
-                  tooltip: timerState.isRunning ? 'Pausar' : 'Retomar',
-                  onPressed: notifier.togglePause,
-                  icon: Icon(
-                    timerState.isRunning
-                        ? Icons.pause_rounded
-                        : Icons.play_arrow_rounded,
-                    size: 22,
+                  const SizedBox(width: 6),
+                  _CompactBo3Button(
+                    label: '+D',
+                    tooltip: context.l10n.outcomeLoss,
+                    onPressed: notifier.recordOpponentGameWin,
                   ),
-                ),
-                IconButton(
-                  constraints: const BoxConstraints(
-                    minWidth: 44,
-                    minHeight: 44,
-                  ),
-                  tooltip: 'Reiniciar ronda',
-                  onPressed: notifier.resetRound,
-                  icon: const Icon(Icons.replay_rounded, size: 22),
-                ),
+                ],
               ],
             ),
-            if (progress != null) ...[
-              AppSpacing.gapXs,
-              ClipRRect(
-                borderRadius: AppRadius.smAll,
-                child: LinearProgressIndicator(
-                  value: progress,
-                  minHeight: 5,
-                  backgroundColor:
-                      theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.6),
-                  color: progressColor,
-                ),
-              ),
-            ],
-            if (timerState.profile == TimerProfile.bo3) ...[
-              AppSpacing.gapXs,
-              Row(
-                children: [
-                  Text(
-                    'Jogo ${timerState.currentBo3Game} · '
-                    '${timerState.playerGamesWon}-${timerState.opponentGamesWon}',
-                    style: AppTypography.caption(context),
-                  ),
-                  const Spacer(),
-                  if (!timerState.isBo3SeriesComplete) ...[
-                    _CompactBo3Button(
-                      label: '+V',
-                      tooltip: 'Vitória',
-                      onPressed: notifier.recordPlayerGameWin,
-                    ),
-                    const SizedBox(width: 6),
-                    _CompactBo3Button(
-                      label: '+D',
-                      tooltip: 'Derrota',
-                      onPressed: notifier.recordOpponentGameWin,
-                    ),
-                  ],
-                ],
-              ),
-            ],
-            if (timerState.isRoundExpired)
-              Padding(
-                padding: const EdgeInsets.only(top: AppSpacing.xs),
-                child: Text(
-                  'Tempo esgotado',
-                  style: AppTypography.caption(context).copyWith(
-                    color: semantic.danger,
-                  ),
-                ),
-              ),
-            if (timerState.isBo3SeriesComplete)
-              Padding(
-                padding: const EdgeInsets.only(top: AppSpacing.xs),
-                child: Text(
-                  'Série concluída',
-                  style: AppTypography.caption(context).copyWith(
-                    color: semantic.success,
-                  ),
-                ),
-              ),
           ],
-        ),
+          if (timerState.isRoundExpired)
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.xs),
+              child: Text(
+                context.l10n.timerTimeUp,
+                style: AppTypography.caption(context).copyWith(
+                  color: semantic.danger,
+                ),
+              ),
+            ),
+          if (timerState.isBo3SeriesComplete)
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.xs),
+              child: Text(
+                context.l10n.timerSeriesDone,
+                style: AppTypography.caption(context).copyWith(
+                  color: semantic.success,
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 
@@ -251,7 +258,8 @@ class _CompactBo3Button extends StatelessWidget {
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: AppSpacing.sm),
+          padding: const EdgeInsets.symmetric(
+              horizontal: 12, vertical: AppSpacing.sm),
           minimumSize: const Size(44, 44),
           tapTargetSize: MaterialTapTargetSize.padded,
         ),

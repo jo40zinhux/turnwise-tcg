@@ -73,9 +73,8 @@ void main() {
 
       await coordinator.flushNow();
 
-      final stored = container
-          .read(matchSessionRepositoryProvider)
-          .getActiveSession();
+      final stored =
+          container.read(matchSessionRepositoryProvider).getActiveSession();
 
       expect(stored?.gameId, 'pokemon');
       expect(stored?.currentPhaseIndex, 2);
@@ -192,5 +191,32 @@ void main() {
         expect(blockingRepo.getActiveSession(), isNull);
       },
     );
+
+    test('update made during an in-flight flush is not lost', () async {
+      final blockingRepo = _BlockingMatchSessionRepository();
+      final blockingContainer = ProviderContainer(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          matchSessionRepositoryProvider.overrideWithValue(blockingRepo),
+        ],
+      );
+      addTearDown(blockingContainer.dispose);
+
+      final coordinator = blockingContainer.read(
+        matchSessionPersistCoordinatorProvider('pokemon'),
+      );
+      coordinator.update((session) => session.copyWith(timerIsRunning: true));
+      final firstFlush = coordinator.flushNow();
+      await Future<void>.delayed(Duration.zero);
+
+      coordinator.update((session) => session.copyWith(timerIsRunning: false));
+      final secondFlush = coordinator.flushNow();
+      blockingRepo.releaseSave();
+      await firstFlush;
+      await secondFlush;
+
+      expect(coordinator.snapshot?.timerIsRunning, isFalse);
+      expect(blockingRepo.getActiveSession()?.timerIsRunning, isFalse);
+    });
   });
 }

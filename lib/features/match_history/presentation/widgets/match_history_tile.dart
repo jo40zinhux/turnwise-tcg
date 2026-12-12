@@ -6,8 +6,9 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/duration_format.dart';
 import '../../domain/match_outcome.dart';
-import '../../domain/match_outcome_labels.dart';
+import '../match_outcome_l10n.dart';
 import '../../domain/match_record.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class MatchHistoryTile extends StatelessWidget {
   final String gameName;
@@ -54,7 +55,8 @@ class MatchHistoryTile extends StatelessWidget {
             ),
             AppSpacing.gapXs,
             Text(
-              'Duração: ${DurationFormat.short(record.duration)}',
+              context.l10n
+                  .historyDuration(DurationFormat.short(record.duration)),
               style: AppTypography.caption(context),
             ),
             if (record.notes != null) ...[
@@ -75,8 +77,18 @@ class MatchHistoryTile extends StatelessWidget {
 
 String _formatEndedAt(DateTime date) {
   const months = [
-    'jan', 'fev', 'mar', 'abr', 'mai', 'jun',
-    'jul', 'ago', 'set', 'out', 'nov', 'dez',
+    'jan',
+    'fev',
+    'mar',
+    'abr',
+    'mai',
+    'jun',
+    'jul',
+    'ago',
+    'set',
+    'out',
+    'nov',
+    'dez',
   ];
   final hour = date.hour.toString().padLeft(2, '0');
   final minute = date.minute.toString().padLeft(2, '0');
@@ -110,7 +122,7 @@ class _OutcomeChip extends StatelessWidget {
         borderRadius: AppRadius.smAll,
       ),
       child: Text(
-        MatchOutcomeLabels.label(outcome),
+        outcome.label(context.l10n),
         style: AppTypography.caption(context).copyWith(
           fontWeight: FontWeight.w600,
           color: foreground,

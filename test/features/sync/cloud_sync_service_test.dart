@@ -54,7 +54,8 @@ class _FakeAchievementsLocal implements HiveAchievementsDataSource {
 
   @override
   Future<void> upsert(UserAchievement achievement) async {
-    store.removeWhere((item) => item.achievementId == achievement.achievementId);
+    store
+        .removeWhere((item) => item.achievementId == achievement.achievementId);
     store.add(achievement);
   }
 

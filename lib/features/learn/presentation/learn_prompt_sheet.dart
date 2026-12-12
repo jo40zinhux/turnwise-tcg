@@ -35,9 +35,8 @@ class _LearningPromptSheet extends ConsumerWidget {
     final catalogAsync = ref.watch(gameCatalogProvider);
     final theme = Theme.of(context);
 
-    final gameSummary = catalogAsync.valueOrNull
-        ?.where((g) => g.id == gameId)
-        .firstOrNull;
+    final gameSummary =
+        catalogAsync.valueOrNull?.where((g) => g.id == gameId).firstOrNull;
     final accent = gameSummary != null
         ? colorFromHex(gameSummary.accent)
         : theme.colorScheme.primary;
@@ -109,8 +108,7 @@ class _LearningPromptSheet extends ConsumerWidget {
                 icon: const Icon(Icons.school_outlined),
                 label: const Text('Não, me ensine!'),
                 style: FilledButton.styleFrom(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
                   shape: const RoundedRectangleBorder(
                     borderRadius: AppRadius.mdAll,
                   ),
@@ -124,8 +122,7 @@ class _LearningPromptSheet extends ConsumerWidget {
                 onPressed: () =>
                     Navigator.of(context).pop(LearningPromptResult.skip),
                 style: OutlinedButton.styleFrom(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
                   shape: const RoundedRectangleBorder(
                     borderRadius: AppRadius.mdAll,
                   ),

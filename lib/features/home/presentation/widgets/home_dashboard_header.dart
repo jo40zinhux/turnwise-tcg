@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class HomeDashboardHeader extends StatelessWidget {
   final bool hasActiveSession;
@@ -21,14 +22,16 @@ class HomeDashboardHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          showResume ? 'Continua a tua partida' : 'Bem-vindo ao TurnWise',
+          showResume
+              ? context.l10n.homeHeaderResumeTitle
+              : context.l10n.homeHeaderWelcomeTitle,
           style: AppTypography.headline(context),
         ),
         AppSpacing.gapSm,
         Text(
           showResume
-              ? 'Retoma $resumeGameName ou explora o teu painel.'
-              : 'O teu painel de TCG — estatísticas, atalhos e jogos num só sítio.',
+              ? context.l10n.homeHeaderResumeSubtitle(resumeGameName!)
+              : context.l10n.homeHeaderWelcomeSubtitle,
           style: AppTypography.bodyMuted(context),
         ),
       ],

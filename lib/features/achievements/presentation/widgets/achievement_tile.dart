@@ -5,6 +5,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/icon_mapper.dart';
 import '../providers/achievements_providers.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class AchievementTile extends StatelessWidget {
   final AchievementProgress progress;
@@ -45,8 +46,9 @@ class AchievementTile extends StatelessWidget {
                   Text(definition.title, style: AppTypography.label(context)),
                   Text(
                     progress.isUnlocked
-                        ? 'Desbloqueada'
-                        : '${progress.current}/${definition.target}',
+                        ? context.l10n.achievementUnlocked
+                        : context.l10n.achievementProgress(
+                            progress.current, definition.target),
                     style: AppTypography.caption(context),
                   ),
                 ],
