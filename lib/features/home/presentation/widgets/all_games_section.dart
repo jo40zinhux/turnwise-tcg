@@ -16,11 +16,13 @@ import '../../../../core/l10n/l10n.dart';
 class AllGamesSection extends ConsumerStatefulWidget {
   final List<GameSummary> games;
   final void Function(String gameId) onGameTap;
+  final void Function(String gameId)? onGameLearn;
 
   const AllGamesSection({
     super.key,
     required this.games,
     required this.onGameTap,
+    this.onGameLearn,
   });
 
   static const int _seeAllThreshold = 2;
@@ -92,6 +94,7 @@ class _AllGamesSectionState extends ConsumerState<AllGamesSection> {
                         ),
                     ],
                     onGameTap: widget.onGameTap,
+                    onGameLearn: widget.onGameLearn,
                   );
                 }
               : null,
@@ -125,6 +128,9 @@ class _AllGamesSectionState extends ConsumerState<AllGamesSection> {
               accent: accent,
               variant: HomeGameCardVariant.catalog,
               onTap: () => widget.onGameTap(game.id),
+              onLongPress: widget.onGameLearn == null
+                  ? null
+                  : () => widget.onGameLearn!(game.id),
             );
           },
         ),

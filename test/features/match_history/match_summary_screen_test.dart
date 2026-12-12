@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:turnwise_tcg/core/feedback/haptics_player.dart';
 import 'package:turnwise_tcg/core/feedback/match_feedback_service.dart';
 import 'package:turnwise_tcg/core/feedback/match_feedback_service_provider.dart';
+import 'package:turnwise_tcg/core/feedback/sound_player.dart';
 import 'package:turnwise_tcg/core/theme/app_theme.dart';
 import 'package:turnwise_tcg/features/achievements/domain/achievement_definition.dart';
 import 'package:turnwise_tcg/features/achievements/domain/achievement_metric.dart';
@@ -64,6 +65,7 @@ const _achievement = AchievementDefinition(
 
 MatchFeedbackService _defaultFeedback() => MatchFeedbackService(
       haptics: _RecordingHapticsPlayer(),
+      sounds: const SilentSoundPlayer(),
       preferencesProvider: () => FeedbackPreferences.defaults,
     );
 
@@ -149,6 +151,7 @@ void main() {
       final haptics = _RecordingHapticsPlayer();
       final feedback = MatchFeedbackService(
         haptics: haptics,
+        sounds: const SilentSoundPlayer(),
         preferencesProvider: () => FeedbackPreferences.defaults,
       );
 

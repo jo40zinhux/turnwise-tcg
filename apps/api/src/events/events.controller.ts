@@ -9,24 +9,32 @@ import { RegisterDto } from './dto';
 export class EventsController {
   constructor(private readonly registrations: RegistrationsService) {}
 
-  @Get(':storeSlug/:eventSlug')
+  @Get(':storeSlug/:eventPublicId')
   getPublic(
     @Param('storeSlug') storeSlug: string,
-    @Param('eventSlug') eventSlug: string,
+    @Param('eventPublicId') eventPublicId: string,
   ) {
-    return this.registrations.getPublicEvent(storeSlug, eventSlug);
+    return this.registrations.getPublicEvent(storeSlug, eventPublicId);
   }
 
-  @Post(':storeSlug/:eventSlug/registrations')
+  @Get(':storeSlug/:eventPublicId/participants')
+  getPublicParticipants(
+    @Param('storeSlug') storeSlug: string,
+    @Param('eventPublicId') eventPublicId: string,
+  ) {
+    return this.registrations.getPublicParticipants(storeSlug, eventPublicId);
+  }
+
+  @Post(':storeSlug/:eventPublicId/registrations')
   @UseGuards(OptionalJwtGuard)
   register(
     @Param('storeSlug') storeSlug: string,
-    @Param('eventSlug') eventSlug: string,
+    @Param('eventPublicId') eventPublicId: string,
     @Body() dto: RegisterDto,
     @CurrentUser() actor?: AuthUser,
   ) {
     return this.registrations.register(
-      { ...dto, storeSlug, eventSlug },
+      { ...dto, storeSlug, eventPublicId },
       actor,
     );
   }

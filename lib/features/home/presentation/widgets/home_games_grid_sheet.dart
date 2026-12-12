@@ -29,6 +29,7 @@ Future<void> showHomeGamesGridSheet(
   required String title,
   required List<HomeGamesGridEntry> games,
   required ValueChanged<String> onGameTap,
+  ValueChanged<String>? onGameLearn,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -40,6 +41,7 @@ Future<void> showHomeGamesGridSheet(
       title: title,
       games: games,
       onGameTap: onGameTap,
+      onGameLearn: onGameLearn,
     ),
   );
 }
@@ -48,11 +50,13 @@ class _HomeGamesGridSheet extends StatelessWidget {
   final String title;
   final List<HomeGamesGridEntry> games;
   final ValueChanged<String> onGameTap;
+  final ValueChanged<String>? onGameLearn;
 
   const _HomeGamesGridSheet({
     required this.title,
     required this.games,
     required this.onGameTap,
+    this.onGameLearn,
   });
 
   @override
@@ -74,7 +78,9 @@ class _HomeGamesGridSheet extends StatelessWidget {
             Text(title, style: AppTypography.headline(context)),
             AppSpacing.gapSm,
             Text(
-              context.l10n.homePickGame,
+              onGameLearn == null
+                  ? context.l10n.homePickGame
+                  : context.l10n.homePickGameOrLearn,
               style: AppTypography.bodyMuted(context),
             ),
             AppSpacing.gapLg,
@@ -104,6 +110,12 @@ class _HomeGamesGridSheet extends StatelessWidget {
                       Navigator.pop(context);
                       onGameTap(game.gameId);
                     },
+                    onLongPress: onGameLearn == null
+                        ? null
+                        : () {
+                            Navigator.pop(context);
+                            onGameLearn!(game.gameId);
+                          },
                   );
                 },
               ),

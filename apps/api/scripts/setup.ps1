@@ -17,6 +17,9 @@ try {
 if (-not (Test-Path .env)) {
   Copy-Item .env.example .env
   Write-Host "Criado .env a partir de .env.example"
+} elseif (Select-String -Path .env -Pattern 'localhost:5432' -Quiet) {
+  (Get-Content .env) -replace 'localhost:5432', 'localhost:5433' | Set-Content .env
+  Write-Host "Atualizado DATABASE_URL para localhost:5433 (evita conflito com Postgres nativo)."
 }
 
 docker compose up -d postgres

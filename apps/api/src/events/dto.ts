@@ -40,10 +40,14 @@ export class RegisterDto {
   createPassword?: string;
 
   @IsOptional()
+  @IsBoolean()
+  showNamePublicly?: boolean;
+
+  @IsOptional()
   @IsString()
   storeSlug?: string;
 
   @IsOptional()
   @IsString()
-  eventSlug?: string;
+  eventPublicId?: string;
 }

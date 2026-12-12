@@ -469,6 +469,12 @@ abstract class AppLocalizations {
   /// **'Resumo'**
   String get homeSummary;
 
+  /// No description provided for @homePickGameOrLearn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque para jogar · mantenha pressionado para ver as regras básicas.'**
+  String get homePickGameOrLearn;
+
   /// No description provided for @homePickGame.
   ///
   /// In pt, this message translates to:
@@ -1408,7 +1414,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsSoundsDescription.
   ///
   /// In pt, this message translates to:
-  /// **'Efeitos sonoros durante a partida (em breve)'**
+  /// **'Efeitos sonoros em ações, fases, timer e conquistas'**
   String get settingsSoundsDescription;
 
   /// No description provided for @settingsAccount.

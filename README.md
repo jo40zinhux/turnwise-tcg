@@ -29,16 +29,27 @@ Inscrições e gestão de loja: Angular em `apps/web`, NestJS + Postgres em `app
 Mesmo fluxo em Windows e macOS — Docker Desktop + `docker compose` para o Postgres:
 
 ```bash
+# macOS / Linux — API + Web de uma vez
+./scripts/setup-events.sh
+
+# Windows
+.\scripts\setup-events.ps1
+```
+
+Depois, em dois terminais:
+
+```bash
+cd apps/api && npm run start:dev
+cd apps/web && npm start
+```
+
+Setup só da API:
+
+```bash
 cd apps/api
 # Windows:  .\scripts\setup.ps1
 # macOS:    ./scripts/setup.sh
 npm run start:dev
-```
-
-```bash
-cd apps/web
-# environment.ts → useMocks: false
-npm start
 ```
 
 Detalhes: [`apps/api/README.md`](apps/api/README.md).

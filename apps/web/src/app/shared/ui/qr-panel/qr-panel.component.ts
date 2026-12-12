@@ -1,5 +1,7 @@
 import { Component, effect, inject, input, signal } from '@angular/core';
+import { PublicEventView } from '../../../core/models/domain';
 import { QrCodeService } from '../../../core/services/qr-code.service';
+import { ShareService } from '../../../core/services/share.service';
 import { ToastService } from '../../../core/services/toast.service';
 
 @Component({
@@ -19,20 +21,22 @@ import { ToastService } from '../../../core/services/toast.service';
 })
 export class QrPanelComponent {
   private readonly qr = inject(QrCodeService);
+  private readonly shareService = inject(ShareService);
   private readonly toast = inject(ToastService);
   readonly storeSlug = input.required<string>();
-  readonly eventSlug = input.required<string>();
+  readonly eventPublicId = input.required<string>();
+  readonly shareView = input<PublicEventView | null>(null);
   readonly src = signal('');
   readonly url = signal('');
 
   constructor() {
     effect(() => {
       const storeSlug = this.storeSlug();
-      const eventSlug = this.eventSlug();
-      if (!storeSlug || !eventSlug) {
+      const eventPublicId = this.eventPublicId();
+      if (!storeSlug || !eventPublicId) {
         return;
       }
-      this.url.set(this.qr.eventUrl(storeSlug, eventSlug));
+      this.url.set(this.qr.eventUrl(storeSlug, eventPublicId));
       void this.qr.toDataUrl(this.url()).then((value) => this.src.set(value));
     });
   }
@@ -43,7 +47,12 @@ export class QrPanelComponent {
   }
 
   async share() {
-    if (navigator.share) {
+    const view = this.shareView();
+    if (view) {
+      await this.shareService.shareEvent(view, this.url());
+      return;
+    }
+    if (typeof navigator !== 'undefined' && navigator.share) {
       await navigator.share({ title: 'TurnWise Events', url: this.url() });
       return;
     }

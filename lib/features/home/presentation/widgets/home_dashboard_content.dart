@@ -22,6 +22,7 @@ class HomeDashboardContent extends ConsumerWidget {
   final List<GameSummary> games;
   final MatchSession? activeSession;
   final void Function(String gameId) onGameTap;
+  final void Function(String gameId)? onGameLearn;
   final VoidCallback onDismissActiveSession;
 
   const HomeDashboardContent({
@@ -29,6 +30,7 @@ class HomeDashboardContent extends ConsumerWidget {
     required this.games,
     required this.activeSession,
     required this.onGameTap,
+    this.onGameLearn,
     required this.onDismissActiveSession,
   });
 
@@ -85,11 +87,13 @@ class HomeDashboardContent extends ConsumerWidget {
               _RecentGamesDashboardSection(
                 recentGamesAsync: recentGamesAsync,
                 onGameTap: onGameTap,
+                onGameLearn: onGameLearn,
               ),
               AppSpacing.gapLg,
               AllGamesSection(
                 games: games,
                 onGameTap: onGameTap,
+                onGameLearn: onGameLearn,
               ),
             ]),
           ),
@@ -102,10 +106,12 @@ class HomeDashboardContent extends ConsumerWidget {
 class _RecentGamesDashboardSection extends StatelessWidget {
   final AsyncValue<List<RecentGameSummary>> recentGamesAsync;
   final void Function(String gameId) onGameTap;
+  final void Function(String gameId)? onGameLearn;
 
   const _RecentGamesDashboardSection({
     required this.recentGamesAsync,
     required this.onGameTap,
+    this.onGameLearn,
   });
 
   @override
@@ -128,6 +134,7 @@ class _RecentGamesDashboardSection extends StatelessWidget {
         return RecentGamesSection(
           games: recentGames,
           onGameTap: onGameTap,
+          onGameLearn: onGameLearn,
         );
       },
     );

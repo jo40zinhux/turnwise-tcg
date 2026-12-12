@@ -16,7 +16,8 @@
     "db:up": "docker compose up -d postgres",
     "db:down": "docker compose down",
     "db:embedded": "node scripts/pg-local.mjs",
-    "start:docker": "docker compose --profile app up --build"
+    "start:docker": "docker compose --profile app up --build",
+    "store:add": "node -r ts-node/register scripts/add-store.ts"
   },
   "engines": {
     "node": ">=20"

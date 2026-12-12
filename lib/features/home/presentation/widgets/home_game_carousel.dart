@@ -36,6 +36,7 @@ class HomeGameCarouselCard extends StatelessWidget {
   final HomeGameCardVariant variant;
   final bool expandWidth;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
 
   const HomeGameCarouselCard({
     super.key,
@@ -46,6 +47,7 @@ class HomeGameCarouselCard extends StatelessWidget {
     required this.variant,
     this.expandWidth = false,
     required this.onTap,
+    this.onLongPress,
   });
 
   @override
@@ -88,6 +90,7 @@ class HomeGameCarouselCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
+        onLongPress: onLongPress,
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.md,

@@ -18,11 +18,13 @@ import { RouterLink } from '@angular/router';
       </div>
       <section class="surface stack">
         <h3>Eventos demo</h3>
-        <a routerLink="/events/arena-nexus/pokemon-league-challenge-nexus">Pokémon League Challenge · vagas abertas · Mercado Pago</a>
-        <a routerLink="/events/dragao-de-aco/fnm-dragao-aco">Friday Night Magic · lotado · waitlist</a>
-        <a routerLink="/events/arena-nexus/yugioh-locals-nexus">Yu-Gi-Oh! Locals · pagamento no local</a>
+        <a routerLink="/events/arena-nexus/11111111-1111-4111-8111-111111111111">Pokémon League Challenge · vagas abertas · Mercado Pago</a>
+        <a routerLink="/events/dragao-de-aco/22222222-2222-4222-8222-222222222222">Friday Night Magic · lotado · waitlist</a>
+        <a routerLink="/events/arena-nexus/33333333-3333-4333-8333-333333333333">Yu-Gi-Oh! Locals · pagamento no local</a>
       </section>
-      <p class="subtle">Loja piloto: loja&#64;nexus.demo / demo1234</p>
+      <p class="subtle">
+        Lojas demo: admin&#64;taverna-turno-extra.demo · admin&#64;ehpow-nerd.demo · senha demo1234
+      </p>
     </main>
   `,
 })

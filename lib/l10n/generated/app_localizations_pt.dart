@@ -231,6 +231,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get homeSummary => 'Resumo';
 
   @override
+  String get homePickGameOrLearn =>
+      'Toque para jogar · mantenha pressionado para ver as regras básicas.';
+
+  @override
   String get homePickGame => 'Escolha um jogo para começar uma partida.';
 
   @override
@@ -795,7 +799,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsSoundsDescription =>
-      'Efeitos sonoros durante a partida (em breve)';
+      'Efeitos sonoros em ações, fases, timer e conquistas';
 
   @override
   String get settingsAccount => 'Conta';

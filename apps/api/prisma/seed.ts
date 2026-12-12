@@ -1,5 +1,11 @@
 import { PrismaClient, PaymentMethod, PaymentStatus, RegistrationStatus } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
+import {
+  memberIdFromSlug,
+  readDemoStoresFile,
+  slugify,
+  userIdFromSlug,
+} from './demo-store-utils';
 
 const prisma = new PrismaClient();
 
@@ -9,17 +15,9 @@ const FIRST_NAMES = [
   'Rafa', 'Sofia', 'Tiago', 'Ursula', 'Vitor', 'Wendy', 'Yasmin', 'Zeca',
 ];
 
-function slugify(value: string): string {
-  return value
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-}
-
 async function main() {
-  const passwordHash = await bcrypt.hash('demo1234', 10);
+  const demoStores = readDemoStoresFile();
+  const passwordHash = await bcrypt.hash(demoStores.defaultPassword, 10);
   const termsAt = new Date('2026-01-10T12:00:00.000Z');
 
   await prisma.payment.deleteMany();
@@ -43,58 +41,33 @@ async function main() {
   });
 
   await prisma.store.createMany({
-    data: [
-      {
-        id: 'store_nexus',
-        name: 'Arena Nexus',
-        slug: 'arena-nexus',
-        city: 'São Paulo',
-        state: 'SP',
-        locationName: 'Arena Nexus',
-        address: 'Rua Augusta, 1200 — Consolação, São Paulo',
-        whatsapp: '5511999887766',
-        refundEnabled: true,
-        refundFeePercent: 20,
-        refundNote:
-          'Reembolso somente via WhatsApp da loja, após pagamento aprovado no Mercado Pago.',
-      },
-      {
-        id: 'store_dragao',
-        name: 'Dragão de Aço',
-        slug: 'dragao-de-aco',
-        city: 'Curitiba',
-        state: 'PR',
-        locationName: 'Dragão de Aço',
-        address: 'Av. Sete de Setembro, 800 — Centro, Curitiba',
-        whatsapp: '5541999776655',
-        refundEnabled: false,
-        refundFeePercent: 100,
-      },
-    ],
+    data: demoStores.stores.map((store) => ({
+      id: store.id,
+      name: store.name,
+      slug: store.slug,
+      city: store.city,
+      state: store.state,
+      locationName: store.locationName,
+      address: store.address,
+      whatsapp: store.whatsapp,
+      refundEnabled: store.refundEnabled ?? true,
+      refundFeePercent: store.refundFeePercent ?? 20,
+      refundNote: store.refundNote,
+    })),
   });
 
   await prisma.user.createMany({
     data: [
-      {
-        id: 'user_loja_nexus',
-        email: 'loja@nexus.demo',
+      ...demoStores.stores.map((store) => ({
+        id: userIdFromSlug(store.slug),
+        email: store.adminEmail,
         passwordHash,
-        fullName: 'Marina Costa',
-        displayName: 'Marina',
-        phone: '11999887766',
-        role: 'STORE_ADMIN',
+        fullName: store.adminFullName,
+        displayName: store.adminDisplayName,
+        phone: store.phone.replace(/\D/g, '').slice(-11),
+        role: 'STORE_ADMIN' as const,
         acceptedTermsAt: termsAt,
-      },
-      {
-        id: 'user_loja_dragao',
-        email: 'loja@dragao.demo',
-        passwordHash,
-        fullName: 'Paulo Mendes',
-        displayName: 'Paulo',
-        phone: '41999776655',
-        role: 'STORE_ADMIN',
-        acceptedTermsAt: termsAt,
-      },
+      })),
       {
         id: 'user_ana',
         email: 'ana@player.demo',
@@ -104,27 +77,19 @@ async function main() {
         phone: '11987654321',
         city: 'São Paulo',
         state: 'SP',
-        role: 'PLAYER',
+        role: 'PLAYER' as const,
         acceptedTermsAt: new Date('2026-02-01T12:00:00.000Z'),
       },
     ],
   });
 
   await prisma.storeMember.createMany({
-    data: [
-      {
-        id: 'mem_nexus',
-        storeId: 'store_nexus',
-        userId: 'user_loja_nexus',
-        role: 'OWNER',
-      },
-      {
-        id: 'mem_dragao',
-        storeId: 'store_dragao',
-        userId: 'user_loja_dragao',
-        role: 'OWNER',
-      },
-    ],
+    data: demoStores.stores.map((store) => ({
+      id: memberIdFromSlug(store.slug),
+      storeId: store.id,
+      userId: userIdFromSlug(store.slug),
+      role: 'OWNER' as const,
+    })),
   });
 
   await prisma.gameIdentifier.create({
@@ -141,6 +106,7 @@ async function main() {
     data: [
       {
         id: 'event_pokemon_lc',
+        publicId: '11111111-1111-4111-8111-111111111111',
         storeId: 'store_nexus',
         gameId: 'pokemon',
         slug: 'pokemon-league-challenge-nexus',
@@ -165,6 +131,7 @@ async function main() {
       },
       {
         id: 'event_fnm',
+        publicId: '22222222-2222-4222-8222-222222222222',
         storeId: 'store_dragao',
         gameId: 'magic',
         slug: 'fnm-dragao-aco',
@@ -185,6 +152,7 @@ async function main() {
       },
       {
         id: 'event_ygo',
+        publicId: '33333333-3333-4333-8333-333333333333',
         storeId: 'store_nexus',
         gameId: 'yugioh',
         slug: 'yugioh-locals-nexus',
@@ -269,6 +237,7 @@ async function seedSeated(
           paymentStatus === PaymentStatus.APPROVED
             ? RegistrationStatus.CONFIRMED
             : RegistrationStatus.REGISTERED,
+        showNamePublicly: i % 3 === 0,
         guestAccessToken: `tok_seed_${eventId}_${i}`,
         createdAt,
       },

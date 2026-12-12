@@ -11,6 +11,7 @@ import {
   ParticipantRow,
   Payment,
   PublicEventView,
+  PublicParticipantsView,
   RegisterInput,
   RegistrationView,
   Session,
@@ -121,13 +122,28 @@ export class MockApiClient implements ApiClient {
     return [...this.db.games];
   }
 
-  async getPublicEvent(storeSlug: string, eventSlug: string): Promise<PublicEventView> {
+  async getPublicEvent(
+    storeSlug: string,
+    eventPublicId: string,
+  ): Promise<PublicEventView> {
     await wait();
-    const event = this.db.findEventBySlug(storeSlug, eventSlug);
+    const event = this.db.findEventByPublicRef(storeSlug, eventPublicId);
     if (!event || event.status === EventStatus.DRAFT) {
       throw new ApiError('Evento não encontrado.', 'NOT_FOUND', 404);
     }
     return this.db.toPublic(event);
+  }
+
+  async getPublicParticipants(
+    storeSlug: string,
+    eventPublicId: string,
+  ): Promise<PublicParticipantsView> {
+    await wait();
+    const event = this.db.findEventByPublicRef(storeSlug, eventPublicId);
+    if (!event || event.status === EventStatus.DRAFT) {
+      throw new ApiError('Evento não encontrado.', 'NOT_FOUND', 404);
+    }
+    return this.db.publicParticipants(event);
   }
 
   async register(input: RegisterInput): Promise<RegistrationView> {
@@ -243,7 +259,21 @@ export class MockApiClient implements ApiClient {
 
   async getStore(): Promise<Store> {
     await wait();
-    return { ...this.db.requireStore(this.requireStoreId()) };
+    return this.withMercadoPago(this.db.requireStore(this.requireStoreId()));
+  }
+
+  async getMercadoPagoConnectUrl(): Promise<{ authUrl: string; state: string }> {
+    await wait();
+    throw new ApiError(
+      'Conexão Mercado Pago disponível apenas com API real.',
+      'MP_NOT_CONFIGURED',
+      503,
+    );
+  }
+
+  async disconnectMercadoPago(): Promise<{ ok: boolean }> {
+    await wait();
+    return { ok: true };
   }
 
   async getDashboard(): Promise<StoreDashboardView> {
@@ -383,5 +413,15 @@ export class MockApiClient implements ApiClient {
       throw new ApiError('Conta de loja necessária.', 'FORBIDDEN', 403);
     }
     return storeId;
+  }
+
+  private withMercadoPago(store: Store): Store {
+    return {
+      ...store,
+      mercadoPago: {
+        configured: false,
+        connected: false,
+      },
+    };
   }
 }

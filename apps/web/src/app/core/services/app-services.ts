@@ -1,13 +1,17 @@
 import { Injectable, inject } from '@angular/core';
 import { API_CLIENT } from '../api/api-client.token';
-import { RegisterInput } from '../models/domain';
+import { RegisterInput, PublicParticipantsView } from '../models/domain';
 
 @Injectable({ providedIn: 'root' })
 export class EventService {
   private readonly api = inject(API_CLIENT);
 
-  getPublic(storeSlug: string, eventSlug: string) {
-    return this.api.getPublicEvent(storeSlug, eventSlug);
+  getPublic(storeSlug: string, eventPublicId: string) {
+    return this.api.getPublicEvent(storeSlug, eventPublicId);
+  }
+
+  getPublicParticipants(storeSlug: string, eventPublicId: string) {
+    return this.api.getPublicParticipants(storeSlug, eventPublicId);
   }
 
   listGames() {
@@ -86,6 +90,14 @@ export class StoreService {
 
   current() {
     return this.api.getStore();
+  }
+
+  mercadoPagoConnectUrl() {
+    return this.api.getMercadoPagoConnectUrl();
+  }
+
+  disconnectMercadoPago() {
+    return this.api.disconnectMercadoPago();
   }
 
   participants(...args: Parameters<typeof this.api.listParticipants>) {

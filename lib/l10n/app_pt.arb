@@ -84,6 +84,7 @@
   "homeHeaderWelcomeSubtitle": "Seu painel de TCG: estatísticas, atalhos e jogos em um só lugar.",
   "homeExplore": "Explorar",
   "homeSummary": "Resumo",
+  "homePickGameOrLearn": "Toque para jogar · mantenha pressionado para ver as regras básicas.",
   "homePickGame": "Escolha um jogo para começar uma partida.",
 
   "matchLoading": "Carregando...",
@@ -347,7 +348,7 @@
   "settingsKeepScreenAwake": "Manter tela ligada",
   "settingsKeepScreenAwakeDescription": "Evita que a tela apague durante a partida",
   "settingsSounds": "Sons",
-  "settingsSoundsDescription": "Efeitos sonoros durante a partida (em breve)",
+  "settingsSoundsDescription": "Efeitos sonoros em ações, fases, timer e conquistas",
   "settingsAccount": "Conta",
   "settingsSignOut": "Sair da conta",
   "settingsSignOutTitle": "Sair da conta?",

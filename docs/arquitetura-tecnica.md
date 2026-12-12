@@ -1,8 +1,9 @@
 # TurnWise TCG — Documentação Técnica da Arquitetura
 
-**Versão do documento:** 1.0  
+**Versão do documento:** 1.1  
 **Projeto:** `turnwise_tcg` (Flutter)  
-**Última atualização:** Maio 2026  
+**Versão da app:** 1.1.0+6  
+**Última atualização:** Junho 2026  
 
 Este documento descreve, de forma técnica e detalhada, a arquitetura do TurnWise: organização do código, fluxos de dados, persistência, motor de partida, integrações Firebase e convenções de engenharia.
 
@@ -65,6 +66,7 @@ O **TurnWise** é uma aplicação móvel (Flutter) para **acompanhar partidas de
 | Analytics / crashes | firebase_analytics, firebase_crashlytics | 12.x / 5.x |
 | KV local (histórico) | hive, hive_flutter | ^2.2.3 |
 | Preferências | shared_preferences | ^2.3.3 |
+| Áudio (SFX) | audioplayers | ^6.x |
 | Ficheiros | path_provider | ^2.1.5 |
 | IDs | uuid | ^4.5.3 |
 
@@ -172,10 +174,13 @@ features/<nome>/
 | `match_history` | Histórico, resumo, use cases de fim de jogo |
 | `achievements` | Conquistas bundled + progresso Hive/Firestore |
 | `stats` | Estatísticas derivadas do histórico local |
-| `settings` | Preferências (feedback háptico, etc.) |
+| `settings` | Preferências (hápticos, sons*) |
+| `learn` | Learn Hub — guias por TCG (`assets/learn/`) |
 | `sync` | `CloudSyncService` pull/push |
 | `coach` | Widget `CoachTipBanner` reutilizável |
 | `social`, `profile`, `community`, `ai`, `history` | Estrutura preparada / legado parcial |
+
+\* Toggle de sons persistido; reprodução de áudio ainda não implementada (ver §15).
 
 ---
 
@@ -440,6 +445,7 @@ O coração do produto está em `lib/features/match/domain/`. É **código Dart 
 - `activeEffects`, `pendingCheckups`
 - `turnNumber`, `playerWentFirst`
 - `resources` → `MatchResourcesState` (don, actionPoints, energy)
+- `life` → `MatchLifeState` (contadores declarativos por jogo)
 - `board` → `MatchBoardState`
 - `boardUndoStack` → snapshots para undo
 - `isOpponentTurn` → entre fim do teu turno e “Oponente terminou”
@@ -499,6 +505,7 @@ Parse em `GameRules.fromJson`:
 | `setupPrompts` | Ex.: `skip_coin_flip` |
 | `firstTurnHint` | Texto no sheet da moeda |
 | `coachTips[]` | Banners no turno 1 |
+| `lifeTracker` | Contadores de prémios/vida, presets iniciais |
 | `board` | `slotLabels`, `flags[]`, `emptyHint` |
 
 ### 11.3 Merge de efeitos
@@ -538,6 +545,9 @@ Internamente `exerted` é a mesma flag que Lorcana/One Piece; só muda o label.
 |--------|--------|
 | `MatchScreen` | Shell: AppBar, load rules, `MatchBody` |
 | `MatchBody` | Orquestra header, fases, play area, CTA |
+| `MatchFeedbackSideEffects` | Snackbars, feedback háptico/sonoro, scroll de fase |
+| `MatchPhaseSliver` | Toggle e lista de fases |
+| `MatchBoardResourceSliver` | Barra de recursos + painel de tabuleiro |
 | `MatchBodyHeader` | Timer, fases, turn bar, recursos, board |
 | `MatchBodyPlayArea` | Efeitos, coach, chips de acção |
 | `MatchBodyPhaseButton` | Próxima fase / Terminar turno |
@@ -576,10 +586,24 @@ Internamente `exerted` é a mesma flag que Lorcana/One Piece; só muda o label.
 - `MatchStats`: win rate, duração média, jogos por TCG, frequência semanal
 - Sem tabela SQL — agregação Dart
 
-### 12.7 Settings (`features/settings`)
+### 12.8 Learn Hub (`features/learn`)
 
-- `FeedbackPreferencesRepository` → SharedPreferences
-- Controla hápticos via `HapticsPlayer` / `MatchFeedbackService`
+| Componente | Função |
+|------------|--------|
+| `BundledLearningDataSource` | Carrega `assets/learn/{gameId}.json` |
+| `AssetLearningRepository` | Repositório de conteúdo |
+| `SharedPreferencesLearningProgressRepository` | Progresso local (prompt, skip, versão) |
+| `ShouldPromptGameLearningUseCase` | Decide se mostra folha no Home |
+| `LearnGameScreen` | UI de secções e blocos |
+| `LearnPromptSheet` | “Aprender primeiro?” ao tocar num jogo |
+
+**Rota:** `/home/learn/:gameId` (`learnGame`)
+
+### 12.9 Settings (`features/settings`)
+
+- `FeedbackPreferencesRepository` → SharedPreferences (`hapticEnabled`, `soundEnabled`)
+- Hápticos via `HapticsPlayer` / `MatchFeedbackService`
+- Sons via `SoundPlayer` / `AssetSoundPlayer` (`audioplayers`, `assets/sounds/`)
 
 ---
 
@@ -618,6 +642,10 @@ Internamente `exerted` é a mesma flag que Lorcana/One Piece; só muda o label.
 | `action_reverted` | Undo |
 | `coach_tip_dismissed` | Dismiss banner |
 | `match_setup_completed` | Moeda definida |
+| `life_adjusted` | Contador de vida/prémio alterado |
+| `learning_prompt_shown` / `learning_prompt_answered` | Prompt Learn Hub |
+| `learning_hub_opened` / `learning_completed` | Navegação e conclusão do guia |
+| `learning_match_started_from_hub` | FAB “Iniciar partida” no Learn Hub |
 
 ### 14.2 Crashlytics
 
@@ -628,7 +656,10 @@ Internamente `exerted` é a mesma flag que Lorcana/One Piece; só muda o label.
 
 ### 14.3 Feedback UX
 
-- `MatchFeedbackService` — hápticos + sons implícitos por tipo
+- `MatchFeedbackService` — **8 eventos** centralizados (hápticos + sons)
+- Eventos: `actionUsed`, `actionUnavailable`, `actionInvalid`, `phaseAdvance`, `turnEnd`, `achievementUnlocked`, `timerWarning`, `timerExpired`
+- Respeita `FeedbackPreferences.hapticEnabled` e `soundEnabled`
+- Catálogo e guia de estilo por som: `lib/core/feedback/match_sounds.dart`
 - Snackbar via `showMatchFeedbackSnackBar`
 
 ---
@@ -650,7 +681,9 @@ Estrutura espelha `lib/features/` em `test/features/`.
 
 | Área | Ficheiros / quantidade |
 |------|------------------------|
-| Match engine | ~205 testes em `test/features/match/` |
+| Match engine | ~270 testes em `test/features/match/` |
+| Learn Hub | ~21 testes em `test/features/learn/` |
+| **Suite total** | **390 testes** (`flutter test`) |
 | Cross-game smoke | `all_games_rules_smoke_test.dart` |
 | Engine rules ×7 | `all_games_engine_rules_test.dart` |
 | Board / opponent turn | `board_state_test.dart`, `opponent_turn_test.dart` |
@@ -693,7 +726,11 @@ assets:
   - assets/rules/effects/
   - assets/games_manifest.json
   - assets/achievements.json
+  - assets/learn/
+  - assets/sounds/
 ```
+
+**Nota:** App bloqueada em **portrait** (Android + iOS).
 
 ### Web
 
@@ -820,6 +857,7 @@ flowchart LR
 | Histórico UI só Hive | Sem lista cloud-only noutro device até sync |
 | Sem multiplayer real-time | Turno oponente é manual |
 | Validação client-side | Não é arbitragem oficial de torneio |
+| Efeitos sonoros | Toggle activo; reprodução não implementada |
 | Features `ai`, `social` | Pastas placeholder, não produto activo |
 
 ### Evolução preparada (não implementada)

@@ -1,0 +1,72 @@
+{
+  "defaultPassword": "demo1234",
+  "stores": [
+    {
+      "id": "store_nexus",
+      "name": "Arena Nexus",
+      "slug": "arena-nexus",
+      "city": "São Paulo",
+      "state": "SP",
+      "locationName": "Arena Nexus",
+      "address": "Rua Augusta, 1200 — Consolação, São Paulo",
+      "phone": "(11) 99988-7766",
+      "whatsapp": "5511999887766",
+      "adminEmail": "admin@arena-nexus.demo",
+      "adminFullName": "Marina Costa",
+      "adminDisplayName": "Marina",
+      "refundEnabled": true,
+      "refundFeePercent": 20,
+      "refundNote": "Reembolso somente via WhatsApp da loja, após pagamento aprovado no Mercado Pago."
+    },
+    {
+      "id": "store_dragao",
+      "name": "Dragão de Aço",
+      "slug": "dragao-de-aco",
+      "city": "Curitiba",
+      "state": "PR",
+      "locationName": "Dragão de Aço",
+      "address": "Av. Sete de Setembro, 800 — Centro, Curitiba",
+      "phone": "(41) 99977-6655",
+      "whatsapp": "5541999776655",
+      "adminEmail": "admin@dragao-de-aco.demo",
+      "adminFullName": "Paulo Mendes",
+      "adminDisplayName": "Paulo",
+      "refundEnabled": false,
+      "refundFeePercent": 100
+    },
+    {
+      "id": "store_taverna",
+      "name": "Taverna Turno Extra",
+      "slug": "taverna-turno-extra",
+      "city": "São Leopoldo",
+      "state": "RS",
+      "locationName": "Taverna Turno Extra",
+      "address": "R. Bento Gonçalves, 1382 - Centro, São Leopoldo - RS, 93010-220",
+      "phone": "(51) 98973-3515",
+      "whatsapp": "5551989733515",
+      "adminEmail": "admin@taverna-turno-extra.demo",
+      "adminFullName": "Admin Taverna Turno Extra",
+      "adminDisplayName": "Admin",
+      "refundEnabled": true,
+      "refundFeePercent": 20,
+      "refundNote": "Reembolso somente via WhatsApp da loja, após pagamento aprovado no Mercado Pago."
+    },
+    {
+      "id": "store_ehpow",
+      "name": "Ehpow Nerd",
+      "slug": "ehpow-nerd",
+      "city": "Esteio",
+      "state": "RS",
+      "locationName": "Ehpow Nerd",
+      "address": "R. Dom Pedro, 547 - Liberdade, Esteio - RS, 93265-141",
+      "phone": "(51) 98135-5436",
+      "whatsapp": "5551981355436",
+      "adminEmail": "admin@ehpow-nerd.demo",
+      "adminFullName": "Admin Ehpow Nerd",
+      "adminDisplayName": "Admin",
+      "refundEnabled": true,
+      "refundFeePercent": 20,
+      "refundNote": "Reembolso somente via WhatsApp da loja, após pagamento aprovado no Mercado Pago."
+    }
+  ]
+}

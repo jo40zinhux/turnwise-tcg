@@ -82,10 +82,16 @@ model Store {
   locationName     String
   address          String
   whatsapp         String
-  refundEnabled    Boolean  @default(false)
-  refundFeePercent Int      @default(100)
+  refundEnabled    Boolean   @default(false)
+  refundFeePercent Int       @default(100)
   refundNote       String?
-  createdAt        DateTime @default(now())
+  mpUserId         String?
+  mpPublicKey      String?
+  mpAccessToken    String?
+  mpRefreshToken   String?
+  mpTokenExpiresAt DateTime?
+  mpConnectedAt    DateTime?
+  createdAt        DateTime  @default(now())
   updatedAt        DateTime @updatedAt
 
   members       StoreMember[]
@@ -123,21 +129,23 @@ model GameIdentifier {
 }
 
 model Event {
-  id               String      @id @default(cuid())
-  storeId          String
-  gameId           String
-  slug             String
-  name             String
-  description      String
-  rules            String
-  startsAt         DateTime
-  locationName     String
-  address          String
-  maxParticipants  Int
-  priceCents       Int
-  paymentMode      PaymentMode
-  allowWaitlist    Boolean     @default(true)
-  status           EventStatus @default(DRAFT)
+  id                        String      @id @default(cuid())
+  publicId                  String      @unique @default(uuid())
+  storeId                   String
+  gameId                    String
+  slug                      String
+  name                      String
+  description               String
+  rules                     String
+  startsAt                  DateTime
+  locationName              String
+  address                   String
+  maxParticipants           Int
+  priceCents                Int
+  paymentMode               PaymentMode
+  allowWaitlist             Boolean     @default(true)
+  showPublicParticipantList Boolean     @default(true)
+  status                    EventStatus @default(DRAFT)
   imageUrl         String?
   refundEnabled    Boolean
   refundFeePercent Int
@@ -160,6 +168,7 @@ model Registration {
   storeId          String
   status           RegistrationStatus
   waitlistPosition Int?
+  showNamePublicly Boolean            @default(false)
   guestAccessToken String             @unique
   createdAt        DateTime           @default(now())
   cancelledAt      DateTime?

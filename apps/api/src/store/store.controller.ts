@@ -13,6 +13,8 @@ import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { StoreGuard } from '../common/guards/store.guard';
 import { AuthUser } from '../common/types';
 import { RegistrationsService } from '../registrations/registrations.service';
+import { MercadoPagoOAuthService } from '../mercadopago/mercadopago-oauth.service';
+import { MercadoPagoStoreService } from '../mercadopago/mercadopago-store.service';
 import { CreateEventDto, SetEventStatusDto, UpdateEventDto } from './dto';
 import { StoreService } from './store.service';
 
@@ -22,11 +24,34 @@ export class StoreController {
   constructor(
     private readonly stores: StoreService,
     private readonly registrations: RegistrationsService,
+    private readonly mpOAuth: MercadoPagoOAuthService,
+    private readonly mpStore: MercadoPagoStoreService,
   ) {}
 
   @Get()
-  getStore(@CurrentUser() actor: AuthUser) {
-    return this.stores.getStore(actor);
+  async getStore(@CurrentUser() actor: AuthUser) {
+    const store = await this.stores.getStoreRecord(actor);
+    return {
+      ...(await this.stores.getStore(actor)),
+      mercadoPago: this.mpStore.status(store),
+    };
+  }
+
+  @Get('mercadopago/status')
+  async mercadoPagoStatus(@CurrentUser() actor: AuthUser) {
+    const store = await this.stores.getStoreRecord(actor);
+    return this.mpStore.status(store);
+  }
+
+  @Get('mercadopago/connect-url')
+  mercadoPagoConnectUrl(@CurrentUser() actor: AuthUser) {
+    return this.mpOAuth.createConnectSession(actor.storeId!);
+  }
+
+  @Post('mercadopago/disconnect')
+  async mercadoPagoDisconnect(@CurrentUser() actor: AuthUser) {
+    await this.mpStore.disconnect(actor.storeId!);
+    return { ok: true };
   }
 
   @Get('dashboard')

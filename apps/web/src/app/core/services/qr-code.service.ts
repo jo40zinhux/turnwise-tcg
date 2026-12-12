@@ -11,11 +11,11 @@ export class QrCodeService {
     });
   }
 
-  eventPath(storeSlug: string, eventSlug: string): string {
-    return `/events/${storeSlug}/${eventSlug}`;
+  eventPath(storeSlug: string, eventPublicId: string): string {
+    return `/events/${storeSlug}/${eventPublicId}`;
   }
 
-  eventUrl(storeSlug: string, eventSlug: string): string {
-    return `${window.location.origin}${this.eventPath(storeSlug, eventSlug)}`;
+  eventUrl(storeSlug: string, eventPublicId: string): string {
+    return `${window.location.origin}${this.eventPath(storeSlug, eventPublicId)}`;
   }
 }

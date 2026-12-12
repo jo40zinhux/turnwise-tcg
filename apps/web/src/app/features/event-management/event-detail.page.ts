@@ -24,7 +24,7 @@ import { formatBrl, formatEventWhen } from '../../shared/pipes/formatters';
         <tw-capacity-meter [capacity]="data.capacity" />
         <p><strong>{{ formatPrice(data.event.priceCents) }}</strong></p>
         @if (data.event.status !== draft) {
-          <p class="muted">/events/{{ data.store.slug }}/{{ data.event.slug }}</p>
+          <p class="muted">/events/{{ data.store.slug }}/{{ data.event.publicId }}</p>
         }
         <div class="row">
           <a class="btn btn-primary" [routerLink]="['/app/events', data.event.id, 'participants']">Participantes</a>

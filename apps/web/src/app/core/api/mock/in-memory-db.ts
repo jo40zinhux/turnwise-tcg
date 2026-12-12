@@ -8,7 +8,7 @@ import {
   ParticipantRow,
   Payment,
   PublicEventView,
-  RefundPolicy,
+  PublicParticipantsView,
   RegisterInput,
   Registration,
   RegistrationView,
@@ -32,6 +32,7 @@ import {
   isSeated,
   needsRefundRequest,
 } from '../../models/registration-policy';
+import demoStoresFile from './demo-stores.json';
 
 const FIRST_NAMES = [
   'Ana', 'Bruno', 'Carla', 'Diego', 'Eva', 'Felipe', 'Gabi', 'Hugo',
@@ -166,14 +167,49 @@ export class InMemoryDb {
     return game;
   }
 
-  findEventBySlug(storeSlug: string, eventSlug: string): Event | undefined {
+  findEventByPublicRef(storeSlug: string, eventPublicId: string): Event | undefined {
     const store = this.stores.find((item) => item.slug === storeSlug);
     if (!store) {
       return undefined;
     }
-    return this.events.find(
-      (item) => item.storeId === store.id && item.slug === eventSlug,
+    return (
+      this.events.find(
+        (item) => item.storeId === store.id && item.publicId === eventPublicId,
+      ) ??
+      this.events.find(
+        (item) => item.storeId === store.id && item.slug === eventPublicId,
+      )
     );
+  }
+
+  publicParticipants(event: Event): PublicParticipantsView {
+    const cap = this.capacity(event);
+    if (!event.showPublicParticipantList) {
+      return {
+        seatedCount: cap.seatedCount,
+        waitlistCount: cap.waitlistCount,
+        visibleNames: [],
+        hiddenCount: cap.seatedCount,
+      };
+    }
+
+    const rows = this.registrations.filter(
+      (item) => item.eventId === event.id && isSeated(item.status),
+    );
+
+    const visibleNames = rows
+      .filter((item) => item.showNamePublicly)
+      .map((item) => {
+        const player = this.requireUser(item.userId);
+        return { displayName: player.displayName || player.fullName };
+      });
+
+    return {
+      seatedCount: cap.seatedCount,
+      waitlistCount: cap.waitlistCount,
+      visibleNames,
+      hiddenCount: rows.filter((item) => !item.showNamePublicly).length,
+    };
   }
 
   nextWaitlistPosition(eventId: string): number {
@@ -240,7 +276,7 @@ export class InMemoryDb {
   }
 
   register(input: RegisterInput, actor: User | null): RegistrationView {
-    const event = this.findEventBySlug(input.storeSlug, input.eventSlug);
+    const event = this.findEventByPublicRef(input.storeSlug, input.eventPublicId);
     if (!event) {
       throw new Error('Evento não encontrado.');
     }
@@ -296,6 +332,7 @@ export class InMemoryDb {
       waitlistPosition: useWaitlist
         ? this.nextWaitlistPosition(event.id)
         : undefined,
+      showNamePublicly: Boolean(input.showNamePublicly),
       guestAccessToken: id('tok'),
       createdAt: new Date().toISOString(),
     };
@@ -477,6 +514,7 @@ export class InMemoryDb {
     const store = this.requireStore(storeId);
     const event: Event = {
       id: id('evt'),
+      publicId: crypto.randomUUID(),
       storeId,
       gameId: input.gameId,
       slug: this.uniqueSlug(storeId, input.name),
@@ -490,6 +528,7 @@ export class InMemoryDb {
       priceCents: input.priceCents,
       paymentMode: input.paymentMode,
       allowWaitlist: input.allowWaitlist,
+      showPublicParticipantList: input.showPublicParticipantList,
       status: EventStatus.DRAFT,
       refundPolicy: { ...input.refundPolicy },
       createdAt: new Date().toISOString(),
@@ -506,6 +545,8 @@ export class InMemoryDb {
       rules: input.rules?.trim() ?? event.rules,
       locationName: input.locationName?.trim() ?? event.locationName,
       address: input.address?.trim() ?? event.address,
+      showPublicParticipantList:
+        input.showPublicParticipantList ?? event.showPublicParticipantList,
       refundPolicy: input.refundPolicy
         ? { ...input.refundPolicy }
         : event.refundPolicy,
@@ -663,55 +704,50 @@ export class InMemoryDb {
   }
 
   private seed(): void {
-    const refundNexus: RefundPolicy = {
-      enabled: true,
-      feePercent: 20,
-      note: 'Reembolso somente via WhatsApp da loja, após pagamento aprovado no Mercado Pago.',
-    };
-    const nexus: Store = {
-      id: 'store_nexus',
-      name: 'Arena Nexus',
-      slug: 'arena-nexus',
-      city: 'São Paulo',
-      state: 'SP',
-      locationName: 'Arena Nexus',
-      address: 'Rua Augusta, 1200 — Consolação, São Paulo',
-      whatsapp: '5511999887766',
-      defaultRefundPolicy: refundNexus,
-    };
-    const dragao: Store = {
-      id: 'store_dragao',
-      name: 'Dragão de Aço',
-      slug: 'dragao-de-aco',
-      city: 'Curitiba',
-      state: 'PR',
-      locationName: 'Dragão de Aço',
-      address: 'Av. Sete de Setembro, 800 — Centro, Curitiba',
-      whatsapp: '5541999776655',
-      defaultRefundPolicy: { enabled: false, feePercent: 100 },
-    };
-    this.stores.push(nexus, dragao);
+    const demoPassword = demoStoresFile.defaultPassword;
 
-    const lojaNexus: User = {
-      id: 'user_loja_nexus',
-      email: 'loja@nexus.demo',
-      fullName: 'Marina Costa',
-      displayName: 'Marina',
-      phone: '11999887766',
-      role: UserRole.STORE_ADMIN,
-      hasPassword: true,
-      acceptedTermsAt: '2026-01-10T12:00:00.000Z',
-    };
-    const lojaDragao: User = {
-      id: 'user_loja_dragao',
-      email: 'loja@dragao.demo',
-      fullName: 'Paulo Mendes',
-      displayName: 'Paulo',
-      phone: '41999776655',
-      role: UserRole.STORE_ADMIN,
-      hasPassword: true,
-      acceptedTermsAt: '2026-01-10T12:00:00.000Z',
-    };
+    for (const storeSeed of demoStoresFile.stores) {
+      const store: Store = {
+        id: storeSeed.id,
+        name: storeSeed.name,
+        slug: storeSeed.slug,
+        city: storeSeed.city,
+        state: storeSeed.state,
+        locationName: storeSeed.locationName,
+        address: storeSeed.address,
+        whatsapp: storeSeed.whatsapp,
+        defaultRefundPolicy: {
+          enabled: storeSeed.refundEnabled ?? true,
+          feePercent: storeSeed.refundFeePercent ?? 20,
+          note: storeSeed.refundNote,
+        },
+      };
+      this.stores.push(store);
+
+      const admin: User = {
+        id: `user_${storeSeed.slug.replace(/-/g, '_')}_admin`,
+        email: storeSeed.adminEmail,
+        fullName: storeSeed.adminFullName,
+        displayName: storeSeed.adminDisplayName,
+        phone: storeSeed.phone.replace(/\D/g, '').slice(-11),
+        role: UserRole.STORE_ADMIN,
+        hasPassword: true,
+        acceptedTermsAt: '2026-01-10T12:00:00.000Z',
+      };
+      this.users.push(admin);
+      this.passwords.set(admin.id, demoPassword);
+      this.members.push({
+        id: `mem_${storeSeed.slug.replace(/-/g, '_')}`,
+        storeId: store.id,
+        userId: admin.id,
+        role: 'OWNER',
+      });
+    }
+
+    const nexus = this.requireStore('store_nexus');
+    const dragao = this.requireStore('store_dragao');
+    const refundNexus = nexus.defaultRefundPolicy;
+
     const ana: User = {
       id: 'user_ana',
       email: 'ana@player.demo',
@@ -724,14 +760,8 @@ export class InMemoryDb {
       hasPassword: true,
       acceptedTermsAt: '2026-02-01T12:00:00.000Z',
     };
-    this.users.push(lojaNexus, lojaDragao, ana);
-    this.passwords.set(lojaNexus.id, 'demo1234');
-    this.passwords.set(lojaDragao.id, 'demo1234');
-    this.passwords.set(ana.id, 'demo1234');
-    this.members.push(
-      { id: 'mem_nexus', storeId: nexus.id, userId: lojaNexus.id, role: 'OWNER' },
-      { id: 'mem_dragao', storeId: dragao.id, userId: lojaDragao.id, role: 'OWNER' },
-    );
+    this.users.push(ana);
+    this.passwords.set(ana.id, demoPassword);
     this.identifiers.push({
       id: 'gid_ana_pkm',
       userId: ana.id,
@@ -742,6 +772,7 @@ export class InMemoryDb {
 
     const pokemon: Event = {
       id: 'event_pokemon_lc',
+      publicId: '11111111-1111-4111-8111-111111111111',
       storeId: nexus.id,
       gameId: 'pokemon',
       slug: 'pokemon-league-challenge-nexus',
@@ -757,12 +788,14 @@ export class InMemoryDb {
       priceCents: 5000,
       paymentMode: PaymentMode.ONLINE,
       allowWaitlist: true,
+      showPublicParticipantList: true,
       status: EventStatus.OPEN,
       refundPolicy: refundNexus,
       createdAt: '2026-08-01T12:00:00.000Z',
     };
     const magic: Event = {
       id: 'event_fnm',
+      publicId: '22222222-2222-4222-8222-222222222222',
       storeId: dragao.id,
       gameId: 'magic',
       slug: 'fnm-dragao-aco',
@@ -776,12 +809,14 @@ export class InMemoryDb {
       priceCents: 4000,
       paymentMode: PaymentMode.PLAYER_CHOICE,
       allowWaitlist: true,
+      showPublicParticipantList: true,
       status: EventStatus.OPEN,
       refundPolicy: { enabled: true, feePercent: 10 },
       createdAt: '2026-08-02T12:00:00.000Z',
     };
     const ygo: Event = {
       id: 'event_ygo',
+      publicId: '33333333-3333-4333-8333-333333333333',
       storeId: nexus.id,
       gameId: 'yugioh',
       slug: 'yugioh-locals-nexus',
@@ -795,6 +830,7 @@ export class InMemoryDb {
       priceCents: 2500,
       paymentMode: PaymentMode.PAY_ON_SITE,
       allowWaitlist: true,
+      showPublicParticipantList: true,
       status: EventStatus.OPEN,
       refundPolicy: { enabled: false, feePercent: 100 },
       createdAt: '2026-08-05T12:00:00.000Z',
@@ -838,6 +874,7 @@ export class InMemoryDb {
           paymentStatus === PaymentStatus.APPROVED
             ? RegistrationStatus.CONFIRMED
             : RegistrationStatus.REGISTERED,
+        showNamePublicly: i % 3 === 0,
         guestAccessToken: id('tok'),
         createdAt: '2026-08-10T12:00:00.000Z',
       };
@@ -878,6 +915,7 @@ export class InMemoryDb {
         storeId: event.storeId,
         status: RegistrationStatus.WAITLIST,
         waitlistPosition: i + 1,
+        showNamePublicly: false,
         guestAccessToken: id('tok'),
         createdAt: '2026-08-12T12:00:00.000Z',
       });

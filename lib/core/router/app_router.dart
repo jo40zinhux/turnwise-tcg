@@ -13,6 +13,7 @@ import '../../features/stats/presentation/match_stats_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/match_history/presentation/match_summary_screen.dart';
+import '../../features/learn/presentation/learn_game_screen.dart';
 import '../../features/match_history/domain/match_summary_args.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -125,6 +126,17 @@ final routerProvider = Provider<GoRouter>((ref) {
                 context: context,
                 state: state,
                 child: MatchScreen(
+                  gameId: state.pathParameters['gameId']!,
+                ),
+              ),
+            ),
+            GoRoute(
+              path: 'learn/:gameId',
+              name: 'learnGame',
+              pageBuilder: (context, state) => _buildFadeTransitionPage(
+                context: context,
+                state: state,
+                child: LearnGameScreen(
                   gameId: state.pathParameters['gameId']!,
                 ),
               ),

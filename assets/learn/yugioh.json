@@ -1,0 +1,341 @@
+{
+  "gameId": "yugioh",
+  "locale": "pt",
+  "version": 3,
+  "sections": [
+    {
+      "id": "intro",
+      "title": "O que é Yu-Gi-Oh!?",
+      "icon": "info_outline",
+      "order": 0,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Yu-Gi-Oh! TCG é um duelo entre dois jogadores usando Monstros, Magias e Armadilhas. Você invoca monstros, ativa efeitos e ataca para reduzir os Pontos de Vida (LP) do oponente de 8000 a 0."
+        },
+        {
+          "type": "tip",
+          "content": "Para começar rápido: baralho de 40–60 cartas, compre 5 cartas iniciais e lembre que quem joga primeiro não compra nem entra em Battle Phase no turno 1."
+        }
+      ]
+    },
+    {
+      "id": "win_conditions",
+      "title": "Como vencer",
+      "icon": "emoji_events_outlined",
+      "order": 1,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Você vence um Duelo se:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Reduzir os LP do oponente a 0",
+            "O oponente precisar comprar uma carta com o baralho vazio",
+            "Uma carta criar uma condição especial de vitória"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Se ambos chegarem a 0 LP ao mesmo tempo, o Duelo é empate."
+        }
+      ]
+    },
+    {
+      "id": "deck_format",
+      "title": "Regras do baralho",
+      "icon": "style",
+      "order": 2,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Main Deck: 40 a 60 cartas (ideal ficar perto de 40)",
+            "Até 3 cópias da mesma carta entre Main Deck e Side Deck",
+            "Extra Deck: até 15 cartas (Fusão, Sincro e Xyz)",
+            "Side Deck: até 15 cartas para trocar entre Duelos de uma Match"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how_match_works",
+      "title": "Como funciona um Duelo?",
+      "icon": "sports_esports",
+      "order": 3,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Antes do primeiro turno, prepare o campo nesta ordem:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Embaralhem os baralhos e cortem o do oponente",
+            "Coloquem Main Deck e Extra Deck nas zonas corretas",
+            "Decidam quem começa (moeda, pedra-papel-tesoura, etc.)",
+            "Comecem com 8000 LP cada",
+            "Compre 5 cartas — essa é sua mão inicial"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Uma Match costuma ser melhor de 3 Duelos. O campo tem zonas de Monstros (5), Magias/Armadilhas (5), Magia de Campo (1) e Monstro Extra (1)."
+        }
+      ]
+    },
+    {
+      "id": "card_types",
+      "title": "Tipos de cartas",
+      "icon": "style",
+      "order": 4,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Os tipos principais que você vai ver no início:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Monstro — invocado no campo; tem ATK e DEF; ataca e defende",
+            "Magia (Spell) — efeito de uso ou contínuo; carta verde",
+            "Armadilha (Trap) — ativada em resposta; muitas precisam ser Setadas antes",
+            "Monstro de Fusão / Sincro / Xyz / Link — ficam no Extra Deck e entram por Invocações especiais",
+            "Monstro de Ritual — fica no Main Deck; entra com Magia de Ritual e Tributos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turn_structure",
+      "title": "Fases do turno",
+      "icon": "refresh",
+      "order": 5,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Todo turno segue estas 6 fases, nesta ordem:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Draw Phase — compre 1 carta (quem começou pula no turno 1 do Duelo)",
+            "Standby Phase — efeitos de preparação",
+            "Main Phase 1 — invocar, setar, ativar efeitos, setar Magias/Armadilhas",
+            "Battle Phase — declarar ataques (opcional; quem começou pula no turno 1)",
+            "Main Phase 2 — mesmas ações da Main 1, respeitando limites já usados",
+            "End Phase — efeitos de fim de turno; descarte até 6 cartas na mão"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Só o jogador que começou o Duelo perde Draw e Battle Phase no primeiro turno. No turno 2, o segundo jogador já pode atacar normalmente."
+        }
+      ]
+    },
+    {
+      "id": "sample_turn",
+      "title": "Como é um turno típico?",
+      "icon": "play_circle_outline",
+      "order": 6,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Compre 1 carta (se não for seu primeiro turno como jogador inicial)",
+            "Resolva efeitos de Standby, se houver",
+            "Invoque ou Sete 1 monstro (Normal Summon/Set)",
+            "Ative Magias ou Sete Armadilhas",
+            "Entre na Battle Phase e ataque com monstros em posição de ataque",
+            "Use a Main Phase 2 para jogar mais cartas, se precisar",
+            "Declare fim do turno e descarte até 6 cartas, se necessário"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Na primeira partida, foque em invocar um monstro e entender quando pode atacar — não tente decorar todas as Invocações especiais de uma vez."
+        }
+      ]
+    },
+    {
+      "id": "summoning",
+      "title": "Como invocar monstros",
+      "icon": "groups_rounded",
+      "order": 7,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Há duas categorias: 1× por turno e quantas vezes quiser."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "1× por turno: Normal Summon (face-up ataque), Normal Set (defesa virada) ou Tribute Summon (Nv. 5–6 = 1 Tributo; Nv. 7+ = 2)",
+            "Quantas vezes quiser: Special Summon, Flip Summon, Fusão, Sincro, Xyz, Link, Ritual",
+            "Monstro Setado não conta como invocado — vira com Flip Summon ou quando atacado",
+            "Você não pode colocar monstro da mão em defesa virada para cima — só Set ou invocação em ataque"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "combat",
+      "title": "Combate",
+      "icon": "sports_mma",
+      "order": 8,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "A Battle Phase tem 4 passos: Start → Battle Step → Damage Step → End. Cada monstro em ataque pode atacar 1 vez por turno."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Sem monstros adversários? Ataque direto — dano igual ao ATK do monstro",
+            "ATK vs ATK: o menor é destruído; diferença vira dano de batalha aos LP",
+            "ATK vs DEF: monstro em defesa não causa dano de batalha ao atacante (salvo efeito de perfuração)",
+            "Atacar monstro defesa virado: vire no Damage Step e compare ATK com DEF",
+            "Se o alvo mudar antes do dano, pode ocorrer Replay — você pode escolher novo alvo ou não atacar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chains_and_spell_speed",
+      "title": "Chains e Spell Speed",
+      "icon": "layers_outlined",
+      "order": 9,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Quando vários efeitos se ativam, formam-se uma Chain. A resolução é na ordem inversa — a última carta ativada resolve primeiro."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Spell Speed 1 — Magias normais, efeitos de monstro (exceto Quick); não responde a outros efeitos",
+            "Spell Speed 2 — Armadilhas normais/contínuas, Magias Rápidas, Quick Effects; responde a Speed 1 e 2",
+            "Spell Speed 3 — Armadilhas Counter; responde a qualquer coisa"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Sempre pergunte se o oponente quer responder antes de resolver seu efeito — isso evita erros de Chain."
+        }
+      ]
+    },
+    {
+      "id": "key_concepts",
+      "title": "Conceitos importantes",
+      "icon": "lightbulb_outline",
+      "order": 10,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Posições — ataque (vertical) ou defesa (horizontal); virado = Set",
+            "GY (Graveyard) — cemitério; cartas destruídas ou usadas vão para lá",
+            "Banish — cartas removidas do jogo; separadas do cemitério",
+            "Tributo — enviar monstro ao GY como custo; não conta como destruído",
+            "Set — colocar carta virada no campo; Armadilhas normais só ativam a partir do turno seguinte",
+            "Magias Setadas podem ser ativadas no mesmo turno (exceto Magias Rápidas Setadas)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "common_mistakes",
+      "title": "Erros comuns",
+      "icon": "warning_amber_rounded",
+      "order": 11,
+      "contentBlocks": [
+        {
+          "type": "warning",
+          "content": "Só 1 Normal Summon ou Normal Set por turno (inclui Tribute Summon)."
+        },
+        {
+          "type": "warning",
+          "content": "Armadilhas normais precisam ser Setadas antes — não ative no mesmo turno em que foram Setadas."
+        },
+        {
+          "type": "warning",
+          "content": "Monstro que entrou no campo neste turno não pode mudar posição de batalha."
+        },
+        {
+          "type": "warning",
+          "content": "Cada monstro muda posição de batalha no máximo 1 vez por turno."
+        },
+        {
+          "type": "warning",
+          "content": "Quem começou o Duelo não compra nem faz Battle Phase no turno 1 — mas o oponente pode atacar no turno 2."
+        },
+        {
+          "type": "warning",
+          "content": "No End Phase, descarte até ter no máximo 6 cartas na mão."
+        }
+      ]
+    },
+    {
+      "id": "first_game_tips",
+      "title": "Dicas para seu primeiro Duelo",
+      "icon": "school",
+      "order": 12,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Decore 6 fases: Draw → Standby → Main 1 → Battle → Main 2 → End",
+            "Invoque um monstro antes de pensar em combos complexos",
+            "Sete Armadilhas cedo — elas protegem no turno do oponente",
+            "Leia ATK e DEF antes de declarar ataque",
+            "Fale em voz alta quando entrar na Battle Phase e ao declarar atacante/alvo"
+          ]
+        },
+        {
+          "type": "tip",
+          "content": "Meta inicial: terminar um Duelo inteiro sem se perder nas fases. Isso já é vitória para um iniciante."
+        }
+      ]
+    },
+    {
+      "id": "glossary",
+      "title": "Glossário",
+      "icon": "menu_book_outlined",
+      "order": 13,
+      "contentBlocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "LP — Life Points / Pontos de Vida (começam em 8000)",
+            "ATK / DEF — ataque e defesa do monstro",
+            "Chain — fila de efeitos que resolve de trás para frente",
+            "Negate — anular o efeito de uma carta",
+            "Banish — remover do jogo",
+            "GY — Graveyard / Cemitério",
+            "Target — alvo de um efeito",
+            "Tribute — enviar monstro ao GY como custo de invocação",
+            "Flip Summon — virar monstro Setado para ataque virado para cima"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expected_result",
+      "title": "Resultado esperado",
+      "icon": "flag_outlined",
+      "order": 14,
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Depois deste guia, você deve entender a estrutura básica em poucos minutos: preparar o Duelo, seguir as 6 fases, invocar monstros, atacar na Battle Phase, usar Chains com Spell Speed e vencer reduzindo os LP do oponente."
+        },
+        {
+          "type": "tip",
+          "content": "Você ainda vai precisar ler as cartas — mas já consegue acompanhar um Duelo real sem se perder nas fases do turno."
+        }
+      ]
+    }
+  ]
+}

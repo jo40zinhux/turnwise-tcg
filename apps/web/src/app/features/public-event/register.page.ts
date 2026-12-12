@@ -54,6 +54,10 @@ import { ToastService } from '../../core/services/toast.service';
             <p class="subtle">Sem senha você ainda acompanha a inscrição por este dispositivo.</p>
           }
           <label class="check">
+            <input formControlName="showNamePublicly" type="checkbox" />
+            <span>Mostrar meu nome na lista pública de inscritos</span>
+          </label>
+          <label class="check">
             <input formControlName="acceptedTerms" type="checkbox" />
             <span>Aceito os <a routerLink="/legal/terms">termos</a> e a <a routerLink="/legal/privacy">privacidade</a>.</span>
           </label>
@@ -76,7 +80,7 @@ export class RegisterPageComponent {
   private readonly toast = inject(ToastService);
   readonly auth = inject(AuthService);
   readonly storeSlug = input.required<string>();
-  readonly eventSlug = input.required<string>();
+  readonly eventPublicId = input.required<string>();
   readonly view = signal<PublicEventView | null>(null);
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);
@@ -90,6 +94,7 @@ export class RegisterPageComponent {
     gameIdentifierValue: [''],
     paymentChoice: [PaymentMethod.MERCADO_PAGO],
     createPassword: [''],
+    showNamePublicly: [false],
     acceptedTerms: [false, Validators.requiredTrue],
   });
 
@@ -104,7 +109,7 @@ export class RegisterPageComponent {
     }
     effect(() => {
       void this.events
-        .getPublic(this.storeSlug(), this.eventSlug())
+        .getPublic(this.storeSlug(), this.eventPublicId())
         .then((data) => this.view.set(data));
     });
   }
@@ -119,7 +124,7 @@ export class RegisterPageComponent {
     try {
       const result = await this.registrations.register({
         storeSlug: this.storeSlug(),
-        eventSlug: this.eventSlug(),
+        eventPublicId: this.eventPublicId(),
         fullName: value.fullName,
         email: value.email,
         phone: value.phone || undefined,
@@ -127,6 +132,7 @@ export class RegisterPageComponent {
         paymentChoice: value.paymentChoice,
         acceptedTerms: value.acceptedTerms,
         createPassword: value.createPassword || undefined,
+        showNamePublicly: value.showNamePublicly,
       });
       await this.auth.claimGuest(
         result.registration.id,

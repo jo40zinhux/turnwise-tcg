@@ -1,7 +1,21 @@
 import { expect, type Page } from '@playwright/test';
 
-export const STORE_NEXUS = { email: 'loja@nexus.demo', password: 'demo1234' };
-export const STORE_DRAGAO = { email: 'loja@dragao.demo', password: 'demo1234' };
+export const STORE_NEXUS = {
+  email: 'admin@arena-nexus.demo',
+  password: 'demo1234',
+};
+export const STORE_DRAGAO = {
+  email: 'admin@dragao-de-aco.demo',
+  password: 'demo1234',
+};
+export const STORE_TAVERNA = {
+  email: 'admin@taverna-turno-extra.demo',
+  password: 'demo1234',
+};
+export const STORE_EHPOW = {
+  email: 'admin@ehpow-nerd.demo',
+  password: 'demo1234',
+};
 export const PLAYER_ANA = {
   email: 'ana@player.demo',
   password: 'demo1234',
@@ -9,13 +23,22 @@ export const PLAYER_ANA = {
 };
 
 export const EVENTS = {
-  pokemon: { store: 'arena-nexus', slug: 'pokemon-league-challenge-nexus' },
-  magic: { store: 'dragao-de-aco', slug: 'fnm-dragao-aco' },
-  yugioh: { store: 'arena-nexus', slug: 'yugioh-locals-nexus' },
+  pokemon: {
+    store: 'arena-nexus',
+    publicId: '11111111-1111-4111-8111-111111111111',
+  },
+  magic: {
+    store: 'dragao-de-aco',
+    publicId: '22222222-2222-4222-8222-222222222222',
+  },
+  yugioh: {
+    store: 'arena-nexus',
+    publicId: '33333333-3333-4333-8333-333333333333',
+  },
 };
 
-export function eventPath(event: { store: string; slug: string }): string {
-  return `/events/${event.store}/${event.slug}`;
+export function eventPath(event: { store: string; publicId: string }): string {
+  return `/events/${event.store}/${event.publicId}`;
 }
 
 export function uniqueEmail(prefix: string): string {
@@ -39,7 +62,7 @@ export async function acceptTerms(page: Page) {
 
 export async function registerGuest(
   page: Page,
-  options: { event: { store: string; slug: string }; name: string; email: string },
+  options: { event: { store: string; publicId: string }; name: string; email: string },
 ) {
   await page.goto(`${eventPath(options.event)}/register`);
   await expect(page.getByRole('heading', { name: 'Inscrição' })).toBeVisible();

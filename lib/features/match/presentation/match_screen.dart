@@ -7,6 +7,7 @@ import '../../../core/platform/screen_wakelock.dart';
 import '../../settings/presentation/providers/feedback_preferences_providers.dart';
 import 'services/match_wakelock_controller.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../features/learn/presentation/learn_game_sheet.dart';
 import '../../../shared/widgets/error_state_view.dart';
 import '../../../shared/widgets/list_screen_skeleton.dart';
 import '../../../shared/widgets/skeleton_box.dart';
@@ -139,6 +140,16 @@ class _MatchScreenState extends ConsumerState<MatchScreen> {
           error: (_, __) => Text(context.l10n.matchLoadError),
         ),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.help_outline_rounded),
+            tooltip: 'Regras básicas',
+            onPressed: () {
+              ref
+                  .read(appAnalyticsProvider)
+                  .logLearningHubOpened(gameId: widget.gameId);
+              showLearnGameSheet(context, gameId: widget.gameId);
+            },
+          ),
           PopupMenuButton<_MatchMenuAction>(
             tooltip: context.l10n.matchOptionsTooltip,
             onSelected: (action) async {
