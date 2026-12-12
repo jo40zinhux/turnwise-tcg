@@ -16,10 +16,10 @@ class SharedPrefsFeedbackPreferencesRepository
   @override
   FeedbackPreferences load() {
     return FeedbackPreferences(
-      hapticEnabled:
-          _prefs.getBool(_hapticKey) ?? FeedbackPreferences.defaults.hapticEnabled,
-      soundEnabled:
-          _prefs.getBool(_soundKey) ?? FeedbackPreferences.defaults.soundEnabled,
+      hapticEnabled: _prefs.getBool(_hapticKey) ??
+          FeedbackPreferences.defaults.hapticEnabled,
+      soundEnabled: _prefs.getBool(_soundKey) ??
+          FeedbackPreferences.defaults.soundEnabled,
     );
   }
 

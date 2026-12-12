@@ -185,7 +185,8 @@ class _ActiveEffectChip extends StatelessWidget {
         ? '${effect.name} · ${effect.durationLabel}'
         : effect.name;
 
-    final style = MatchChipStyle.accent(accent: accent, accentMuted: accentMuted);
+    final style =
+        MatchChipStyle.accent(accent: accent, accentMuted: accentMuted);
 
     return Tooltip(
       message: 'Toca no X para remover',

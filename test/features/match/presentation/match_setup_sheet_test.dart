@@ -106,8 +106,7 @@ void main() {
     expect(result?.initialLife, isNotNull);
   });
 
-  testWidgets(
-      'edit mode: hides life presets and returns null initialLife',
+  testWidgets('edit mode: hides life presets and returns null initialLife',
       (tester) async {
     MatchSetupResult? result;
     // flesh_and_blood has Classic/Blitz startingPresets, making the

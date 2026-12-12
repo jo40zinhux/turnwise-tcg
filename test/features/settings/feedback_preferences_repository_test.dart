@@ -54,7 +54,8 @@ void main() {
     test('not equal when a field differs', () {
       expect(
         const FeedbackPreferences(hapticEnabled: true, soundEnabled: true),
-        isNot(const FeedbackPreferences(hapticEnabled: false, soundEnabled: true)),
+        isNot(const FeedbackPreferences(
+            hapticEnabled: false, soundEnabled: true)),
       );
     });
   });

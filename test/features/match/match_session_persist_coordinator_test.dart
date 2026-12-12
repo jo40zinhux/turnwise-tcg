@@ -73,9 +73,8 @@ void main() {
 
       await coordinator.flushNow();
 
-      final stored = container
-          .read(matchSessionRepositoryProvider)
-          .getActiveSession();
+      final stored =
+          container.read(matchSessionRepositoryProvider).getActiveSession();
 
       expect(stored?.gameId, 'pokemon');
       expect(stored?.currentPhaseIndex, 2);

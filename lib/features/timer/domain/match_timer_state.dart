@@ -82,8 +82,8 @@ class MatchTimerState {
       profile: profile,
       isRunning: isRunning,
       elapsedSeconds: elapsedSeconds,
-      remainingSeconds: remainingSeconds ??
-          TimerConfig.initialRemainingSeconds(profile),
+      remainingSeconds:
+          remainingSeconds ?? TimerConfig.initialRemainingSeconds(profile),
       playerGamesWon: playerGamesWon,
       opponentGamesWon: opponentGamesWon,
       currentBo3Game: currentBo3Game,

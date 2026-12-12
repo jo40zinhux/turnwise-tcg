@@ -43,7 +43,8 @@ void main() {
 
   group('Reminder badges across all games', () {
     for (final gameId in kAllGameIds) {
-      testWidgets('$gameId shows info badge on condition actions', (tester) async {
+      testWidgets('$gameId shows info badge on condition actions',
+          (tester) async {
         final rules = await RulesTestHarness.loadRules(gameId);
         final expectedIds = kExpectedReminderActions[gameId] ?? [];
 
@@ -63,9 +64,8 @@ void main() {
           return;
         }
 
-        final reminderActions = rules.actions
-            .where((a) => expectedIds.contains(a.id))
-            .toList();
+        final reminderActions =
+            rules.actions.where((a) => expectedIds.contains(a.id)).toList();
 
         await tester.pumpWidget(_panelFor(rules, reminderActions));
         await tester.pumpAndSettle();

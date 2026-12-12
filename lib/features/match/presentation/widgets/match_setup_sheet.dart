@@ -142,8 +142,8 @@ class _MatchSetupSheetState extends ConsumerState<_MatchSetupSheet> {
                           ? 'O placar de vida atual não é afetado. '
                               'Use o controle de vida para ajustar pontos durante a partida.'
                           : hint,
-                      style: AppTypography.caption(context)
-                          .copyWith(height: 1.35),
+                      style:
+                          AppTypography.caption(context).copyWith(height: 1.35),
                     ),
                   ),
                 ],
@@ -167,8 +167,7 @@ class _MatchSetupSheetState extends ConsumerState<_MatchSetupSheet> {
                   return ChoiceChip(
                     label: Text(preset.label),
                     selected: selected,
-                    onSelected: (_) =>
-                        setState(() => _selectedPreset = preset),
+                    onSelected: (_) => setState(() => _selectedPreset = preset),
                   );
                 }).toList(),
               ),

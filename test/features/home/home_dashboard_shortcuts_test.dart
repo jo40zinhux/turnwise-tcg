@@ -4,7 +4,8 @@ import 'package:turnwise_tcg/core/theme/app_theme.dart';
 import 'package:turnwise_tcg/features/home/presentation/widgets/home_dashboard_shortcuts.dart';
 
 void main() {
-  testWidgets('HomeDashboardShortcuts renders all shortcut labels', (tester) async {
+  testWidgets('HomeDashboardShortcuts renders all shortcut labels',
+      (tester) async {
     var historyTapped = false;
 
     await tester.pumpWidget(

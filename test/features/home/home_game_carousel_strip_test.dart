@@ -4,7 +4,8 @@ import 'package:turnwise_tcg/core/theme/app_theme.dart';
 import 'package:turnwise_tcg/features/home/presentation/widgets/home_game_carousel.dart';
 
 void main() {
-  testWidgets('shows scroll fade when list overflows horizontally', (tester) async {
+  testWidgets('shows scroll fade when list overflows horizontally',
+      (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.darkTheme,

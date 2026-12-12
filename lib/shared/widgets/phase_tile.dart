@@ -68,7 +68,9 @@ class PhaseTile extends StatelessWidget {
               milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 250,
             ),
             child: Icon(
-              isPast ? Icons.check_circle_rounded : getIconFromString(phase.iconCode),
+              isPast
+                  ? Icons.check_circle_rounded
+                  : getIconFromString(phase.iconCode),
               key: ValueKey(isPast),
               color: iconColor,
               size: 28,
@@ -87,7 +89,8 @@ class PhaseTile extends StatelessWidget {
                 ),
                 if (isCurrent) ...[
                   AppSpacing.gapXs,
-                  Text(phase.description, style: AppTypography.caption(context)),
+                  Text(phase.description,
+                      style: AppTypography.caption(context)),
                 ],
               ],
             ),

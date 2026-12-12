@@ -3,8 +3,7 @@ import 'game_rules.dart';
 /// Per-game copy for the universal coin-flip setup sheet.
 abstract final class MatchSetupCopy {
   static String firstTurnHint(GameRules rules) {
-    return rules.metadata.firstTurnHint ??
-        _fallbackHint(rules.gameId);
+    return rules.metadata.firstTurnHint ?? _fallbackHint(rules.gameId);
   }
 
   /// Legacy entry when rules are not loaded yet.

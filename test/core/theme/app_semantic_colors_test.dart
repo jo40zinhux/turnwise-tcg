@@ -30,7 +30,8 @@ void main() {
     });
   });
 
-  testWidgets('dark theme registers AppSemanticTheme extension', (tester) async {
+  testWidgets('dark theme registers AppSemanticTheme extension',
+      (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.darkTheme,
@@ -46,7 +47,8 @@ void main() {
     );
   });
 
-  testWidgets('context.semantic shortcut works without dependency on Theme', (tester) async {
+  testWidgets('context.semantic shortcut works without dependency on Theme',
+      (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.darkTheme,
@@ -60,7 +62,8 @@ void main() {
     );
   });
 
-  testWidgets('context.semantic falls back to dark when extension missing', (tester) async {
+  testWidgets('context.semantic falls back to dark when extension missing',
+      (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Builder(

@@ -62,42 +62,42 @@ abstract final class BoardGameConfig {
   static List<BoardFlagSpec> _fallbackFlagSpecs(String gameId) {
     return switch (gameId) {
       'pokemon' => const [
-        BoardFlagSpec(
-          flag: BoardTargetFlag.enteredThisTurn,
-          label: 'Entrou em jogo neste turno',
-        ),
-      ],
+          BoardFlagSpec(
+            flag: BoardTargetFlag.enteredThisTurn,
+            label: 'Entrou em jogo neste turno',
+          ),
+        ],
       'one_piece' => const [
-        BoardFlagSpec(
-          flag: BoardTargetFlag.exerted,
-          label: 'Descansado',
-        ),
-      ],
+          BoardFlagSpec(
+            flag: BoardTargetFlag.exerted,
+            label: 'Descansado',
+          ),
+        ],
       'yugioh' => const [
-        BoardFlagSpec(
-          flag: BoardTargetFlag.attackPosition,
-          label: 'Em posição de ataque',
-        ),
-      ],
+          BoardFlagSpec(
+            flag: BoardTargetFlag.attackPosition,
+            label: 'Em posição de ataque',
+          ),
+        ],
       'lorcana' => const [
-        BoardFlagSpec(
-          flag: BoardTargetFlag.exerted,
-          label: 'Exertado',
-        ),
-      ],
+          BoardFlagSpec(
+            flag: BoardTargetFlag.exerted,
+            label: 'Exertado',
+          ),
+        ],
       'magic' => const [
-        BoardFlagSpec(
-          flag: BoardTargetFlag.enteredThisTurn,
-          label: 'Enjoo de invocação',
-        ),
-      ],
+          BoardFlagSpec(
+            flag: BoardTargetFlag.enteredThisTurn,
+            label: 'Enjoo de invocação',
+          ),
+        ],
       'flesh_and_blood' => const [],
       'riftbound' => const [
-        BoardFlagSpec(
-          flag: BoardTargetFlag.exerted,
-          label: 'Exaurida',
-        ),
-      ],
+          BoardFlagSpec(
+            flag: BoardTargetFlag.exerted,
+            label: 'Exaurida',
+          ),
+        ],
       _ => const [],
     };
   }

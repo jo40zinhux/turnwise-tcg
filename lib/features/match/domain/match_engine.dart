@@ -125,7 +125,8 @@ class MatchEngine {
 
     final currentPhaseId = rules.phases[state.currentPhaseIndex].id;
 
-    if (!action.opponentTurnOnly && !action.allowedPhases.contains(currentPhaseId)) {
+    if (!action.opponentTurnOnly &&
+        !action.allowedPhases.contains(currentPhaseId)) {
       return state.copyWith(
         feedback: MatchFeedback(
           message: _phaseErrorMessage(action, rules),
@@ -322,7 +323,8 @@ class MatchEngine {
     MatchEngineState state,
     GameRules rules,
   ) {
-    final phaseIndex = state.currentPhaseIndex.clamp(0, rules.phases.length - 1);
+    final phaseIndex =
+        state.currentPhaseIndex.clamp(0, rules.phases.length - 1);
     final phaseId = rules.phases[phaseIndex].id;
 
     // Process declarative phase-start checkups from rules JSON.
@@ -413,7 +415,8 @@ class MatchEngine {
       }
       if (validation == null || validation.type != 'condition') continue;
 
-      if (targetId != null && ConditionEvaluator.isAutoEnforceable(validation)) {
+      if (targetId != null &&
+          ConditionEvaluator.isAutoEnforceable(validation)) {
         final target = state.effectsState.board.targetById(targetId);
         if (target != null &&
             ConditionEvaluator.isMet(validation: validation, target: target)) {

@@ -35,7 +35,8 @@ void main() {
       expect(find.byIcon(Icons.exit_to_app_rounded), findsOneWidget);
     });
 
-    testWidgets('returns CompleteMatchResult with the selected outcome', (tester) async {
+    testWidgets('returns CompleteMatchResult with the selected outcome',
+        (tester) async {
       CompleteMatchResult? result;
 
       await tester.pumpWidget(

@@ -46,7 +46,8 @@ class EffectDefinition {
         json['duration'] as Map<String, dynamic>? ?? const {},
       ),
       iconCode: json['iconCode'] as String?,
-      reminderMessage: json['reminder'] as String? ?? json['reminderMessage'] as String?,
+      reminderMessage:
+          json['reminder'] as String? ?? json['reminderMessage'] as String?,
       params: params,
     );
   }

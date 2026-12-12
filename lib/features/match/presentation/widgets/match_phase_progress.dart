@@ -56,8 +56,8 @@ class MatchPhaseProgress extends StatelessWidget {
                       return LinearProgressIndicator(
                         value: value,
                         minHeight: 6,
-                        backgroundColor: theme.colorScheme
-                            .surfaceContainerHighest
+                        backgroundColor: theme
+                            .colorScheme.surfaceContainerHighest
                             .withValues(alpha: 0.6),
                         color: theme.colorScheme.primary,
                       );

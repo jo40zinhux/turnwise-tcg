@@ -4,7 +4,8 @@ import 'package:flutter/foundation.dart';
 class AppCrashlytics {
   final FirebaseCrashlytics? _crashlytics;
 
-  AppCrashlytics([FirebaseCrashlytics? crashlytics]) : _crashlytics = crashlytics;
+  AppCrashlytics([FirebaseCrashlytics? crashlytics])
+      : _crashlytics = crashlytics;
 
   bool get isAvailable => _crashlytics != null;
 

@@ -51,7 +51,8 @@ void main() {
     };
 
     for (final entry in cases.entries) {
-      test('${entry.key} exposes ${entry.value} from effects library', () async {
+      test('${entry.key} exposes ${entry.value} from effects library',
+          () async {
         final rules = await _loadRules(entry.key);
         expect(rules.effects.any((e) => e.id == entry.value), isTrue);
       });

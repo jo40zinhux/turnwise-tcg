@@ -19,7 +19,8 @@ class _FakeRulesAssetChecker extends RulesAssetChecker {
   _FakeRulesAssetChecker(this.availableIds);
 
   @override
-  Future<bool> hasRulesAsset(String gameId) async => availableIds.contains(gameId);
+  Future<bool> hasRulesAsset(String gameId) async =>
+      availableIds.contains(gameId);
 }
 
 void main() {

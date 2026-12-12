@@ -37,7 +37,8 @@ class EffectSource {
     };
   }
 
-  static EffectSource manual() => const EffectSource(kind: EffectSourceKind.manual);
+  static EffectSource manual() =>
+      const EffectSource(kind: EffectSourceKind.manual);
 
   static EffectSource fromAction(String actionId) => EffectSource(
         kind: EffectSourceKind.action,

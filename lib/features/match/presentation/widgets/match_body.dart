@@ -113,15 +113,14 @@ class _MatchBodyState extends ConsumerState<MatchBody> {
   }
 
   Future<void> _handleActionPressed(String actionId) async {
-    final action =
-        widget.rules.actions.firstWhere((a) => a.id == actionId);
+    final action = widget.rules.actions.firstWhere((a) => a.id == actionId);
     final matchState = ref.read(matchStateProvider(widget.gameId));
 
     if (!ActionEnforcement.shouldPromptForTarget(
-          rules: widget.rules,
-          action: action,
-          state: matchState.engineState,
-        )) {
+      rules: widget.rules,
+      action: action,
+      state: matchState.engineState,
+    )) {
       ref.read(matchStateProvider(widget.gameId).notifier).attemptAction(
             actionId,
           );
@@ -156,8 +155,7 @@ class _MatchBodyState extends ConsumerState<MatchBody> {
     final feedbackService = ref.read(matchFeedbackServiceProvider);
 
     final actionUsageTotal = _totalActionUsage(matchState.actionUsageCount);
-    final showActionUndoCoach =
-        actionUsageTotal > 0 && !_undoCoachDismissed;
+    final showActionUndoCoach = actionUsageTotal > 0 && !_undoCoachDismissed;
 
     ref.listen(matchStateProvider(widget.gameId), (previous, next) {
       final feedback = next.feedback;
@@ -223,8 +221,7 @@ class _MatchBodyState extends ConsumerState<MatchBody> {
     final visiblePhaseIndices = _showAllPhases
         ? List.generate(phases.length, (i) => i)
         : [currentPhaseIndex];
-    final showResourceBar =
-        GameRulesMetadata.showResourceBarFor(widget.gameId);
+    final showResourceBar = GameRulesMetadata.showResourceBarFor(widget.gameId);
     final board = matchState.effectsState.board;
     final showBoardPanel = board.targets.isNotEmpty;
     final boardPrefs = ref.watch(matchBoardPanelPreferencesProvider);
@@ -240,9 +237,8 @@ class _MatchBodyState extends ConsumerState<MatchBody> {
           playerWentFirst: matchState.effectsState.playerWentFirst,
           isOpponentTurn: isOpponentTurn,
           onPlayerWentFirst: notifier.setPlayerWentFirst,
-          onCompleteOpponentTurn: isOpponentTurn
-              ? notifier.completeOpponentTurn
-              : null,
+          onCompleteOpponentTurn:
+              isOpponentTurn ? notifier.completeOpponentTurn : null,
           lifeTracker: widget.rules.metadata.lifeTracker,
           effectsState: matchState.effectsState,
           onLifeAdjust: ({
@@ -276,7 +272,8 @@ class _MatchBodyState extends ConsumerState<MatchBody> {
                               _showAllPhases = true;
                               _lastScrolledPhaseIndex = null;
                             }),
-                            icon: const Icon(Icons.unfold_more_rounded, size: 18),
+                            icon:
+                                const Icon(Icons.unfold_more_rounded, size: 18),
                             label: Text(
                               'Ver todas as fases (${phases.length})',
                             ),
@@ -293,7 +290,8 @@ class _MatchBodyState extends ConsumerState<MatchBody> {
                               _showAllPhases = false;
                               _lastScrolledPhaseIndex = null;
                             }),
-                            icon: const Icon(Icons.unfold_less_rounded, size: 18),
+                            icon:
+                                const Icon(Icons.unfold_less_rounded, size: 18),
                             label: const Text('Mostrar só fase atual'),
                           ),
                         ),
@@ -343,7 +341,8 @@ class _MatchBodyState extends ConsumerState<MatchBody> {
                             canUndo: notifier.hasManualBoardUndo,
                             onUndo: notifier.revertLastBoardEdit,
                             initialExpanded:
-                boardPrefs.isExpanded(widget.gameId) || !boardPrefs.introSeen,
+                                boardPrefs.isExpanded(widget.gameId) ||
+                                    !boardPrefs.introSeen,
                             showIntroHint: !boardPrefs.introSeen,
                             onExpandedChanged: (expanded) async {
                               await boardPrefs.setExpanded(

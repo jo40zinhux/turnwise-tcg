@@ -122,8 +122,8 @@ class EffectEngine {
         orElse: () => state.effectsState.nonExpiredEffects.first,
       );
       return MatchFeedback(
-        message: blocker.reminderMessage ??
-            'Ação bloqueada por ${blocker.name}.',
+        message:
+            blocker.reminderMessage ?? 'Ação bloqueada por ${blocker.name}.',
         type: MatchFeedbackType.error,
       );
     }
@@ -134,8 +134,8 @@ class EffectEngine {
         final phaseId = rules.phases[state.currentPhaseIndex].id;
         if (blockedPhases.contains(phaseId)) {
           return MatchFeedback(
-            message: effect.reminderMessage ??
-                'Fase bloqueada por ${effect.name}.',
+            message:
+                effect.reminderMessage ?? 'Fase bloqueada por ${effect.name}.',
             type: MatchFeedbackType.error,
           );
         }
@@ -176,8 +176,8 @@ class EffectEngine {
     String actionId, {
     int? effectsPerUse,
   }) {
-    final batchSize = effectsPerUse ??
-        _effectsAppliedPerActionUse(rules, actionId);
+    final batchSize =
+        effectsPerUse ?? _effectsAppliedPerActionUse(rules, actionId);
     if (batchSize <= 0) return state;
 
     final effects = List<ActiveEffect>.from(state.effectsState.activeEffects);
@@ -341,7 +341,8 @@ class EffectEngine {
     for (final trigger in rules.triggers) {
       if (trigger.when != when) continue;
       if (!_hasRequiredEffects(trigger, next)) continue;
-      if (next.activeEffects.any((e) => e.definitionId == trigger.applyEffectId)) {
+      if (next.activeEffects
+          .any((e) => e.definitionId == trigger.applyEffectId)) {
         continue;
       }
 
@@ -358,11 +359,13 @@ class EffectEngine {
     return next;
   }
 
-  bool _shouldFireCheckup(CheckupDefinition checkup, MatchEffectsState effects) {
+  bool _shouldFireCheckup(
+      CheckupDefinition checkup, MatchEffectsState effects) {
     return checkup.shouldFire(effects);
   }
 
-  bool _hasRequiredEffects(TriggerDefinition trigger, MatchEffectsState effects) {
+  bool _hasRequiredEffects(
+      TriggerDefinition trigger, MatchEffectsState effects) {
     if (trigger.requiredActiveEffectIds.isEmpty) return true;
     return trigger.requiredActiveEffectIds.every(
       (id) => effects.nonExpiredEffects.any((e) => e.definitionId == id),

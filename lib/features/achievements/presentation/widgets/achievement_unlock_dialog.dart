@@ -79,8 +79,7 @@ class _UnlockDialogState extends ConsumerState<_UnlockDialog>
               children: [
                 for (final achievement in widget.achievements) ...[
                   _AchievementContent(achievement: achievement),
-                  if (achievement != widget.achievements.last)
-                    AppSpacing.gapMd,
+                  if (achievement != widget.achievements.last) AppSpacing.gapMd,
                 ],
               ],
             ),
@@ -133,7 +132,8 @@ class _AchievementContent extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(achievement.title, style: AppTypography.cardTitle(context)),
+                Text(achievement.title,
+                    style: AppTypography.cardTitle(context)),
                 AppSpacing.gapXs,
                 Text(
                   achievement.description,

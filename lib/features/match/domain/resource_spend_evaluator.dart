@@ -66,7 +66,8 @@ abstract final class ResourceSpendEvaluator {
   ) {
     final cost = validation.params['cost'] as int? ?? 1;
     return switch (validation.id) {
-      'don_cost_check' => resources.copyWith(don: (resources.don - cost).clamp(0, 999)),
+      'don_cost_check' =>
+        resources.copyWith(don: (resources.don - cost).clamp(0, 999)),
       'action_point' => resources.copyWith(
           actionPoints: (resources.actionPoints - cost).clamp(0, 999),
         ),
@@ -84,8 +85,10 @@ abstract final class ResourceSpendEvaluator {
     final cost = validation.params['cost'] as int? ?? 1;
     return switch (validation.id) {
       'don_cost_check' => resources.copyWith(don: resources.don + cost),
-      'action_point' => resources.copyWith(actionPoints: resources.actionPoints + cost),
-      'energy_cost_check' => resources.copyWith(energy: resources.energy + cost),
+      'action_point' =>
+        resources.copyWith(actionPoints: resources.actionPoints + cost),
+      'energy_cost_check' =>
+        resources.copyWith(energy: resources.energy + cost),
       _ => resources,
     };
   }

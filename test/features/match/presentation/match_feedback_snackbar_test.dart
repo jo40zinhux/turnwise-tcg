@@ -21,12 +21,14 @@ Widget _scaffold({required void Function(BuildContext) onReady}) {
 
 void main() {
   group('showMatchFeedbackSnackBar', () {
-    testWidgets('renders error variant using danger tokens and 3s duration', (tester) async {
+    testWidgets('renders error variant using danger tokens and 3s duration',
+        (tester) async {
       await tester.pumpWidget(_scaffold(
         onReady: (ctx) {
           showMatchFeedbackSnackBar(
             ctx,
-            const MatchFeedback(message: 'Erro de fase', type: MatchFeedbackType.error),
+            const MatchFeedback(
+                message: 'Erro de fase', type: MatchFeedbackType.error),
           );
         },
       ));
@@ -45,7 +47,8 @@ void main() {
         onReady: (ctx) {
           showMatchFeedbackSnackBar(
             ctx,
-            const MatchFeedback(message: 'Pronto!', type: MatchFeedbackType.success),
+            const MatchFeedback(
+                message: 'Pronto!', type: MatchFeedbackType.success),
           );
         },
       ));

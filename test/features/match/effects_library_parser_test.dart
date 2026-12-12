@@ -49,8 +49,7 @@ void main() {
         },
       ];
       final effects = EffectsLibraryParser.parseEffects(raw);
-      final checkups =
-          EffectsLibraryParser.parseDerivedCheckups(effects, raw);
+      final checkups = EffectsLibraryParser.parseDerivedCheckups(effects, raw);
 
       expect(checkups, hasLength(1));
       expect(checkups.first.trigger, CheckupTrigger.betweenTurns);
@@ -68,8 +67,7 @@ void main() {
         },
       ];
       final effects = EffectsLibraryParser.parseEffects(raw);
-      final checkups =
-          EffectsLibraryParser.parseDerivedCheckups(effects, raw);
+      final checkups = EffectsLibraryParser.parseDerivedCheckups(effects, raw);
 
       expect(checkups, hasLength(1));
       expect(checkups.first.trigger, CheckupTrigger.onPhaseStart);
@@ -100,8 +98,8 @@ void main() {
     }
 
     test('pokemon poison blocks item action when applied in engine', () async {
-      final raw =
-          await rootBundle.loadString('assets/rules/effects/pokemon_effects.json');
+      final raw = await rootBundle
+          .loadString('assets/rules/effects/pokemon_effects.json');
       final bundle = GameEffectsBundle.fromRawJson('pokemon', raw);
       final poison = bundle.effects.firstWhere((e) => e.id == 'poison');
 

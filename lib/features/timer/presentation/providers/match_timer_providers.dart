@@ -47,7 +47,9 @@ class MatchTimerNotifier extends StateNotifier<MatchTimerState?> {
       currentBo3Game: session.bo3CurrentGame,
     );
 
-    if (state!.isRunning && !state!.isBo3SeriesComplete && !state!.isRoundExpired) {
+    if (state!.isRunning &&
+        !state!.isBo3SeriesComplete &&
+        !state!.isRoundExpired) {
       _startTicking();
     }
   }

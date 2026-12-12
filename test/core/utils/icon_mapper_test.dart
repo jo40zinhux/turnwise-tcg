@@ -19,7 +19,8 @@ void main() {
     test('all achievement iconCodes resolve to non-fallback icons', () {
       final raw = File('assets/achievements.json').readAsStringSync();
       final json = jsonDecode(raw) as Map<String, dynamic>;
-      final achievements = (json['achievements'] as List).cast<Map<String, dynamic>>();
+      final achievements =
+          (json['achievements'] as List).cast<Map<String, dynamic>>();
       expect(achievements, isNotEmpty);
 
       for (final achievement in achievements) {
@@ -37,7 +38,8 @@ void main() {
 
     test('all game manifest iconCodes resolve to non-fallback icons', () {
       final manifestFile = File('assets/games_manifest.json');
-      if (!manifestFile.existsSync()) return; // manifest absence handled elsewhere
+      // Manifest absence is handled elsewhere.
+      if (!manifestFile.existsSync()) return;
 
       final raw = manifestFile.readAsStringSync();
       final json = jsonDecode(raw);

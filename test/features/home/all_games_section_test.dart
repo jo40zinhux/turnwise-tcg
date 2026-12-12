@@ -21,7 +21,8 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('shows game count and opens Ver todos sheet', (tester) async {
-    SharedPreferences.setMockInitialValues({'home_carousel_scroll_hint_seen': true});
+    SharedPreferences.setMockInitialValues(
+        {'home_carousel_scroll_hint_seen': true});
     final prefs = await SharedPreferences.getInstance();
 
     await tester.pumpWidget(
@@ -48,11 +49,13 @@ void main() {
     await tester.tap(find.text('Ver todos'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Escolhe um jogo para começar uma partida.'), findsOneWidget);
+    expect(
+        find.text('Escolhe um jogo para começar uma partida.'), findsOneWidget);
     expect(find.text('Game 3'), findsWidgets);
   });
 
-  testWidgets('shows scroll coach tip before hint is dismissed', (tester) async {
+  testWidgets('shows scroll coach tip before hint is dismissed',
+      (tester) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
 
@@ -110,7 +113,8 @@ void main() {
   });
 
   testWidgets('hides Ver todos when two or fewer games', (tester) async {
-    SharedPreferences.setMockInitialValues({'home_carousel_scroll_hint_seen': true});
+    SharedPreferences.setMockInitialValues(
+        {'home_carousel_scroll_hint_seen': true});
     final prefs = await SharedPreferences.getInstance();
 
     await tester.pumpWidget(

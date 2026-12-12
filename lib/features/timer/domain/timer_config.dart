@@ -14,5 +14,6 @@ abstract final class TimerConfig {
     };
   }
 
-  static bool usesCountdown(TimerProfile profile) => profile != TimerProfile.casual;
+  static bool usesCountdown(TimerProfile profile) =>
+      profile != TimerProfile.casual;
 }

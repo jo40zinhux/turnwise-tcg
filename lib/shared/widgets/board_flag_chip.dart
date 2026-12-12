@@ -60,8 +60,7 @@ class BoardFlagChip extends StatelessWidget {
                   label,
                   softWrap: true,
                   style: AppTypography.label(context).copyWith(
-                    fontWeight:
-                        isSelected ? FontWeight.w600 : FontWeight.w500,
+                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
                     color: style.foregroundColor,
                     height: 1.3,
                   ),

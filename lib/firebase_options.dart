@@ -63,7 +63,8 @@ class DefaultFirebaseOptions {
     messagingSenderId: '1057324438192',
     projectId: 'turnwise-tcg',
     storageBucket: 'turnwise-tcg.firebasestorage.app',
-    iosClientId: '1057324438192-5u4jmtuvgdjo7on8cuil8mgpn7a7ftgs.apps.googleusercontent.com',
+    iosClientId:
+        '1057324438192-5u4jmtuvgdjo7on8cuil8mgpn7a7ftgs.apps.googleusercontent.com',
     iosBundleId: 'com.cubitdev.turnwise',
   );
 }

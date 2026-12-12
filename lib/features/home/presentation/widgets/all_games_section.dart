@@ -35,7 +35,8 @@ class _AllGamesSectionState extends ConsumerState<AllGamesSection> {
   void initState() {
     super.initState();
     _hintNotifier = ref.read(homeCarouselScrollHintSeenProvider.notifier);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _syncCarouselLifecycle());
+    WidgetsBinding.instance
+        .addPostFrameCallback((_) => _syncCarouselLifecycle());
   }
 
   @override

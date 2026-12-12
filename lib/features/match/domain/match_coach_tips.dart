@@ -32,7 +32,8 @@ abstract final class MatchCoachTips {
 
     if (wentFirst == null) return null;
 
-    final fallbackId = '${rules.gameId}_turn_order_${wentFirst ? 'first' : 'second'}';
+    final fallbackId =
+        '${rules.gameId}_turn_order_${wentFirst ? 'first' : 'second'}';
     if (dismissedTipIds.contains(fallbackId)) return null;
 
     return MatchCoachTip(

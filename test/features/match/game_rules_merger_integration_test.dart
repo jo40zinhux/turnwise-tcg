@@ -44,9 +44,7 @@ void main() {
 
       expect(rules.effects.any((e) => e.id == 'spell_lock'), isTrue);
       expect(
-        rules.effects
-            .firstWhere((e) => e.id == 'spell_lock')
-            .lockedActionIds,
+        rules.effects.firstWhere((e) => e.id == 'spell_lock').lockedActionIds,
         contains('cast_spell'),
       );
     });
