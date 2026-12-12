@@ -83,3 +83,7 @@ apps/api/node_modules/
 apps/api/dist/
 apps/api/.env
 
+
+# Claude Code (pessoal)
+.claude/settings.local.json
+CLAUDE.local.md
