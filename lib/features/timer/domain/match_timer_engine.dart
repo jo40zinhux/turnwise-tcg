@@ -1,90 +1,92 @@
+import 'match_timer_state.dart';
 import 'timer_config.dart';
 import 'timer_profile.dart';
-import 'match_timer_state.dart';
 
+/// Regras do timer. Todas as operações recebem o "agora" do relógio de
+/// parede, então o resultado não depende de quantos ticks aconteceram.
 class MatchTimerEngine {
   const MatchTimerEngine();
 
-  MatchTimerState tick(MatchTimerState state) {
-    if (!state.isRunning || state.isBo3SeriesComplete) return state;
-
-    if (state.isCountdown) {
-      final remaining = state.remainingSeconds;
-      if (remaining == null) return state;
-      if (remaining <= 0) {
-        return state.copyWith(isRunning: false, remainingSeconds: 0);
-      }
-      return state.copyWith(
-        remainingSeconds: remaining - 1,
-        elapsedSeconds: state.elapsedSeconds + 1,
-      );
-    }
-
-    return state.copyWith(elapsedSeconds: state.elapsedSeconds + 1);
+  /// Atualiza o "agora" observado. Se a rodada acabou (inclusive enquanto o
+  /// app estava em segundo plano), para o timer no fim da rodada.
+  MatchTimerState observe(MatchTimerState state, DateTime now) {
+    final observed = state.copyWith(observedAt: now);
+    if (!observed.isRunning || !observed.isRoundExpired) return observed;
+    return _stop(observed, now, bankedSeconds: observed.roundDurationSeconds);
   }
 
-  MatchTimerState togglePause(MatchTimerState state) {
-    if (state.isBo3SeriesComplete || state.isRoundExpired) return state;
-    return state.copyWith(isRunning: !state.isRunning);
+  MatchTimerState togglePause(MatchTimerState state, DateTime now) {
+    final current = observe(state, now);
+    if (current.isBo3SeriesComplete || current.isRoundExpired) return current;
+    if (current.isRunning) return _stop(current, now);
+    return current.copyWith(runningSince: now);
   }
 
-  MatchTimerState resetRound(MatchTimerState state) {
-    if (state.profile == TimerProfile.casual) {
-      return state.copyWith(
-        elapsedSeconds: 0,
-        isRunning: true,
-        clearRemaining: true,
-      );
-    }
-
+  MatchTimerState resetRound(MatchTimerState state, DateTime now) {
     return state.copyWith(
-      elapsedSeconds: 0,
-      remainingSeconds: TimerConfig.initialRemainingSeconds(state.profile),
-      isRunning: true,
+      bankedSeconds: 0,
+      runningSince: now,
+      observedAt: now,
     );
   }
 
-  MatchTimerState recordPlayerGameWin(MatchTimerState state) {
+  MatchTimerState recordPlayerGameWin(MatchTimerState state, DateTime now) {
     if (state.profile != TimerProfile.bo3 || state.isBo3SeriesComplete) {
       return state;
     }
-
-    final playerWins = state.playerGamesWon + 1;
-    return _afterBo3Game(state, playerWins, state.opponentGamesWon);
+    return _afterBo3Game(
+      state,
+      now,
+      state.playerGamesWon + 1,
+      state.opponentGamesWon,
+    );
   }
 
-  MatchTimerState recordOpponentGameWin(MatchTimerState state) {
+  MatchTimerState recordOpponentGameWin(MatchTimerState state, DateTime now) {
     if (state.profile != TimerProfile.bo3 || state.isBo3SeriesComplete) {
       return state;
     }
-
-    final opponentWins = state.opponentGamesWon + 1;
-    return _afterBo3Game(state, state.playerGamesWon, opponentWins);
+    return _afterBo3Game(
+      state,
+      now,
+      state.playerGamesWon,
+      state.opponentGamesWon + 1,
+    );
   }
 
   MatchTimerState _afterBo3Game(
     MatchTimerState state,
+    DateTime now,
     int playerWins,
     int opponentWins,
   ) {
     final seriesDone = playerWins >= TimerConfig.gamesToWinBo3 ||
         opponentWins >= TimerConfig.gamesToWinBo3;
-
-    if (seriesDone) {
-      return state.copyWith(
-        playerGamesWon: playerWins,
-        opponentGamesWon: opponentWins,
-        isRunning: false,
-      );
-    }
-
-    return state.copyWith(
+    final withScore = state.copyWith(
       playerGamesWon: playerWins,
       opponentGamesWon: opponentWins,
+    );
+
+    if (seriesDone) return _stop(withScore, now);
+
+    return withScore.copyWith(
       currentBo3Game: state.currentBo3Game + 1,
-      elapsedSeconds: 0,
-      remainingSeconds: TimerConfig.roundDurationSeconds,
-      isRunning: true,
+      bankedSeconds: 0,
+      runningSince: now,
+      observedAt: now,
+    );
+  }
+
+  /// Congela o tempo decorrido em [bankedSeconds] e pausa.
+  MatchTimerState _stop(
+    MatchTimerState state,
+    DateTime now, {
+    int? bankedSeconds,
+  }) {
+    return state.copyWith(
+      bankedSeconds: bankedSeconds ?? state.elapsedAt(now),
+      clearRunningSince: true,
+      observedAt: now,
     );
   }
 }

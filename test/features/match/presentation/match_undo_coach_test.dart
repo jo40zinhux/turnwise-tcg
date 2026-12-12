@@ -4,6 +4,7 @@ import 'package:turnwise_tcg/core/theme/app_theme.dart';
 import 'package:turnwise_tcg/features/coach/presentation/widgets/coach_tip_banner.dart';
 import 'package:turnwise_tcg/features/match/presentation/widgets/match_actions_panel.dart';
 import 'package:turnwise_tcg/features/match/domain/action_rule.dart';
+import '../../../support/l10n_test_helpers.dart';
 
 /// Minimal harness mirroring match undo coach visibility rules.
 class MatchUndoCoachHarness extends StatefulWidget {
@@ -28,6 +29,9 @@ class _MatchUndoCoachHarnessState extends State<MatchUndoCoachHarness> {
     final showCoach = total > 0 && !_dismissed;
 
     return MaterialApp(
+      localizationsDelegates: testLocalizationsDelegates,
+      supportedLocales: testSupportedLocales,
+      locale: testLocale,
       theme: AppTheme.darkTheme,
       home: Scaffold(
         body: Column(

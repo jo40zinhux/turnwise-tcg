@@ -104,7 +104,7 @@
     "metadata": {
         "themeColor": "greenAccent",
         "iconCode": "fireplace",
-        "firstTurnHint": "Criaturas com enjoo de invocação não atacam no turno em que entram. A ordem da moeda ajuda a seguir o turno activo.",
+        "firstTurnHint": "Criaturas com enjoo de invocação não atacam no turno em que entram. A ordem da moeda ajuda a acompanhar o turno ativo.",
         "board": {
             "slotLabels": ["Criatura 1", "Criatura 2", "Criatura 3"],
             "flags": [

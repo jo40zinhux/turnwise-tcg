@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:turnwise_tcg/core/theme/app_theme.dart';
 import 'package:turnwise_tcg/features/home/presentation/widgets/home_dashboard_shortcuts.dart';
+import '../../support/l10n_test_helpers.dart';
 
 void main() {
   testWidgets('HomeDashboardShortcuts renders all shortcut labels',
@@ -10,6 +11,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: testSupportedLocales,
+        locale: testLocale,
         theme: AppTheme.darkTheme,
         home: Scaffold(
           body: HomeDashboardShortcuts(

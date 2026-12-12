@@ -4,12 +4,16 @@ import 'package:turnwise_tcg/features/match/domain/board_target.dart';
 import 'package:turnwise_tcg/features/match/domain/match_board_state.dart';
 import 'package:turnwise_tcg/features/match/presentation/widgets/match_board_panel.dart';
 import 'package:turnwise_tcg/shared/widgets/board_flag_chip.dart';
+import '../../../support/l10n_test_helpers.dart';
 
 void main() {
   group('MatchBoardPanel touch targets', () {
     testWidgets('flag chips and controls meet 44pt minimum', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: testLocalizationsDelegates,
+          supportedLocales: testSupportedLocales,
+          locale: testLocale,
           theme: ThemeData.dark(),
           home: Scaffold(
             body: MatchBoardPanel(

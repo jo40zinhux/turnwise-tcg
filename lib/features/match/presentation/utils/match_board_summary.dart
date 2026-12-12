@@ -1,9 +1,11 @@
+import '../../../../core/l10n/l10n.dart';
 import '../../domain/board_game_config.dart';
 import '../../domain/board_target.dart';
 import '../../domain/match_board_state.dart';
 
 /// One-line collapsed summary for [MatchBoardPanel].
 String buildMatchBoardCollapsedSummary({
+  required AppLocalizations l10n,
   required MatchBoardState board,
   required List<BoardFlagSpec> specs,
 }) {
@@ -18,13 +20,11 @@ String buildMatchBoardCollapsedSummary({
 
   if (activeFlagCount == 0) {
     final slots = _formatSlotList(slotLabels);
-    return '$slots · nenhum estado marcado';
+    return l10n.boardNoFlags(slots);
   }
 
   final highlighted = _highlightedSlots(board.targets, specs);
-  final flagLabel = activeFlagCount == 1
-      ? '1 estado ativo'
-      : '$activeFlagCount estados ativos';
+  final flagLabel = l10n.boardActiveFlags(activeFlagCount);
 
   if (highlighted.length <= 2) {
     return '${highlighted.join(' · ')} — $flagLabel';

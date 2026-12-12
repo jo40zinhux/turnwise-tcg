@@ -4,9 +4,13 @@ import 'package:turnwise_tcg/core/theme/app_semantic_colors.dart';
 import 'package:turnwise_tcg/core/theme/app_theme.dart';
 import 'package:turnwise_tcg/features/match/domain/match_feedback.dart';
 import 'package:turnwise_tcg/features/match/presentation/utils/match_feedback_snackbar.dart';
+import '../../../support/l10n_test_helpers.dart';
 
 Widget _scaffold({required void Function(BuildContext) onReady}) {
   return MaterialApp(
+    localizationsDelegates: testLocalizationsDelegates,
+    supportedLocales: testSupportedLocales,
+    locale: testLocale,
     theme: AppTheme.darkTheme,
     home: Scaffold(
       body: Builder(

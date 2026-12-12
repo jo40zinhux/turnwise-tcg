@@ -5,6 +5,7 @@ import '../../../../core/theme/app_semantic_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/checkup_reminder.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Between-turn / triggered reminder surfaced above match actions.
 class MatchCheckupBanner extends StatelessWidget {
@@ -49,7 +50,7 @@ class MatchCheckupBanner extends StatelessWidget {
           IconButton(
             onPressed: onDismiss,
             icon: const Icon(Icons.check_circle_outline),
-            tooltip: 'Marcar como feito',
+            tooltip: context.l10n.checkupMarkDone,
             constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
           ),
         ],

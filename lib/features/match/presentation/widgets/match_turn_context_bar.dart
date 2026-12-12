@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Single-line turn + coin-flip context; opponent turn uses the same strip.
 class MatchTurnContextBar extends StatelessWidget {
@@ -56,7 +57,7 @@ class MatchTurnContextBar extends StatelessWidget {
             const SizedBox(width: AppSpacing.xs),
             Expanded(
               child: Text(
-                'Turno $turnNumber · Turno do oponente',
+                context.l10n.turnOpponent(turnNumber),
                 style: AppTypography.caption(context).copyWith(
                   color: theme.colorScheme.primary,
                   fontWeight: FontWeight.w600,
@@ -68,7 +69,7 @@ class MatchTurnContextBar extends StatelessWidget {
               TextButton(
                 onPressed: onCompleteOpponentTurn,
                 style: _actionButtonStyle,
-                child: const Text('Oponente terminou'),
+                child: Text(context.l10n.turnOpponentDone),
               ),
           ],
         ),
@@ -76,15 +77,15 @@ class MatchTurnContextBar extends StatelessWidget {
     }
 
     final wentFirstLabel = switch (playerWentFirst) {
-      true => 'Você joga primeiro',
-      false => 'Oponente joga primeiro',
+      true => context.l10n.turnYouGoFirst,
+      false => context.l10n.turnOpponentGoesFirst,
       null => null,
     };
 
     return Row(
       children: [
         Text(
-          'Turno $turnNumber',
+          context.l10n.turnNumber(turnNumber),
           style: AppTypography.caption(context).copyWith(
             fontWeight: FontWeight.w600,
           ),
@@ -102,7 +103,7 @@ class MatchTurnContextBar extends StatelessWidget {
             TextButton(
               onPressed: onEditSetup,
               style: _actionButtonStyle,
-              child: const Text('Alterar'),
+              child: Text(context.l10n.turnChange),
             ),
         ],
       ],

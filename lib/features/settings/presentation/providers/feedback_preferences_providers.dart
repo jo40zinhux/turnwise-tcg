@@ -28,6 +28,12 @@ class FeedbackPreferencesNotifier extends StateNotifier<FeedbackPreferences> {
     state = state.copyWith(soundEnabled: value);
     await _repo.save(state);
   }
+
+  Future<void> setKeepScreenAwake(bool value) async {
+    if (state.keepScreenAwake == value) return;
+    state = state.copyWith(keepScreenAwake: value);
+    await _repo.save(state);
+  }
 }
 
 final feedbackPreferencesProvider =

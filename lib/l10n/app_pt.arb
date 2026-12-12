@@ -1,0 +1,364 @@
+{
+  "@@locale": "pt",
+
+  "appTitle": "TurnWise",
+
+  "commonCancel": "Cancelar",
+  "commonContinue": "Continuar",
+  "commonGotIt": "Entendi",
+  "commonRetry": "Tentar novamente",
+  "commonSeeAll": "Ver todos",
+  "commonSeeEverything": "Ver tudo",
+  "commonYou": "Você",
+  "commonOpponent": "Oponente",
+  "commonUndo": "Desfazer",
+  "commonEmptyValue": "—",
+  "commonLoadDataError": "Não foi possível carregar os dados.",
+  "commonPlay": "Jogar",
+
+  "navHistory": "Histórico",
+  "navAchievements": "Conquistas",
+  "navStats": "Estatísticas",
+  "navSettings": "Configurações",
+
+  "authWelcomeTitle": "Bem-vindo ao\nTurnWise",
+  "authTagline": "Assistente de turno para mesas presenciais.",
+  "authPlayAsGuest": "Jogar sem conta",
+  "authOfflineHint": "Funciona offline depois do primeiro acesso.",
+  "authContinueWithGoogle": "Continuar com Google",
+  "authContinueWithApple": "Continuar com Apple",
+  "authErrorGeneric": "Não foi possível entrar. Tente novamente.",
+  "authErrorGuest": "Não foi possível entrar sem conta. Verifique sua conexão e tente novamente.",
+  "authErrorGoogleToken": "Não foi possível validar a conta Google. Tente novamente.",
+  "authErrorGoogle": "Falha ao entrar com Google. Verifique sua internet e tente novamente.",
+  "authErrorApple": "Não foi possível entrar com Apple.",
+  "authErrorAppleConnection": "Falha ao entrar com Apple. Verifique sua conexão e tente novamente.",
+  "authErrorAppleCredential": "Não foi possível obter a credencial Apple. Tente novamente.",
+  "authErrorNetwork": "Sem conexão com a internet. Tente novamente ou use \"Jogar sem conta\".",
+  "authErrorTooManyRequests": "Muitas tentativas. Aguarde um momento e tente de novo.",
+  "authErrorInvalidCredential": "Credencial inválida ou conta desativada. Tente outro método de acesso.",
+  "authErrorAccountExists": "Já existe uma conta com este e-mail. Entre com o método original.",
+  "authErrorCredentialInUse": "Esta conta já está vinculada a outro usuário.",
+  "authErrorOperationNotAllowed": "Este método de acesso não está ativo. Fale com o suporte.",
+  "authErrorCancelled": "Acesso cancelado.",
+  "authErrorUnknown": "Não foi possível entrar ({code}). Tente novamente.",
+  "@authErrorUnknown": {
+    "placeholders": { "code": { "type": "String" } }
+  },
+
+  "onboardingHeadline1": "Jogue com confiança.",
+  "onboardingHeadline2": "Nunca perca uma ação importante.",
+  "onboardingHeadline3": "Evolua a cada partida.",
+  "onboardingPage1":"TurnWise é seu assistente inteligente para partidas presenciais de TCG.",
+  "onboardingPage2": "Checklist de turno, controle de prêmios e lembretes inteligentes durante a partida.",
+  "onboardingPage3": "Histórico, estatísticas e conquistas para acompanhar sua jornada.",
+  "onboardingSkip": "Pular",
+  "onboardingStart": "Começar",
+  "onboardingNext": "Próximo",
+
+  "homeLoadGamesError": "Não foi possível carregar os jogos.",
+  "homeNoGamesTitle": "Nenhum jogo disponível",
+  "homeNoGamesMessage": "Ainda não temos TCGs configurados. Volte em breve.",
+  "homeAllGames": "Todos os jogos",
+  "homeAllGamesCount": "Todos os jogos ({count})",
+  "@homeAllGamesCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "homePlayGame": "Jogar!",
+  "homeCarouselHint": "Deslize para ver mais jogos ou toque em Ver todos para a lista completa.",
+  "homeRecentGames": "Jogos recentes",
+  "homeRecentGamesCount": "Jogos recentes ({count})",
+  "@homeRecentGamesCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "homeMatchCount": "{count, plural, =1{1 partida} other{{count} partidas}}",
+  "@homeMatchCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "homeHeaderResumeTitle": "Continue sua partida",
+  "homeHeaderWelcomeTitle": "Bem-vindo ao TurnWise",
+  "homeHeaderResumeSubtitle": "Retome {gameName} ou explore seu painel.",
+  "@homeHeaderResumeSubtitle": {
+    "placeholders": { "gameName": { "type": "String" } }
+  },
+  "homeHeaderWelcomeSubtitle": "Seu painel de TCG: estatísticas, atalhos e jogos em um só lugar.",
+  "homeExplore": "Explorar",
+  "homeSummary": "Resumo",
+  "homePickGame": "Escolha um jogo para começar uma partida.",
+
+  "matchLoading": "Carregando...",
+  "matchLoadError": "Não foi possível carregar",
+  "matchOptionsTooltip": "Opções da partida",
+  "matchWhoGoesFirst": "Quem joga primeiro",
+  "matchEnd": "Encerrar partida",
+  "matchRulesLoadError": "Não foi possível carregar as regras deste jogo.",
+  "matchBackToHome": "Voltar ao início",
+  "matchDiscardTitle": "Descartar partida?",
+  "matchDiscardMessage": "O progresso deste turno será perdido. Esta ação não pode ser desfeita.",
+  "matchDiscardConfirm": "Descartar",
+  "matchCompleteQuestion": "Como terminou a partida?",
+  "matchNotesOptional": "Observações (opcional)",
+  "matchSaveAndEnd": "Salvar e encerrar",
+  "matchReminderConfirm": "Confirme esta regra no tabuleiro físico antes de continuar.",
+
+  "boardNoFlags": "{slots} · nenhum estado marcado",
+  "@boardNoFlags": {
+    "placeholders": { "slots": { "type": "String" } }
+  },
+  "boardActiveFlags": "{count, plural, =1{1 estado ativo} other{{count} estados ativos}}",
+  "@boardActiveFlags": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "boardTargetRemoved": "{label} removido",
+  "@boardTargetRemoved": {
+    "placeholders": { "label": { "type": "String" } }
+  },
+  "boardCollapse": "Recolher tabuleiro",
+  "boardExpand": "Expandir tabuleiro",
+  "boardExpanded": "Tabuleiro expandido",
+  "boardCollapsed": "Tabuleiro recolhido. {summary}",
+  "@boardCollapsed": {
+    "placeholders": { "summary": { "type": "String" } }
+  },
+  "boardTitle": "Tabuleiro",
+  "boardUndoLast": "Desfazer última alteração",
+  "boardUndoLastSemantics": "Desfazer última alteração no tabuleiro",
+  "boardHint": "Marque aqui o que está no tabuleiro físico. Toque para expandir.",
+  "boardAddTarget": "Adicionar alvo",
+  "boardRemoveTarget": "Remover {label}",
+  "@boardRemoveTarget": {
+    "placeholders": { "label": { "type": "String" } }
+  },
+  "boardFlagTapToUnmark": "Toque para desmarcar",
+  "boardFlagTapToMark": "Toque para marcar",
+  "boardFlagMarked": "{label}, marcado",
+  "@boardFlagMarked": {
+    "placeholders": { "label": { "type": "String" } }
+  },
+
+  "phasesShowAll": "Ver todas as fases ({count})",
+  "@phasesShowAll": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "phasesShowCurrentOnly": "Mostrar só a fase atual",
+  "phaseWaitOpponent": "Aguarde o turno do oponente",
+  "phaseEndTurn": "Terminar turno",
+  "phaseNext": "Próxima fase",
+  "phaseOpponentHint": "Use \"Oponente terminou\" acima quando o oponente acabar o turno.",
+  "phaseProgress": "Fase {current} de {total}",
+  "@phaseProgress": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+
+  "actionsTitle": "Ações",
+  "actionsUndoHint": "Tocou sem querer? Toque de novo (ou mantenha pressionado) para desfazer.",
+  "actionsNoneInPhase": "Nenhuma ação nesta fase. Avance para a próxima.",
+  "actionChipTapToUndo": "Toque para desfazer",
+  "actionChipHoldToUndo": "Mantenha pressionado para desfazer",
+  "actionChipHoldForRule": "Mantenha pressionado para ver a regra",
+  "actionChipExhausted": "Limite atingido neste turno",
+  "actionChipRecord": "Registra a ação e confirma a regra no tabuleiro",
+  "checkupMarkDone": "Marcar como feito",
+
+  "effectsTitle": "Estado da mesa",
+  "effectsMark": "Marcar efeito",
+  "effectsEmpty": "Sem efeitos ativos. Use \"Marcar efeito\" para condições entre turnos.",
+  "effectsDurationTurns": "{count, plural, =1{1 turno} other{{count} turnos}}",
+  "@effectsDurationTurns": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "effectsDurationPhases": "{count, plural, =1{1 fase} other{{count} fases}}",
+  "@effectsDurationPhases": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "effectsDurationUntilRemoved": "Até remover",
+  "effectsLockedActions": "Ações bloqueadas: {actions}",
+  "@effectsLockedActions": {
+    "placeholders": { "actions": { "type": "String" } }
+  },
+  "effectsTapXToRemove": "Toque no X para remover",
+  "effectsRemove": "Remover {label}",
+  "@effectsRemove": {
+    "placeholders": { "label": { "type": "String" } }
+  },
+
+  "lifeTitle": "Controle de vida",
+  "lifeInstructions": "Informe o valor e toque em diminuir ou aumentar.",
+  "lifeValueLabel": "Valor",
+  "lifeValueHint": "Ex.: 5",
+  "lifeGain": "Ganhar {amount}",
+  "@lifeGain": {
+    "placeholders": { "amount": { "type": "int" } }
+  },
+  "lifeRecover": "Recuperar {amount}",
+  "@lifeRecover": {
+    "placeholders": { "amount": { "type": "int" } }
+  },
+  "lifeLose": "Perder {amount}",
+  "@lifeLose": {
+    "placeholders": { "amount": { "type": "int" } }
+  },
+  "lifeBarSemantics": "{label} · Você {player} · Oponente {opponent}",
+  "@lifeBarSemantics": {
+    "placeholders": {
+      "label": { "type": "String" },
+      "player": { "type": "int" },
+      "opponent": { "type": "int" }
+    }
+  },
+
+  "resourcesTitle": "Recursos",
+  "resourcesDon": "DON!!",
+  "resourcesActionPoints": "Pontos de ação",
+  "resourcesEnergy": "Energia",
+  "resourcesDecrease": "Diminuir {label}",
+  "@resourcesDecrease": {
+    "placeholders": { "label": { "type": "String" } }
+  },
+  "resourcesIncrease": "Aumentar {label}",
+  "@resourcesIncrease": {
+    "placeholders": { "label": { "type": "String" } }
+  },
+
+  "setupEditTitle": "Ajustar turno",
+  "setupTitle": "Preparar partida",
+  "setupQuestion": "Quem joga primeiro?",
+  "setupEditDescription": "Corrija a ordem de turno sem alterar o placar em andamento.",
+  "setupDescription": "Em qualquer TCG, a moeda define a ordem. Isso ativa lembretes e validações do primeiro turno.",
+  "setupEditLifeNote": "O placar de vida atual não é afetado. Use o controle de vida para ajustar pontos durante a partida.",
+  "setupInitialLife": "Pontos de vida iniciais",
+  "setupIGoFirst": "Eu jogo primeiro",
+  "setupIWonCoin": "Ganhei a moeda",
+  "setupOpponentGoesFirst": "Oponente joga primeiro",
+  "setupISecond": "Começo em segundo",
+
+  "targetPickerTitle": "Escolha o alvo",
+  "targetPickerEmpty": "Sem alvos no tabuleiro.",
+  "targetPickerConfirm": "Confirmar alvo",
+
+  "trackerNotice": "Tracker de turno. Ações com ícone de info pedem confirmação manual no tabuleiro.",
+  "trackerNoticeClose": "Fechar aviso",
+  "trackerNoticeCloseSemantics": "Fechar aviso do tracker",
+
+  "turnOpponent": "Turno {turn} · Turno do oponente",
+  "@turnOpponent": {
+    "placeholders": { "turn": { "type": "int" } }
+  },
+  "turnOpponentDone": "Oponente terminou",
+  "turnYouGoFirst": "Você joga primeiro",
+  "turnOpponentGoesFirst": "Oponente joga primeiro",
+  "turnNumber": "Turno {turn}",
+  "@turnNumber": {
+    "placeholders": { "turn": { "type": "int" } }
+  },
+  "turnChange": "Alterar",
+
+  "outcomeWin": "Vitória",
+  "outcomeLoss": "Derrota",
+  "outcomeDraw": "Empate",
+  "outcomeAbandoned": "Abandonada",
+  "outcomeHeadlineWin": "Vitória!",
+  "outcomeHeadlineEnded": "Partida encerrada",
+
+  "historyEmptyTitle": "Ainda sem partidas salvas",
+  "historyEmptyMessage": "Encerre uma partida para ver o histórico aqui.",
+  "historyChooseGame": "Escolher jogo",
+  "historyDuration": "Duração: {duration}",
+  "@historyDuration": {
+    "placeholders": { "duration": { "type": "String" } }
+  },
+
+  "summaryNewAchievement": "Nova conquista",
+  "summaryNewAchievements": "Novas conquistas",
+  "summaryGoHome": "Ir para o início",
+  "summarySeeHistory": "Ver histórico",
+  "summaryNewMatch": "Nova partida — {gameName}",
+  "@summaryNewMatch": {
+    "placeholders": { "gameName": { "type": "String" } }
+  },
+  "summaryDuration": "Duração",
+  "summaryFormat": "Formato",
+  "summaryGamesPlayed": "Jogos disputados",
+  "summaryFinalScore": "Placar final",
+  "summaryNotes": "Observações",
+
+  "achievementsEmptyTitle": "Sem conquistas",
+  "achievementsEmptyMessage": "As conquistas serão adicionadas em breve.",
+  "achievementUnlocked": "Desbloqueada",
+  "achievementProgress": "{current} / {target}",
+  "@achievementProgress": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "target": { "type": "int" }
+    }
+  },
+  "achievementsUnlockedCount": "{count, plural, =1{Conquista desbloqueada!} other{{count} conquistas desbloqueadas!}}",
+  "@achievementsUnlockedCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "statsEmptyTitle": "Sem dados ainda",
+  "statsEmptyMessage": "Complete partidas para ver winrate, tempo médio e mais.",
+  "statsPlayNow": "Jogar agora",
+  "statsMatches": "Partidas",
+  "statsWinrate": "Winrate",
+  "statsAverageTime": "Tempo médio",
+  "statsSummary": "Resumo",
+  "statsWins": "Vitórias",
+  "statsLosses": "Derrotas",
+  "statsDraws": "Empates",
+  "statsAbandoned": "Abandonadas",
+  "statsMatchesThisWeek": "Partidas nesta semana",
+  "statsThisWeek": "Nesta semana",
+  "statsGamesByTcg": "Jogos por TCG",
+  "statsYourStats": "Suas estatísticas",
+  "statsWeeklyFrequency": "Frequência semanal",
+
+  "timerPause": "Pausar",
+  "timerResume": "Retomar",
+  "timerResetRound": "Reiniciar rodada",
+  "timerBo3Game": "Jogo {game} · {playerWins}-{opponentWins}",
+  "@timerBo3Game": {
+    "placeholders": {
+      "game": { "type": "int" },
+      "playerWins": { "type": "int" },
+      "opponentWins": { "type": "int" }
+    }
+  },
+  "timerTimeUp": "Tempo esgotado",
+  "timerSeriesDone": "Série concluída",
+  "timerPickerTitle": "Escolha o timer",
+  "timerPickerHint": "Você pode mudar o modo a cada nova partida.",
+  "timerProfileCasual": "Casual",
+  "timerProfileBo1": "BO1",
+  "timerProfileBo3": "BO3",
+  "timerProfileRound": "Timer de rodada",
+  "timerProfileCasualDescription": "Cronômetro livre, sem limite.",
+  "timerProfileBo1Description": "Partida única com timer de rodada (50 min).",
+  "timerProfileBo3Description": "Melhor de 3 com timer por jogo.",
+  "timerProfileRoundDescription": "Contagem regressiva configurável por rodada (50 min).",
+
+  "settingsExperience": "Experiência",
+  "settingsHaptics": "Vibração",
+  "settingsHapticsDescription": "Feedback tátil em ações, fases e timer",
+  "settingsKeepScreenAwake": "Manter tela ligada",
+  "settingsKeepScreenAwakeDescription": "Evita que a tela apague durante a partida",
+  "settingsSounds": "Sons",
+  "settingsSoundsDescription": "Efeitos sonoros durante a partida (em breve)",
+  "settingsAccount": "Conta",
+  "settingsSignOut": "Sair da conta",
+  "settingsSignOutTitle": "Sair da conta?",
+  "settingsSignOutMessage": "A sessão atual será encerrada. Você pode entrar de novo a qualquer momento.",
+  "settingsSignOutConfirm": "Sair",
+
+  "resumeInProgress": "Partida em andamento",
+  "resumeDiscard": "Descartar partida",
+  "resumeContinueGame": "Continuar {gameName}",
+  "@resumeContinueGame": {
+    "placeholders": { "gameName": { "type": "String" } }
+  },
+  "resumeMatch": "Retomar partida"
+}

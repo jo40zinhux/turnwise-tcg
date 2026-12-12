@@ -6,6 +6,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/duration_format.dart';
 import '../../domain/match_stats.dart';
 import 'stat_metric_card.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class QuickStatsRow extends StatelessWidget {
   final MatchStats stats;
@@ -21,22 +22,23 @@ class QuickStatsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final winRateLabel = stats.winRatePercent != null
         ? '${stats.winRatePercent!.toStringAsFixed(0)}%'
-        : '—';
+        : context.l10n.commonEmptyValue;
     final avgDurationLabel = stats.averageDuration != null
         ? DurationFormat.short(stats.averageDuration!)
-        : '—';
+        : context.l10n.commonEmptyValue;
 
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(
           children: [
-            Text('As tuas estatísticas', style: AppTypography.label(context)),
+            Text(context.l10n.statsYourStats,
+                style: AppTypography.label(context)),
             const Spacer(),
             if (onTap != null)
               TextButton(
                 onPressed: onTap,
-                child: const Text('Ver tudo'),
+                child: Text(context.l10n.commonSeeEverything),
               ),
           ],
         ),
@@ -44,19 +46,19 @@ class QuickStatsRow extends StatelessWidget {
         Row(
           children: [
             StatMetricCard(
-              label: 'Esta semana',
+              label: context.l10n.statsThisWeek,
               value: '${stats.matchesThisWeek}',
               icon: Icons.calendar_today_rounded,
             ),
             AppSpacing.gapMd,
             StatMetricCard(
-              label: 'Winrate',
+              label: context.l10n.statsWinrate,
               value: winRateLabel,
               icon: Icons.emoji_events_outlined,
             ),
             AppSpacing.gapMd,
             StatMetricCard(
-              label: 'Tempo médio',
+              label: context.l10n.statsAverageTime,
               value: avgDurationLabel,
               icon: Icons.timer_outlined,
             ),

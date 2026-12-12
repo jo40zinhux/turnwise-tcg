@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Shows the full manual-rule text for an action chip (long-press ℹ️).
 Future<void> showMatchActionReminderSheet(
@@ -57,7 +58,7 @@ Future<void> showMatchActionReminderSheet(
                 ),
                 AppSpacing.gapSm,
                 Text(
-                  'Confirma esta regra no tabuleiro físico antes de continuar.',
+                  ctx.l10n.matchReminderConfirm,
                   style: AppTypography.caption(ctx),
                 ),
                 AppSpacing.gapMd,
@@ -66,7 +67,7 @@ Future<void> showMatchActionReminderSheet(
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(52),
                   ),
-                  child: const Text('Entendi'),
+                  child: Text(ctx.l10n.commonGotIt),
                 ),
               ],
             ),

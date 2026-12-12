@@ -6,6 +6,7 @@ import 'package:turnwise_tcg/core/theme/app_theme.dart';
 import 'package:turnwise_tcg/features/auth/providers/auth_providers.dart';
 import 'package:turnwise_tcg/features/games/domain/game_summary.dart';
 import 'package:turnwise_tcg/features/home/presentation/widgets/all_games_section.dart';
+import '../../support/l10n_test_helpers.dart';
 
 final _sampleGames = List<GameSummary>.generate(
   4,
@@ -31,6 +32,9 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(prefs),
         ],
         child: MaterialApp(
+          localizationsDelegates: testLocalizationsDelegates,
+          supportedLocales: testSupportedLocales,
+          locale: testLocale,
           theme: AppTheme.darkTheme,
           home: Scaffold(
             body: AllGamesSection(
@@ -49,8 +53,7 @@ void main() {
     await tester.tap(find.text('Ver todos'));
     await tester.pumpAndSettle();
 
-    expect(
-        find.text('Escolhe um jogo para começar uma partida.'), findsOneWidget);
+    expect(find.text(testL10n.homePickGame), findsOneWidget);
     expect(find.text('Game 3'), findsWidgets);
   });
 
@@ -65,6 +68,9 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(prefs),
         ],
         child: MaterialApp(
+          localizationsDelegates: testLocalizationsDelegates,
+          supportedLocales: testSupportedLocales,
+          locale: testLocale,
           theme: AppTheme.darkTheme,
           home: Scaffold(
             body: AllGamesSection(
@@ -78,7 +84,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.textContaining('Desliza para ver mais jogos'),
+      find.text(testL10n.homeCarouselHint),
       findsOneWidget,
     );
   });
@@ -93,6 +99,9 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(prefs),
         ],
         child: MaterialApp(
+          localizationsDelegates: testLocalizationsDelegates,
+          supportedLocales: testSupportedLocales,
+          locale: testLocale,
           theme: AppTheme.darkTheme,
           home: Scaffold(
             body: AllGamesSection(
@@ -108,7 +117,7 @@ void main() {
     await tester.tap(find.byIcon(Icons.close_rounded));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Desliza para ver mais jogos'), findsNothing);
+    expect(find.text(testL10n.homeCarouselHint), findsNothing);
     expect(prefs.getBool('home_carousel_scroll_hint_seen'), isTrue);
   });
 
@@ -123,6 +132,9 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(prefs),
         ],
         child: MaterialApp(
+          localizationsDelegates: testLocalizationsDelegates,
+          supportedLocales: testSupportedLocales,
+          locale: testLocale,
           theme: AppTheme.darkTheme,
           home: Scaffold(
             body: AllGamesSection(

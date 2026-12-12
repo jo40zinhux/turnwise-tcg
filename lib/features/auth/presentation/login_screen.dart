@@ -8,7 +8,9 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/turnwise_logo.dart';
 import '../../../core/theme/app_typography.dart';
 import '../domain/auth_result.dart';
+import 'auth_failure_l10n.dart';
 import '../providers/auth_providers.dart';
+import '../../../core/l10n/l10n.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -41,7 +43,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (result.isCancelled) return;
 
     final message =
-        result.message ?? 'Não foi possível iniciar sessão. Tenta novamente.';
+        result.failure?.message(context.l10n, errorCode: result.errorCode) ??
+            context.l10n.authErrorGeneric;
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -70,13 +73,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   const TurnWiseLogo(size: 64),
                   AppSpacing.gapLg,
                   Text(
-                    'Bem-vindo ao\nTurnWise',
+                    context.l10n.authWelcomeTitle,
                     textAlign: TextAlign.center,
                     style: AppTypography.display(context),
                   ),
                   AppSpacing.gapSm,
                   Text(
-                    'Assistente de turno para mesas presenciais.',
+                    context.l10n.authTagline,
                     textAlign: TextAlign.center,
                     style: AppTypography.bodyMuted(context),
                   ),
@@ -91,7 +94,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   .logGuestSignIn(),
                             ),
                     icon: const Icon(Icons.sports_esports_outlined),
-                    label: const Text('Jogar sem conta'),
+                    label: Text(context.l10n.authPlayAsGuest),
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(
                         vertical: AppSpacing.md,
@@ -100,14 +103,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ),
                   AppSpacing.gapSm,
                   Text(
-                    'Funciona offline após a primeira entrada.',
+                    context.l10n.authOfflineHint,
                     textAlign: TextAlign.center,
                     style: AppTypography.caption(context),
                   ),
                   AppSpacing.gapXl,
                   _LoginButton(
                     icon: Icons.g_mobiledata_rounded,
-                    label: 'Continuar com Google',
+                    label: context.l10n.authContinueWithGoogle,
                     enabled: !_isLoading,
                     onPressed: () => _handleSignIn(
                       auth.signInWithGoogle,
@@ -118,7 +121,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   AppSpacing.gapMd,
                   _LoginButton(
                     icon: Icons.apple_rounded,
-                    label: 'Continuar com Apple',
+                    label: context.l10n.authContinueWithApple,
                     enabled: !_isLoading,
                     onPressed: () => _handleSignIn(
                       auth.signInWithApple,

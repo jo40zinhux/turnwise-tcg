@@ -8,6 +8,7 @@ import '../../domain/life_counter_config.dart';
 import '../../domain/life_counter_direction.dart';
 import '../../domain/life_tracker_config.dart';
 import '../../domain/match_life_state.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Bottom sheet to adjust life / prizes / lore with a user-defined amount.
 Future<void> showMatchLifeAdjustSheet(
@@ -113,10 +114,10 @@ class _MatchLifeAdjustSheetState extends State<_MatchLifeAdjustSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Controle de vida', style: AppTypography.title(context)),
+          Text(context.l10n.lifeTitle, style: AppTypography.title(context)),
           AppSpacing.gapSm,
           Text(
-            'Informe o valor e toque em diminuir ou aumentar.',
+            context.l10n.lifeInstructions,
             style: AppTypography.bodyMuted(context),
           ),
           AppSpacing.gapMd,
@@ -125,8 +126,8 @@ class _MatchLifeAdjustSheetState extends State<_MatchLifeAdjustSheet> {
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             decoration: InputDecoration(
-              labelText: 'Valor',
-              hintText: 'Ex.: 5',
+              labelText: context.l10n.lifeValueLabel,
+              hintText: context.l10n.lifeValueHint,
               border: OutlineInputBorder(borderRadius: AppRadius.mdAll),
             ),
             onChanged: (_) => setState(() {}),
@@ -168,9 +169,8 @@ class _CounterSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final increaseLabel = counter.direction == LifeCounterDirection.up
-        ? 'Ganhar $amount'
-        : 'Recuperar $amount';
-    const decreaseLabel = 'Perder';
+        ? context.l10n.lifeGain(amount)
+        : context.l10n.lifeRecover(amount);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -178,13 +178,13 @@ class _CounterSection extends StatelessWidget {
         Text(counter.label, style: AppTypography.label(context)),
         AppSpacing.gapSm,
         _PlayerRow(
-          title: 'Você',
+          title: context.l10n.commonYou,
           value: life.valueFor(
             counterId: counter.id,
             isPlayer: true,
             config: counter,
           ),
-          decreaseLabel: '$decreaseLabel $amount',
+          decreaseLabel: context.l10n.lifeLose(amount),
           increaseLabel: increaseLabel,
           onDecrease: () => onApply(
             counterId: counter.id,
@@ -201,13 +201,13 @@ class _CounterSection extends StatelessWidget {
         ),
         AppSpacing.gapSm,
         _PlayerRow(
-          title: 'Oponente',
+          title: context.l10n.commonOpponent,
           value: life.valueFor(
             counterId: counter.id,
             isPlayer: false,
             config: counter,
           ),
-          decreaseLabel: '$decreaseLabel $amount',
+          decreaseLabel: context.l10n.lifeLose(amount),
           increaseLabel: increaseLabel,
           onDecrease: () => onApply(
             counterId: counter.id,

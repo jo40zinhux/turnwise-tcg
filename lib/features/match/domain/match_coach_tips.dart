@@ -39,8 +39,8 @@ abstract final class MatchCoachTips {
     return MatchCoachTip(
       id: fallbackId,
       message: wentFirst
-          ? 'Você joga primeiro — confere os lembretes desta fase.'
-          : 'Oponente joga primeiro — no teu turno 1 aplicam-se as tuas regras de abertura.',
+          ? 'Você joga primeiro: confira os lembretes desta fase.'
+          : 'Oponente joga primeiro: no seu turno 1 valem as suas regras de abertura.',
     );
   }
 }

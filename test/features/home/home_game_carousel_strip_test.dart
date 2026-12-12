@@ -2,12 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:turnwise_tcg/core/theme/app_theme.dart';
 import 'package:turnwise_tcg/features/home/presentation/widgets/home_game_carousel.dart';
+import '../../support/l10n_test_helpers.dart';
 
 void main() {
   testWidgets('shows scroll fade when list overflows horizontally',
       (tester) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: testSupportedLocales,
+        locale: testLocale,
         theme: AppTheme.darkTheme,
         home: const Scaffold(
           body: SizedBox(
@@ -28,6 +32,9 @@ void main() {
   testWidgets('hides scroll fade when all items fit on screen', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: testSupportedLocales,
+        locale: testLocale,
         theme: AppTheme.darkTheme,
         home: const Scaffold(
           body: SizedBox(

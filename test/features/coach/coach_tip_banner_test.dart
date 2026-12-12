@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:turnwise_tcg/features/coach/presentation/widgets/coach_tip_banner.dart';
+import '../../support/l10n_test_helpers.dart';
 
 void main() {
   testWidgets('CoachTipBanner renders message and dismisses', (tester) async {
@@ -8,6 +9,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: testSupportedLocales,
+        locale: testLocale,
         home: Scaffold(
           body: CoachTipBanner(
             message: 'Dica de teste',

@@ -96,7 +96,7 @@
     "metadata": {
         "themeColor": "purpleAccent",
         "iconCode": "auto_awesome",
-        "firstTurnHint": "No teu primeiro turno não podes desafiar. Podes fazer quest e jogar cartas normalmente.",
+        "firstTurnHint": "No seu primeiro turno você não pode desafiar. Pode fazer quest e jogar cartas normalmente.",
         "board": {
             "slotLabels": ["Personagem 1", "Personagem 2", "Personagem 3"],
             "flags": [
@@ -109,7 +109,7 @@
         "coachTips": [
             {
                 "id": "lorcana_no_challenge_turn1",
-                "message": "No teu primeiro turno não podes desafiar personagens oponentes."
+                "message": "No seu primeiro turno você não pode desafiar personagens oponentes."
             }
         ],
         "lifeTracker": {

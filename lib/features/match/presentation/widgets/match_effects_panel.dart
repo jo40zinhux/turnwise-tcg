@@ -11,6 +11,7 @@ import '../../domain/effect_definition.dart';
 import '../../domain/effect_type.dart';
 import '../../domain/game_rules.dart';
 import '../../domain/match_action_filter.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Shows active effects, locks, and quick apply controls.
 class MatchEffectsPanel extends StatelessWidget {
@@ -40,7 +41,7 @@ class MatchEffectsPanel extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                'Estado da mesa',
+                context.l10n.effectsTitle,
                 style: AppTypography.label(context),
               ),
             ),
@@ -48,7 +49,7 @@ class MatchEffectsPanel extends StatelessWidget {
               TextButton.icon(
                 onPressed: () => _showApplySheet(context),
                 icon: const Icon(Icons.add_circle_outline, size: 18),
-                label: const Text('Marcar efeito'),
+                label: Text(context.l10n.effectsMark),
               ),
           ],
         ),
@@ -59,7 +60,7 @@ class MatchEffectsPanel extends StatelessWidget {
         if (visible.isEmpty) ...[
           AppSpacing.gapSm,
           Text(
-            'Sem efeitos ativos. Usa "Marcar efeito" para condições entre turnos.',
+            context.l10n.effectsEmpty,
             style: AppTypography.caption(context),
           ),
         ] else ...[
@@ -92,7 +93,7 @@ class MatchEffectsPanel extends StatelessWidget {
               Padding(
                 padding: AppSpacing.screen,
                 child: Text(
-                  'Marcar efeito',
+                  context.l10n.effectsMark,
                   style: AppTypography.title(ctx),
                 ),
               ),
@@ -102,7 +103,7 @@ class MatchEffectsPanel extends StatelessWidget {
                     getIconFromString(definition.iconCode ?? 'info_outline'),
                   ),
                   title: Text(definition.name),
-                  subtitle: Text(_effectSubtitle(definition)),
+                  subtitle: Text(_effectSubtitle(ctx.l10n, definition)),
                   onTap: () => Navigator.pop(ctx, definition.id),
                 ),
             ],
@@ -116,11 +117,11 @@ class MatchEffectsPanel extends StatelessWidget {
     }
   }
 
-  String _effectSubtitle(EffectDefinition definition) {
+  String _effectSubtitle(AppLocalizations l10n, EffectDefinition definition) {
     final duration = switch (definition.duration.kind.storageKey) {
-      'turns' => '${definition.duration.value ?? 1} turno(s)',
-      'phases' => '${definition.duration.value ?? 1} fase(s)',
-      _ => 'Até remover',
+      'turns' => l10n.effectsDurationTurns(definition.duration.value ?? 1),
+      'phases' => l10n.effectsDurationPhases(definition.duration.value ?? 1),
+      _ => l10n.effectsDurationUntilRemoved,
     };
     return '${definition.type.storageKey} · $duration';
   }
@@ -152,7 +153,10 @@ class _LocksRow extends StatelessWidget {
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(
-              'Ações bloqueadas: ${MatchActionFilter.resolveActionLabels(rules.actions, lockedActionIds).join(', ')}',
+              context.l10n.effectsLockedActions(
+                  MatchActionFilter.resolveActionLabels(
+                          rules.actions, lockedActionIds)
+                      .join(', ')),
               style: AppTypography.caption(context).copyWith(
                 color: semantic.warning,
               ),
@@ -189,7 +193,7 @@ class _ActiveEffectChip extends StatelessWidget {
         MatchChipStyle.accent(accent: accent, accentMuted: accentMuted);
 
     return Tooltip(
-      message: 'Toca no X para remover',
+      message: context.l10n.effectsTapXToRemove,
       child: Semantics(
         label: label,
         button: true,
@@ -222,7 +226,7 @@ class _ActiveEffectChip extends StatelessWidget {
               ),
               Semantics(
                 button: true,
-                label: 'Remover $label',
+                label: context.l10n.effectsRemove(label),
                 child: IconButton(
                   onPressed: onRemove,
                   iconSize: 18,
