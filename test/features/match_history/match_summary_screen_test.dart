@@ -14,6 +14,7 @@ import 'package:turnwise_tcg/features/match_history/domain/sync_status.dart';
 import 'package:turnwise_tcg/features/match_history/presentation/match_summary_screen.dart';
 import 'package:turnwise_tcg/features/settings/domain/feedback_preferences.dart';
 import 'package:turnwise_tcg/features/timer/domain/timer_profile.dart';
+import '../../support/l10n_test_helpers.dart';
 
 class _RecordingHapticsPlayer implements HapticsPlayer {
   final List<String> events = [];
@@ -77,6 +78,9 @@ Widget _wrap({
       ),
     ],
     child: MaterialApp(
+      localizationsDelegates: testLocalizationsDelegates,
+      supportedLocales: testSupportedLocales,
+      locale: testLocale,
       theme: AppTheme.darkTheme,
       home: MatchSummaryScreen(args: args),
     ),

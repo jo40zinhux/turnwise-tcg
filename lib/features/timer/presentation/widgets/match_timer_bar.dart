@@ -10,8 +10,9 @@ import '../../../../core/utils/time_format.dart';
 import '../../domain/match_timer_state.dart';
 import '../../domain/timer_config.dart';
 import '../../domain/timer_profile.dart';
-import '../../domain/timer_profile_labels.dart';
+import '../timer_profile_l10n.dart';
 import '../providers/match_timer_providers.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class MatchTimerBar extends ConsumerStatefulWidget {
   final String gameId;
@@ -88,7 +89,7 @@ class _MatchTimerBarState extends ConsumerState<MatchTimerBar> {
           Row(
             children: [
               _ProfileChip(
-                label: TimerProfileLabels.title(timerState.profile),
+                label: timerState.profile.title(context.l10n),
               ),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
@@ -105,7 +106,9 @@ class _MatchTimerBarState extends ConsumerState<MatchTimerBar> {
                   minWidth: 44,
                   minHeight: 44,
                 ),
-                tooltip: timerState.isRunning ? 'Pausar' : 'Retomar',
+                tooltip: timerState.isRunning
+                    ? context.l10n.timerPause
+                    : context.l10n.timerResume,
                 onPressed: notifier.togglePause,
                 icon: Icon(
                   timerState.isRunning
@@ -119,7 +122,7 @@ class _MatchTimerBarState extends ConsumerState<MatchTimerBar> {
                   minWidth: 44,
                   minHeight: 44,
                 ),
-                tooltip: 'Reiniciar ronda',
+                tooltip: context.l10n.timerResetRound,
                 onPressed: notifier.resetRound,
                 icon: const Icon(Icons.replay_rounded, size: 22),
               ),
@@ -143,21 +146,24 @@ class _MatchTimerBarState extends ConsumerState<MatchTimerBar> {
             Row(
               children: [
                 Text(
-                  'Jogo ${timerState.currentBo3Game} · '
-                  '${timerState.playerGamesWon}-${timerState.opponentGamesWon}',
+                  context.l10n.timerBo3Game(
+                    timerState.currentBo3Game,
+                    timerState.playerGamesWon,
+                    timerState.opponentGamesWon,
+                  ),
                   style: AppTypography.caption(context),
                 ),
                 const Spacer(),
                 if (!timerState.isBo3SeriesComplete) ...[
                   _CompactBo3Button(
                     label: '+V',
-                    tooltip: 'Vitória',
+                    tooltip: context.l10n.outcomeWin,
                     onPressed: notifier.recordPlayerGameWin,
                   ),
                   const SizedBox(width: 6),
                   _CompactBo3Button(
                     label: '+D',
-                    tooltip: 'Derrota',
+                    tooltip: context.l10n.outcomeLoss,
                     onPressed: notifier.recordOpponentGameWin,
                   ),
                 ],
@@ -168,7 +174,7 @@ class _MatchTimerBarState extends ConsumerState<MatchTimerBar> {
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.xs),
               child: Text(
-                'Tempo esgotado',
+                context.l10n.timerTimeUp,
                 style: AppTypography.caption(context).copyWith(
                   color: semantic.danger,
                 ),
@@ -178,7 +184,7 @@ class _MatchTimerBarState extends ConsumerState<MatchTimerBar> {
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.xs),
               child: Text(
-                'Série concluída',
+                context.l10n.timerSeriesDone,
                 style: AppTypography.caption(context).copyWith(
                   color: semantic.success,
                 ),

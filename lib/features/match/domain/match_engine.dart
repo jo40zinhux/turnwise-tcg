@@ -43,7 +43,7 @@ class MatchEngine {
       return state.copyWith(
         feedback: const MatchFeedback(
           message:
-              'O oponente ainda está a jogar. Toca em "Oponente terminou" antes de avançar.',
+              'O oponente ainda está jogando. Toque em "Oponente terminou" antes de avançar.',
           type: MatchFeedbackType.error,
           reason: 'opponent_turn',
         ),
@@ -102,7 +102,7 @@ class MatchEngine {
         return state.copyWith(
           feedback: const MatchFeedback(
             message:
-                'Aguarda o turno do oponente. Toca em "Oponente terminou" quando acabar.',
+                'Aguarde o turno do oponente. Toque em "Oponente terminou" quando ele acabar.',
             type: MatchFeedbackType.error,
             reason: 'opponent_turn',
           ),
@@ -216,7 +216,7 @@ class MatchEngine {
     if (!state.effectsState.isOpponentTurn) {
       return state.copyWith(
         feedback: const MatchFeedback(
-          message: 'Não estás no turno do oponente.',
+          message: 'Você não está no turno do oponente.',
           type: MatchFeedbackType.info,
         ),
       );
@@ -242,7 +242,7 @@ class MatchEngine {
     if (currentUsage <= 0) {
       return state.copyWith(
         feedback: const MatchFeedback(
-          message: 'Nenhuma utilização para desfazer.',
+          message: 'Nenhum uso para desfazer.',
           type: MatchFeedbackType.error,
         ),
       );

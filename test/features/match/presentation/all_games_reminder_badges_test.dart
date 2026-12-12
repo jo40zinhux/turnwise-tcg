@@ -7,6 +7,7 @@ import 'package:turnwise_tcg/features/match/domain/game_rules.dart';
 import 'package:turnwise_tcg/features/match/presentation/widgets/match_actions_panel.dart';
 
 import '../support/rules_test_harness.dart';
+import '../../../support/l10n_test_helpers.dart';
 
 /// Actions expected to show manual-reminder badges per game.
 const kExpectedReminderActions = {
@@ -21,6 +22,9 @@ const kExpectedReminderActions = {
 
 Widget _panelFor(GameRules rules, List<ActionRule> actions) {
   return MaterialApp(
+    localizationsDelegates: testLocalizationsDelegates,
+    supportedLocales: testSupportedLocales,
+    locale: testLocale,
     theme: AppTheme.darkTheme,
     home: Scaffold(
       body: Padding(

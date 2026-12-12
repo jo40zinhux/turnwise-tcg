@@ -39,12 +39,10 @@ class FirebaseAuthRepository implements AuthRepository {
       await _saveUserToFirestore(userCredential.user);
       return AuthResult.success(userId: userCredential.user?.uid);
     } on FirebaseAuthException catch (e) {
-      return AuthResult.failure(_mapAuthError(e));
+      return _mapAuthError(e);
     } catch (e, stack) {
       debugPrint('Failed to sign in anonymously: $e\n$stack');
-      return AuthResult.failure(
-        'Não foi possível entrar sem conta. Verifica a ligação e tenta novamente.',
-      );
+      return const AuthResult.failure(AuthFailure.guest);
     }
   }
 
@@ -64,9 +62,7 @@ class FirebaseAuthRepository implements AuthRepository {
           'Google Sign-In: idToken is null. '
           'Check serverClientId (web) and SHA-1 in Firebase Console.',
         );
-        return AuthResult.failure(
-          'Não foi possível validar a conta Google. Tenta novamente.',
-        );
+        return const AuthResult.failure(AuthFailure.googleToken);
       }
 
       final credential = GoogleAuthProvider.credential(
@@ -79,12 +75,10 @@ class FirebaseAuthRepository implements AuthRepository {
       return AuthResult.success(userId: userCredential.user?.uid);
     } on FirebaseAuthException catch (e) {
       debugPrint('Google FirebaseAuthException: ${e.code} ${e.message}');
-      return AuthResult.failure(_mapAuthError(e));
+      return _mapAuthError(e);
     } catch (e, stack) {
       debugPrint('Failed to sign in with Google: $e\n$stack');
-      return AuthResult.failure(
-        'Falha ao entrar com Google. Verifica a internet e tenta novamente.',
-      );
+      return const AuthResult.failure(AuthFailure.google);
     }
   }
 
@@ -100,15 +94,13 @@ class FirebaseAuthRepository implements AuthRepository {
         return const AuthResult.cancelled();
       }
       debugPrint('Apple authorization error: ${e.code}');
-      return AuthResult.failure('Não foi possível entrar com Apple.');
+      return const AuthResult.failure(AuthFailure.apple);
     } on FirebaseAuthException catch (e) {
       debugPrint('Apple FirebaseAuthException: ${e.code} ${e.message}');
-      return AuthResult.failure(_mapAuthError(e));
+      return _mapAuthError(e);
     } catch (e, stack) {
       debugPrint('Failed to sign in with Apple: $e\n$stack');
-      return AuthResult.failure(
-        'Falha ao entrar com Apple. Verifica a ligação e tenta novamente.',
-      );
+      return const AuthResult.failure(AuthFailure.appleConnection);
     }
   }
 
@@ -127,9 +119,7 @@ class FirebaseAuthRepository implements AuthRepository {
 
     final idToken = appleCredential.identityToken;
     if (idToken == null) {
-      return AuthResult.failure(
-        'Não foi possível obter credencial Apple. Tenta novamente.',
-      );
+      return const AuthResult.failure(AuthFailure.appleCredential);
     }
 
     final fullName = AppleFullPersonName(
@@ -234,26 +224,20 @@ class FirebaseAuthRepository implements AuthRepository {
     }
   }
 
-  String _mapAuthError(FirebaseAuthException e) {
-    switch (e.code) {
-      case 'network-request-failed':
-        return 'Sem ligação à internet. Tenta novamente ou usa "Jogar sem conta".';
-      case 'too-many-requests':
-        return 'Muitas tentativas. Aguarda um momento e tenta de novo.';
-      case 'invalid-credential':
-      case 'user-disabled':
-        return 'Credencial inválida ou conta desativada. Tenta outro método de entrada.';
-      case 'account-exists-with-different-credential':
-        return 'Já existe uma conta com este email. Entra com o método original.';
-      case 'credential-already-in-use':
-        return 'Esta conta já está associada a outro utilizador.';
-      case 'operation-not-allowed':
-        return 'Este método de entrada não está ativo. Contacta o suporte.';
-      case 'popup-closed-by-user':
-        return 'Entrada cancelada.';
-      default:
-        debugPrint('Unhandled auth error code: ${e.code}');
-        return 'Não foi possível iniciar sessão (${e.code}). Tenta novamente.';
+  AuthResult _mapAuthError(FirebaseAuthException e) {
+    final failure = switch (e.code) {
+      'network-request-failed' => AuthFailure.network,
+      'too-many-requests' => AuthFailure.tooManyRequests,
+      'invalid-credential' || 'user-disabled' => AuthFailure.invalidCredential,
+      'account-exists-with-different-credential' => AuthFailure.accountExists,
+      'credential-already-in-use' => AuthFailure.credentialInUse,
+      'operation-not-allowed' => AuthFailure.operationNotAllowed,
+      'popup-closed-by-user' => AuthFailure.cancelled,
+      _ => AuthFailure.unknown,
+    };
+    if (failure == AuthFailure.unknown) {
+      debugPrint('Unhandled auth error code: ${e.code}');
     }
+    return AuthResult.failure(failure, errorCode: e.code);
   }
 }

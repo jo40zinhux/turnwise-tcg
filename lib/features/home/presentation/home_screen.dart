@@ -12,6 +12,7 @@ import '../../match/presentation/utils/dismiss_active_match_dialog.dart';
 import '../../games/presentation/providers/game_catalog_providers.dart';
 import 'widgets/home_dashboard_content.dart';
 import 'widgets/home_dashboard_skeleton.dart';
+import '../../../core/l10n/l10n.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -23,11 +24,11 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('TurnWise', style: AppTypography.title(context)),
+        title: Text(context.l10n.appTitle, style: AppTypography.title(context)),
         actions: [
           IconButton(
             icon: const Icon(Icons.settings_outlined),
-            tooltip: 'Definições',
+            tooltip: context.l10n.navSettings,
             onPressed: () => context.goNamed('settings'),
           ),
         ],
@@ -39,16 +40,16 @@ class HomeScreen extends ConsumerWidget {
             child: HomeDashboardSkeleton(),
           ),
           error: (error, _) => ErrorStateView(
-            message: 'Não foi possível carregar os jogos.',
-            retryLabel: 'Tentar novamente',
+            message: context.l10n.homeLoadGamesError,
+            retryLabel: context.l10n.commonRetry,
             onRetry: () => ref.invalidate(gameCatalogProvider),
           ),
           data: (games) {
             if (games.isEmpty) {
-              return const EmptyStateView(
+              return EmptyStateView(
                 icon: Icons.style_outlined,
-                title: 'Nenhum jogo disponível',
-                message: 'Ainda não temos TCGs configurados. Volta em breve.',
+                title: context.l10n.homeNoGamesTitle,
+                message: context.l10n.homeNoGamesMessage,
               );
             }
 

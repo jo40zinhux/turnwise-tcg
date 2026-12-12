@@ -5,7 +5,8 @@ import '../../../../core/theme/app_semantic_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../match_history/domain/match_outcome.dart';
-import '../../../match_history/domain/match_outcome_labels.dart';
+import '../../../match_history/presentation/match_outcome_l10n.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class CompleteMatchResult {
   final MatchOutcome outcome;
@@ -47,7 +48,7 @@ class _CompleteMatchDialogState extends State<_CompleteMatchDialog> {
     final contentWidth = dialogWidth.clamp(260.0, 360.0);
 
     return AlertDialog(
-      title: Text('Encerrar partida', style: AppTypography.title(context)),
+      title: Text(context.l10n.matchEnd, style: AppTypography.title(context)),
       content: SizedBox(
         width: contentWidth,
         child: SingleChildScrollView(
@@ -56,7 +57,7 @@ class _CompleteMatchDialogState extends State<_CompleteMatchDialog> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Como terminou a partida?',
+                context.l10n.matchCompleteQuestion,
                 style: AppTypography.bodyMuted(context),
               ),
               AppSpacing.gapMd,
@@ -69,8 +70,8 @@ class _CompleteMatchDialogState extends State<_CompleteMatchDialog> {
                 controller: _notesController,
                 maxLines: 3,
                 maxLength: 500,
-                decoration: const InputDecoration(
-                  labelText: 'Observações (opcional)',
+                decoration: InputDecoration(
+                  labelText: context.l10n.matchNotesOptional,
                   alignLabelWithHint: true,
                 ),
               ),
@@ -82,7 +83,7 @@ class _CompleteMatchDialogState extends State<_CompleteMatchDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancelar'),
+          child: Text(context.l10n.commonCancel),
         ),
         FilledButton(
           onPressed: () {
@@ -94,7 +95,7 @@ class _CompleteMatchDialogState extends State<_CompleteMatchDialog> {
               ),
             );
           },
-          child: const Text('Guardar e encerrar'),
+          child: Text(context.l10n.matchSaveAndEnd),
         ),
       ],
     );
@@ -162,7 +163,7 @@ class _OutcomeCard extends StatelessWidget {
     return Semantics(
       selected: isSelected,
       button: true,
-      label: MatchOutcomeLabels.label(outcome),
+      label: outcome.label(context.l10n),
       child: Material(
         color: background,
         borderRadius: AppRadius.smAll,
@@ -190,7 +191,7 @@ class _OutcomeCard extends StatelessWidget {
                 ),
                 AppSpacing.gapXs,
                 Text(
-                  MatchOutcomeLabels.label(outcome),
+                  outcome.label(context.l10n),
                   style: AppTypography.label(context).copyWith(
                     fontWeight: FontWeight.w600,
                     color: theme.colorScheme.onSurface,

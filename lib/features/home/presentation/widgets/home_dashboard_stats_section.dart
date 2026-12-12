@@ -8,6 +8,7 @@ import '../../../stats/presentation/providers/match_stats_providers.dart';
 import '../../../stats/presentation/widgets/quick_stats_row.dart';
 import 'home_dashboard_panel.dart';
 import 'home_section_header.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class HomeDashboardStatsSection extends ConsumerWidget {
   const HomeDashboardStatsSection({super.key});
@@ -29,8 +30,8 @@ class HomeDashboardStatsSection extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               HomeSectionHeader(
-                title: 'Resumo',
-                actionLabel: 'Ver tudo',
+                title: context.l10n.homeSummary,
+                actionLabel: context.l10n.commonSeeEverything,
                 onAction: () => context.goNamed('stats'),
               ),
               AppSpacing.gapSm,

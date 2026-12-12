@@ -2,8 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:turnwise_tcg/core/theme/app_theme.dart';
 import 'package:turnwise_tcg/features/home/presentation/widgets/home_game_carousel.dart';
+import '../../support/l10n_test_helpers.dart';
 
 Widget _wrap(Widget child) => MaterialApp(
+      localizationsDelegates: testLocalizationsDelegates,
+      supportedLocales: testSupportedLocales,
+      locale: testLocale,
       theme: AppTheme.darkTheme,
       home: Scaffold(
         body: SizedBox(

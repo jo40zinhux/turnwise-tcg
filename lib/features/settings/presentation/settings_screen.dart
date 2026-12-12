@@ -7,6 +7,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../auth/providers/auth_providers.dart';
 import 'providers/feedback_preferences_providers.dart';
+import '../../../core/l10n/l10n.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -17,13 +18,15 @@ class SettingsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Definições', style: AppTypography.title(context)),
+        title:
+            Text(context.l10n.navSettings, style: AppTypography.title(context)),
       ),
       body: SafeArea(
         child: ListView(
           padding: AppSpacing.screen,
           children: [
-            Text('Experiência', style: AppTypography.label(context)),
+            Text(context.l10n.settingsExperience,
+                style: AppTypography.label(context)),
             AppSpacing.gapSm,
             Card(
               elevation: 0,
@@ -40,10 +43,8 @@ class SettingsScreen extends ConsumerWidget {
               child: Column(
                 children: [
                   SwitchListTile(
-                    title: const Text('Vibração háptica'),
-                    subtitle: const Text(
-                      'Feedback tátil em ações, fases e timer',
-                    ),
+                    title: Text(context.l10n.settingsHaptics),
+                    subtitle: Text(context.l10n.settingsHapticsDescription),
                     value: prefs.hapticEnabled,
                     onChanged: (value) => ref
                         .read(feedbackPreferencesProvider.notifier)
@@ -51,10 +52,8 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   const Divider(height: 1),
                   SwitchListTile(
-                    title: const Text('Sons'),
-                    subtitle: const Text(
-                      'Efeitos sonoros durante a partida (em breve)',
-                    ),
+                    title: Text(context.l10n.settingsSounds),
+                    subtitle: Text(context.l10n.settingsSoundsDescription),
                     value: prefs.soundEnabled,
                     onChanged: (value) => ref
                         .read(feedbackPreferencesProvider.notifier)
@@ -64,12 +63,13 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
             AppSpacing.gapXl,
-            Text('Conta', style: AppTypography.label(context)),
+            Text(context.l10n.settingsAccount,
+                style: AppTypography.label(context)),
             AppSpacing.gapSm,
             OutlinedButton.icon(
               onPressed: () => _confirmLogout(context, ref),
               icon: const Icon(Icons.logout_rounded),
-              label: const Text('Sair da conta'),
+              label: Text(context.l10n.settingsSignOut),
               style: OutlinedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
               ),
@@ -84,20 +84,21 @@ class SettingsScreen extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Sair da conta?', style: AppTypography.title(ctx)),
+        title: Text(ctx.l10n.settingsSignOutTitle,
+            style: AppTypography.title(ctx)),
         content: Text(
-          'A sessão atual será encerrada. Podes voltar a entrar a qualquer momento.',
+          ctx.l10n.settingsSignOutMessage,
           style: AppTypography.bodyMuted(ctx),
         ),
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancelar'),
+            child: Text(ctx.l10n.commonCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Sair'),
+            child: Text(ctx.l10n.settingsSignOutConfirm),
           ),
         ],
       ),

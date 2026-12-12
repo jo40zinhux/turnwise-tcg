@@ -9,6 +9,7 @@ import '../../../core/utils/icon_mapper.dart';
 import '../../../shared/widgets/async_value_body.dart';
 import '../../../shared/widgets/empty_state_view.dart';
 import 'providers/achievements_providers.dart';
+import '../../../core/l10n/l10n.dart';
 
 class AchievementsScreen extends ConsumerWidget {
   const AchievementsScreen({super.key});
@@ -19,17 +20,18 @@ class AchievementsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Conquistas', style: AppTypography.title(context)),
+        title: Text(context.l10n.navAchievements,
+            style: AppTypography.title(context)),
       ),
       body: SafeArea(
         child: AsyncValueBody(
           value: progressAsync,
           onRetry: () => ref.invalidate(achievementProgressListProvider),
           isEmpty: (items) => items.isEmpty,
-          empty: () => const EmptyStateView(
+          empty: () => EmptyStateView(
             icon: Icons.emoji_events_outlined,
-            title: 'Sem conquistas',
-            message: 'As conquistas serão adicionadas em breve.',
+            title: context.l10n.achievementsEmptyTitle,
+            message: context.l10n.achievementsEmptyMessage,
           ),
           data: (items) {
             return ListView.separated(
@@ -101,8 +103,9 @@ class AchievementsScreen extends ConsumerWidget {
                         AppSpacing.gapXs,
                         Text(
                           item.isUnlocked
-                              ? 'Desbloqueada'
-                              : '${item.current} / ${item.definition.target}',
+                              ? context.l10n.achievementUnlocked
+                              : context.l10n.achievementProgress(
+                                  item.current, item.definition.target),
                           style: AppTypography.caption(context),
                         ),
                       ],
@@ -117,7 +120,7 @@ class AchievementsScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.goNamed('home'),
         icon: const Icon(Icons.sports_esports_outlined),
-        label: const Text('Jogar'),
+        label: Text(context.l10n.commonPlay),
       ),
     );
   }

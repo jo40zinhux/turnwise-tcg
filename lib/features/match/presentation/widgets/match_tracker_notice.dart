@@ -4,6 +4,7 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// One-line product honesty: tracker vs automatic rule enforcement.
 class MatchTrackerNotice extends StatelessWidget {
@@ -34,16 +35,15 @@ class MatchTrackerNotice extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Text(
-                'Tracker de turno. Ações com ícone de info pedem confirmação '
-                'manual no tabuleiro.',
+                context.l10n.trackerNotice,
                 style: AppTypography.caption(context).copyWith(height: 1.35),
               ),
             ),
             Tooltip(
-              message: 'Fechar aviso',
+              message: context.l10n.trackerNoticeClose,
               child: Semantics(
                 button: true,
-                label: 'Fechar aviso do tracker',
+                label: context.l10n.trackerNoticeCloseSemantics,
                 child: IconButton(
                   onPressed: onDismiss,
                   iconSize: 18,

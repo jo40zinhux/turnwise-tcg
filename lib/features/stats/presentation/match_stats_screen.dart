@@ -12,6 +12,7 @@ import '../domain/match_stats.dart';
 import 'providers/match_stats_providers.dart';
 import 'widgets/stat_metric_card.dart';
 import 'widgets/weekly_frequency_chart.dart';
+import '../../../core/l10n/l10n.dart';
 
 class MatchStatsScreen extends ConsumerWidget {
   const MatchStatsScreen({super.key});
@@ -23,11 +24,11 @@ class MatchStatsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Estatísticas', style: AppTypography.title(context)),
+        title: Text(context.l10n.navStats, style: AppTypography.title(context)),
         actions: [
           IconButton(
             icon: const Icon(Icons.emoji_events_outlined),
-            tooltip: 'Conquistas',
+            tooltip: context.l10n.navAchievements,
             onPressed: () => context.goNamed('achievements'),
           ),
         ],
@@ -37,10 +38,9 @@ class MatchStatsScreen extends ConsumerWidget {
           value: statsAsync,
           isEmpty: (stats) => stats.isEmpty,
           emptyIcon: Icons.bar_chart_rounded,
-          emptyTitle: 'Sem dados ainda',
-          emptyMessage:
-              'Completa partidas para ver winrate, tempo médio e mais.',
-          emptyActionLabel: 'Jogar agora',
+          emptyTitle: context.l10n.statsEmptyTitle,
+          emptyMessage: context.l10n.statsEmptyMessage,
+          emptyActionLabel: context.l10n.statsPlayNow,
           onEmptyAction: () => context.goNamed('home'),
           onRetry: () => ref.invalidate(matchStatsProvider),
           data: (stats) {
@@ -53,10 +53,10 @@ class MatchStatsScreen extends ConsumerWidget {
 
             final winRateLabel = stats.winRatePercent != null
                 ? '${stats.winRatePercent!.toStringAsFixed(0)}%'
-                : '—';
+                : context.l10n.commonEmptyValue;
             final avgDurationLabel = stats.averageDuration != null
                 ? DurationFormat.short(stats.averageDuration!)
-                : '—';
+                : context.l10n.commonEmptyValue;
 
             return ListView(
               key: ValueKey(stats.totalMatches),
@@ -65,40 +65,45 @@ class MatchStatsScreen extends ConsumerWidget {
                 Row(
                   children: [
                     StatMetricCard(
-                      label: 'Partidas',
+                      label: context.l10n.statsMatches,
                       value: '${stats.totalMatches}',
                       icon: Icons.sports_esports_outlined,
                     ),
                     AppSpacing.gapMd,
                     StatMetricCard(
-                      label: 'Winrate',
+                      label: context.l10n.statsWinrate,
                       value: winRateLabel,
                       icon: Icons.emoji_events_outlined,
                     ),
                     AppSpacing.gapMd,
                     StatMetricCard(
-                      label: 'Tempo médio',
+                      label: context.l10n.statsAverageTime,
                       value: avgDurationLabel,
                       icon: Icons.timer_outlined,
                     ),
                   ],
                 ),
                 AppSpacing.gapXl,
-                Text('Resumo', style: AppTypography.label(context)),
+                Text(context.l10n.statsSummary,
+                    style: AppTypography.label(context)),
                 AppSpacing.gapSm,
-                _SummaryRow(label: 'Vitórias', value: '${stats.wins}'),
-                _SummaryRow(label: 'Derrotas', value: '${stats.losses}'),
-                _SummaryRow(label: 'Empates', value: '${stats.draws}'),
                 _SummaryRow(
-                  label: 'Abandonadas',
+                    label: context.l10n.statsWins, value: '${stats.wins}'),
+                _SummaryRow(
+                    label: context.l10n.statsLosses, value: '${stats.losses}'),
+                _SummaryRow(
+                    label: context.l10n.statsDraws, value: '${stats.draws}'),
+                _SummaryRow(
+                  label: context.l10n.statsAbandoned,
                   value: '${stats.abandoned}',
                 ),
                 _SummaryRow(
-                  label: 'Partidas esta semana',
+                  label: context.l10n.statsMatchesThisWeek,
                   value: '${stats.matchesThisWeek}',
                 ),
                 AppSpacing.gapXl,
-                Text('Jogos por TCG', style: AppTypography.label(context)),
+                Text(context.l10n.statsGamesByTcg,
+                    style: AppTypography.label(context)),
                 AppSpacing.gapMd,
                 ...stats.gamesByTcg.map((entry) {
                   return _GameCountTile(

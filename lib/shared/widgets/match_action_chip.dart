@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/l10n/l10n.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/theme/app_semantic_colors.dart';
@@ -124,7 +125,7 @@ class MatchActionChip extends StatelessWidget {
       child: chip,
     );
 
-    final tooltip = _tooltipMessage();
+    final tooltip = _tooltipMessage(context.l10n);
     if (tooltip == null) return accessible;
     return Tooltip(
       message: tooltip,
@@ -143,17 +144,17 @@ class MatchActionChip extends StatelessWidget {
     return MatchChipStyle.idle(theme);
   }
 
-  String? _tooltipMessage() {
-    if (canUndoOnTap) return 'Toca para desfazer';
+  String? _tooltipMessage(AppLocalizations l10n) {
+    if (canUndoOnTap) return l10n.actionChipTapToUndo;
     if (onLongPress != null && isUsed) {
-      return 'Mantém pressionado para desfazer';
+      return l10n.actionChipHoldToUndo;
     }
     if (onLongPress != null && showReminderBadge) {
-      return 'Mantém pressionado para ver a regra';
+      return l10n.actionChipHoldForRule;
     }
-    if (isExhausted) return 'Limite atingido neste turno';
+    if (isExhausted) return l10n.actionChipExhausted;
     if (showReminderBadge) {
-      return 'Regista a ação e confirma a regra no tabuleiro';
+      return l10n.actionChipRecord;
     }
     return null;
   }

@@ -4,6 +4,7 @@ import 'package:turnwise_tcg/features/match/domain/life_counter_config.dart';
 import 'package:turnwise_tcg/features/match/domain/life_tracker_config.dart';
 import 'package:turnwise_tcg/features/match/domain/match_life_state.dart';
 import 'package:turnwise_tcg/features/match/presentation/widgets/match_life_bar.dart';
+import '../../../support/l10n_test_helpers.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -27,6 +28,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: testSupportedLocales,
+        locale: testLocale,
         home: Scaffold(
           body: MatchLifeBar(
             config: config,

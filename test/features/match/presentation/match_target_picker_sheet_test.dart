@@ -4,6 +4,7 @@ import 'package:turnwise_tcg/features/match/domain/action_rule.dart';
 import 'package:turnwise_tcg/features/match/domain/board_target.dart';
 import 'package:turnwise_tcg/features/match/domain/match_board_state.dart';
 import 'package:turnwise_tcg/features/match/presentation/widgets/match_target_picker_sheet.dart';
+import '../../../support/l10n_test_helpers.dart';
 
 void main() {
   testWidgets('MatchTargetPickerSheet selects target and confirms',
@@ -27,6 +28,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: testSupportedLocales,
+        locale: testLocale,
         theme: ThemeData.dark(),
         home: Builder(
           builder: (context) => Scaffold(
@@ -49,7 +53,7 @@ void main() {
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Escolhe o alvo'), findsOneWidget);
+    expect(find.text(testL10n.targetPickerTitle), findsOneWidget);
     expect(find.text('Atacar'), findsOneWidget);
 
     await tester.tap(find.text('Banco'));

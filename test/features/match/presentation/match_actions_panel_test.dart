@@ -4,6 +4,7 @@ import 'package:turnwise_tcg/core/theme/app_theme.dart';
 import 'package:turnwise_tcg/features/match/domain/action_rule.dart';
 import 'package:turnwise_tcg/features/match/presentation/widgets/match_actions_panel.dart';
 import 'package:turnwise_tcg/shared/widgets/match_action_chip.dart';
+import '../../../support/l10n_test_helpers.dart';
 
 const _actions = [
   ActionRule(
@@ -27,6 +28,9 @@ Widget _wrap({
   VoidCallback? onUnavailable,
 }) {
   return MaterialApp(
+    localizationsDelegates: testLocalizationsDelegates,
+    supportedLocales: testSupportedLocales,
+    locale: testLocale,
     theme: AppTheme.darkTheme,
     home: Scaffold(
       body: Padding(
@@ -107,6 +111,9 @@ void main() {
 
     testWidgets('empty actions list renders nothing', (tester) async {
       await tester.pumpWidget(MaterialApp(
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: testSupportedLocales,
+        locale: testLocale,
         theme: AppTheme.darkTheme,
         home: Scaffold(
           body: MatchActionsPanel(

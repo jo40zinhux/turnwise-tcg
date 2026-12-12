@@ -4,6 +4,7 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import 'home_section_header.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class HomeDashboardShortcut {
   final IconData icon;
@@ -28,7 +29,7 @@ class HomeDashboardShortcuts extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const HomeSectionHeader(title: 'Explorar'),
+        HomeSectionHeader(title: context.l10n.homeExplore),
         AppSpacing.gapMd,
         Row(
           children: [

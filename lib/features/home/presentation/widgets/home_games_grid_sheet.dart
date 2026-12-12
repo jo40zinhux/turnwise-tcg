@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import 'home_game_carousel.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Entry for the full-list games bottom sheet (catalog or recent).
 class HomeGamesGridEntry {
@@ -73,7 +74,7 @@ class _HomeGamesGridSheet extends StatelessWidget {
             Text(title, style: AppTypography.headline(context)),
             AppSpacing.gapSm,
             Text(
-              'Escolhe um jogo para começar uma partida.',
+              context.l10n.homePickGame,
               style: AppTypography.bodyMuted(context),
             ),
             AppSpacing.gapLg,
