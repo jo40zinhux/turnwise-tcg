@@ -20,12 +20,12 @@ class AchievementTile extends StatelessWidget {
     return Card(
       elevation: 0,
       color: progress.isUnlocked
-          ? theme.colorScheme.primaryContainer.withOpacity(0.2)
-          : theme.colorScheme.surfaceContainerHighest.withOpacity(0.25),
+          ? theme.colorScheme.primaryContainer.withValues(alpha: 0.2)
+          : theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.25),
       shape: RoundedRectangleBorder(
         borderRadius: AppRadius.mdAll,
         side: BorderSide(
-          color: theme.colorScheme.outlineVariant.withOpacity(0.25),
+          color: theme.colorScheme.outlineVariant.withValues(alpha: 0.25),
         ),
       ),
       child: Padding(
@@ -36,7 +36,7 @@ class AchievementTile extends StatelessWidget {
               getIconFromString(definition.iconCode),
               color: progress.isUnlocked
                   ? theme.colorScheme.primary
-                  : theme.colorScheme.onSurface.withOpacity(0.35),
+                  : theme.colorScheme.onSurface.withValues(alpha: 0.35),
             ),
             const SizedBox(width: AppSpacing.md),
             Expanded(

@@ -16,8 +16,10 @@ class SkeletonBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color =
-        Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(0.55);
+    final color = Theme.of(context)
+        .colorScheme
+        .surfaceContainerHighest
+        .withValues(alpha: 0.55);
 
     return Container(
       width: width,

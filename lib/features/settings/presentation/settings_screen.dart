@@ -39,7 +39,7 @@ class SettingsScreen extends ConsumerWidget {
                   color: Theme.of(context)
                       .colorScheme
                       .outlineVariant
-                      .withOpacity(0.3),
+                      .withValues(alpha: 0.3),
                 ),
               ),
               child: Column(

@@ -90,7 +90,7 @@ abstract final class AppTypography {
       fontSize: 13,
       fontWeight: FontWeight.w400,
       height: 1.4,
-      color: Theme.of(context).colorScheme.onSurface.withOpacity(0.65),
+      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.65),
     );
   }
 

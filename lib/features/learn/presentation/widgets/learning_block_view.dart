@@ -103,7 +103,7 @@ class _CalloutBlock extends StatelessWidget {
       decoration: BoxDecoration(
         color: mutedColor,
         borderRadius: AppRadius.smAll,
-        border: Border.all(color: color.withOpacity(0.4)),
+        border: Border.all(color: color.withValues(alpha: 0.4)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,

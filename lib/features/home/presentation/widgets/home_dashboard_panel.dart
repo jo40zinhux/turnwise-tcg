@@ -20,10 +20,11 @@ class HomeDashboardPanel extends StatelessWidget {
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.28),
+        color:
+            theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.28),
         borderRadius: AppRadius.mdAll,
         border: Border.all(
-          color: theme.colorScheme.outlineVariant.withOpacity(0.28),
+          color: theme.colorScheme.outlineVariant.withValues(alpha: 0.28),
         ),
       ),
       child: Padding(
