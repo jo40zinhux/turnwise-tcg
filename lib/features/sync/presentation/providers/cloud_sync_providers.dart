@@ -9,6 +9,11 @@ import '../../../home/presentation/providers/home_dashboard_providers.dart';
 import '../../../match_history/presentation/providers/match_history_providers.dart';
 import '../../../stats/presentation/providers/match_stats_providers.dart';
 import '../../data/cloud_sync_service.dart';
+import '../../data/guest_local_data.dart';
+
+final guestLocalDataProvider = Provider<GuestLocalData>((ref) {
+  return GuestLocalData();
+});
 
 final cloudSyncServiceProvider = Provider<CloudSyncService>((ref) {
   return CloudSyncService(
@@ -49,6 +54,13 @@ class CloudSyncSessionNotifier extends StateNotifier<String?> {
   }
 
   void reset() => state = null;
+
+  /// Sincroniza de novo mesmo já tendo rodado nesta sessão (ex.: depois de
+  /// juntar as partidas de um convidado).
+  Future<void> resync(String userId) async {
+    state = null;
+    await syncIfNeeded(userId);
+  }
 
   void _invalidateLocalCaches() {
     _ref.invalidate(recentMatchHistoryProvider);

@@ -12,6 +12,18 @@ final authStateProvider = StreamProvider<AuthUser?>((ref) {
   return ref.watch(authRepositoryProvider).authStateChanges();
 });
 
+/// Usuário atual, avisando também quando o convidado vincula uma conta.
+/// Use para a interface do convidado; o roteador continua em
+/// [authStateProvider] para não ser recriado nesse momento.
+final authUserProvider = StreamProvider<AuthUser?>((ref) {
+  return ref.watch(authRepositoryProvider).userChanges();
+});
+
+/// `true` enquanto a conta atual for de convidado (anônima).
+final isGuestProvider = Provider<bool>((ref) {
+  return ref.watch(authUserProvider).valueOrNull?.isAnonymous ?? false;
+});
+
 /// `uid` da conta atual; `null` sem login. Dados locais por usuário dependem
 /// dele, então trocar de conta recria essas fontes.
 final currentUserIdProvider = Provider<String?>((ref) {
