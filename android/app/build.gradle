@@ -27,7 +27,8 @@ if (flutterVersionName == null) {
 
 def keystoreProperties = new Properties()
 def keystorePropertiesFile = rootProject.file("key.properties")
-if (keystorePropertiesFile.exists()) {
+def hasReleaseKeystore = keystorePropertiesFile.exists()
+if (hasReleaseKeystore) {
     keystorePropertiesFile.withReader("UTF-8") { reader ->
         keystoreProperties.load(reader)
     }
@@ -57,7 +58,7 @@ android {
 
     signingConfigs {
         release {
-            if (keystorePropertiesFile.exists()) {
+            if (hasReleaseKeystore) {
                 keyAlias keystoreProperties["keyAlias"]
                 keyPassword keystoreProperties["keyPassword"]
                 storeFile keystoreProperties["storeFile"] ? file(keystoreProperties["storeFile"]) : null
@@ -68,11 +69,35 @@ android {
 
     buildTypes {
         release {
-            signingConfig = keystorePropertiesFile.exists()
-                ? signingConfigs.release
-                : signingConfigs.debug
+            // Sem key.properties não há assinatura de release: o build falha
+            // em validateReleaseSigning (abaixo) em vez de assinar com a chave debug.
+            if (hasReleaseKeystore) {
+                signingConfig = signingConfigs.release
+            }
         }
     }
+}
+
+// Falha o build de release quando falta key.properties. Roda só na execução
+// de tarefas de release, então os builds debug e profile não são afetados.
+def validateReleaseSigning = tasks.register("validateReleaseSigning") {
+    def keystoreFound = hasReleaseKeystore
+    def keystorePath = keystorePropertiesFile.path
+    doLast {
+        if (!keystoreFound) {
+            throw new GradleException(
+                // Mensagem sem acentos: o console do Windows corrompe UTF-8 aqui.
+                "Build de release sem assinatura: falta o arquivo ${keystorePath}.\n" +
+                "Crie android/key.properties (keyAlias, keyPassword, storeFile, storePassword) " +
+                "apontando para o keystore de upload. Veja " +
+                "https://docs.flutter.dev/deployment/android#configure-signing-in-gradle"
+            )
+        }
+    }
+}
+
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    dependsOn validateReleaseSigning
 }
 
 flutter {
