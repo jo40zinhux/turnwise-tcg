@@ -350,6 +350,38 @@
   "settingsSounds": "Sons",
   "settingsSoundsDescription": "Efeitos sonoros em ações, fases, timer e conquistas",
   "settingsAccount": "Conta",
+  "guestBannerTitle": "Seu progresso está só neste aparelho",
+  "guestBannerMessage": "{count, plural, =1{Vincule uma conta Google ou Apple para não perder sua partida e suas conquistas.} other{Vincule uma conta Google ou Apple para não perder suas {count} partidas e conquistas.}}",
+  "@guestBannerMessage": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "guestBannerDismiss": "Agora não",
+  "guestLinkAccount": "Vincular conta",
+  "guestLinkSheetMessage": "Seu histórico continua igual, e você pode entrar com essa conta em outros aparelhos.",
+  "guestLinkGoogle": "Vincular com Google",
+  "guestLinkApple": "Vincular com Apple",
+  "guestLinkSuccess": "Conta vinculada. Seu progresso está salvo.",
+  "settingsGuestTitle": "Conta de convidado",
+  "settingsGuestMessage": "Seu histórico fica só neste aparelho e se perde se você sair.",
+  "guestSignOutTitle": "Sair da conta de convidado?",
+  "guestSignOutMessage": "{count, plural, =0{Seus dados de convidado serão apagados deste aparelho.} =1{Sua partida e suas conquistas serão apagadas deste aparelho e não poderão ser recuperadas.} other{Suas {count} partidas e conquistas serão apagadas deste aparelho e não poderão ser recuperadas.}}",
+  "@guestSignOutMessage": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "guestSignOutConfirm": "Sair e apagar",
+  "guestSignOutFailed": "Não foi possível sair agora. Tente de novo.",
+  "guestExistingTitle": "Essa conta já existe",
+  "guestExistingMessage": "{count, plural, =1{Levar sua partida de convidado para ela?} other{Levar suas {count} partidas de convidado para ela?}}",
+  "@guestExistingMessage": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "guestExistingMerge": "Levar partidas",
+  "guestExistingDiscard": "Não levar",
+  "guestSwitchedMerged": "{count, plural, =1{Você entrou na sua conta e levou 1 partida.} other{Você entrou na sua conta e levou {count} partidas.}}",
+  "@guestSwitchedMerged": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "guestSwitchedAccount": "Você entrou na sua conta.",
   "settingsSignOut": "Sair da conta",
   "settingsSignOutTitle": "Sair da conta?",
   "settingsSignOutMessage": "A sessão atual será encerrada. Você pode entrar de novo a qualquer momento.",

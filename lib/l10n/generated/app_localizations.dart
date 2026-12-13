@@ -1423,6 +1423,126 @@ abstract class AppLocalizations {
   /// **'Conta'**
   String get settingsAccount;
 
+  /// No description provided for @guestBannerTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu progresso está só neste aparelho'**
+  String get guestBannerTitle;
+
+  /// No description provided for @guestBannerMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Vincule uma conta Google ou Apple para não perder sua partida e suas conquistas.} other{Vincule uma conta Google ou Apple para não perder suas {count} partidas e conquistas.}}'**
+  String guestBannerMessage(int count);
+
+  /// No description provided for @guestBannerDismiss.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agora não'**
+  String get guestBannerDismiss;
+
+  /// No description provided for @guestLinkAccount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vincular conta'**
+  String get guestLinkAccount;
+
+  /// No description provided for @guestLinkSheetMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu histórico continua igual, e você pode entrar com essa conta em outros aparelhos.'**
+  String get guestLinkSheetMessage;
+
+  /// No description provided for @guestLinkGoogle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vincular com Google'**
+  String get guestLinkGoogle;
+
+  /// No description provided for @guestLinkApple.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vincular com Apple'**
+  String get guestLinkApple;
+
+  /// No description provided for @guestLinkSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta vinculada. Seu progresso está salvo.'**
+  String get guestLinkSuccess;
+
+  /// No description provided for @settingsGuestTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta de convidado'**
+  String get settingsGuestTitle;
+
+  /// No description provided for @settingsGuestMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu histórico fica só neste aparelho e se perde se você sair.'**
+  String get settingsGuestMessage;
+
+  /// No description provided for @guestSignOutTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair da conta de convidado?'**
+  String get guestSignOutTitle;
+
+  /// No description provided for @guestSignOutMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{Seus dados de convidado serão apagados deste aparelho.} =1{Sua partida e suas conquistas serão apagadas deste aparelho e não poderão ser recuperadas.} other{Suas {count} partidas e conquistas serão apagadas deste aparelho e não poderão ser recuperadas.}}'**
+  String guestSignOutMessage(int count);
+
+  /// No description provided for @guestSignOutConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair e apagar'**
+  String get guestSignOutConfirm;
+
+  /// No description provided for @guestSignOutFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível sair agora. Tente de novo.'**
+  String get guestSignOutFailed;
+
+  /// No description provided for @guestExistingTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Essa conta já existe'**
+  String get guestExistingTitle;
+
+  /// No description provided for @guestExistingMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Levar sua partida de convidado para ela?} other{Levar suas {count} partidas de convidado para ela?}}'**
+  String guestExistingMessage(int count);
+
+  /// No description provided for @guestExistingMerge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Levar partidas'**
+  String get guestExistingMerge;
+
+  /// No description provided for @guestExistingDiscard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não levar'**
+  String get guestExistingDiscard;
+
+  /// No description provided for @guestSwitchedMerged.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Você entrou na sua conta e levou 1 partida.} other{Você entrou na sua conta e levou {count} partidas.}}'**
+  String guestSwitchedMerged(int count);
+
+  /// No description provided for @guestSwitchedAccount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você entrou na sua conta.'**
+  String get guestSwitchedAccount;
+
   /// No description provided for @settingsSignOut.
   ///
   /// In pt, this message translates to:

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../auth/presentation/services/guest_account_actions.dart';
 import '../../auth/providers/auth_providers.dart';
 import 'providers/feedback_preferences_providers.dart';
 import '../../../core/l10n/l10n.dart';
@@ -15,6 +16,7 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final prefs = ref.watch(feedbackPreferencesProvider);
+    final isGuest = ref.watch(isGuestProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -77,8 +79,31 @@ class SettingsScreen extends ConsumerWidget {
             Text(context.l10n.settingsAccount,
                 style: AppTypography.label(context)),
             AppSpacing.gapSm,
+            if (isGuest) ...[
+              Text(
+                context.l10n.settingsGuestTitle,
+                style: AppTypography.cardTitle(context),
+              ),
+              AppSpacing.gapXs,
+              Text(
+                context.l10n.settingsGuestMessage,
+                style: AppTypography.bodyMuted(context),
+              ),
+              AppSpacing.gapMd,
+              FilledButton.icon(
+                onPressed: () => GuestAccountActions.of(context).link(context),
+                icon: const Icon(Icons.link_rounded),
+                label: Text(context.l10n.guestLinkAccount),
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                ),
+              ),
+              AppSpacing.gapMd,
+            ],
             OutlinedButton.icon(
-              onPressed: () => _confirmLogout(context, ref),
+              onPressed: () => isGuest
+                  ? GuestAccountActions.of(context).signOut(context)
+                  : _confirmLogout(context, ref),
               icon: const Icon(Icons.logout_rounded),
               label: Text(context.l10n.settingsSignOut),
               style: OutlinedButton.styleFrom(

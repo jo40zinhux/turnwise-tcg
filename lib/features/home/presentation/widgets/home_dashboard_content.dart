@@ -15,6 +15,11 @@ import 'home_section_header.dart';
 import 'recent_games_section.dart';
 import '../../domain/recent_game_summary.dart';
 import '../providers/home_dashboard_providers.dart';
+import '../providers/guest_link_banner_provider.dart';
+import '../../../auth/presentation/services/guest_account_actions.dart';
+import '../../../auth/providers/auth_providers.dart';
+import '../../../match_history/presentation/providers/match_history_providers.dart';
+import 'guest_link_banner.dart';
 import '../../../../core/l10n/l10n.dart';
 
 /// Dashboard body: hero, resume, stats, shortcuts, recent games, full catalog.
@@ -39,6 +44,9 @@ class HomeDashboardContent extends ConsumerWidget {
     final resumeGameName = ref.watch(resumeGameNameProvider);
     final recentGamesAsync = ref.watch(recentGamesProvider);
     final session = activeSession;
+    // Um convite por vez: "Retomar partida" tem prioridade.
+    final hasResume = session != null && resumeGameName != null;
+    final showGuestLink = !hasResume && ref.watch(showGuestLinkBannerProvider);
 
     return CustomScrollView(
       slivers: [
@@ -59,6 +67,21 @@ class HomeDashboardContent extends ConsumerWidget {
                   gameName: resumeGameName,
                   onResume: () => onGameTap(session.gameId),
                   onDismiss: onDismissActiveSession,
+                ),
+              ],
+              if (showGuestLink) ...[
+                AppSpacing.gapLg,
+                GuestLinkBanner(
+                  matchCount:
+                      ref.watch(matchHistoryCountProvider).valueOrNull ?? 0,
+                  onLink: () => GuestAccountActions.of(context).link(context),
+                  onDismiss: () {
+                    final userId = ref.read(currentUserIdProvider);
+                    if (userId == null) return;
+                    ref
+                        .read(guestLinkBannerDismissedProvider(userId).notifier)
+                        .dismiss();
+                  },
                 ),
               ],
               AppSpacing.gapLg,

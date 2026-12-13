@@ -16,6 +16,9 @@ class FirebaseAuthRepository implements AuthRepository {
   final FirebaseFirestore _firestore;
   final GoogleSignIn _googleSignIn;
 
+  /// Credencial de uma conta existente, guardada até o convidado decidir.
+  AuthCredential? _pendingCredential;
+
   FirebaseAuthRepository({
     FirebaseAuth? auth,
     FirebaseFirestore? firestore,
@@ -27,6 +30,14 @@ class FirebaseAuthRepository implements AuthRepository {
   @override
   Stream<AuthUser?> authStateChanges() {
     return _auth.authStateChanges().map((user) {
+      if (user == null) return null;
+      return AuthUser(uid: user.uid, isAnonymous: user.isAnonymous);
+    });
+  }
+
+  @override
+  Stream<AuthUser?> userChanges() {
+    return _auth.userChanges().map((user) {
       if (user == null) return null;
       return AuthUser(uid: user.uid, isAnonymous: user.isAnonymous);
     });
@@ -191,8 +202,49 @@ class FirebaseAuthRepository implements AuthRepository {
 
   @override
   Future<void> signOut() async {
+    _pendingCredential = null;
     await _googleSignIn.signOut();
     await _auth.signOut();
+  }
+
+  @override
+  Future<AuthResult> switchToExistingAccount() async {
+    final credential = _pendingCredential;
+    if (credential == null) {
+      return const AuthResult.failure(AuthFailure.credentialInUse);
+    }
+    try {
+      final userCredential = await _auth.signInWithCredential(credential);
+      _pendingCredential = null;
+      await _saveUserToFirestore(userCredential.user);
+      return AuthResult.success(userId: userCredential.user?.uid);
+    } on FirebaseAuthException catch (e) {
+      return _mapAuthError(e);
+    } catch (e, stack) {
+      debugPrint('Failed to switch to existing account: $e\n$stack');
+      return const AuthResult.failure(AuthFailure.unknown);
+    }
+  }
+
+  @override
+  void discardPendingCredential() => _pendingCredential = null;
+
+  @override
+  Future<AuthResult> deleteGuestAccount() async {
+    final user = _auth.currentUser;
+    if (user == null || !user.isAnonymous) {
+      return const AuthResult.failure(AuthFailure.guest);
+    }
+    try {
+      final uid = user.uid;
+      await user.delete();
+      return AuthResult.success(userId: uid);
+    } on FirebaseAuthException catch (e) {
+      return _mapAuthError(e);
+    } catch (e, stack) {
+      debugPrint('Failed to delete guest account: $e\n$stack');
+      return const AuthResult.failure(AuthFailure.unknown);
+    }
   }
 
   Future<void> _saveUserToFirestore(User? user) async {
@@ -225,6 +277,14 @@ class FirebaseAuthRepository implements AuthRepository {
   }
 
   AuthResult _mapAuthError(FirebaseAuthException e) {
+    if (e.code == 'credential-already-in-use' && e.credential != null) {
+      _pendingCredential = e.credential;
+      return AuthResult.failure(
+        AuthFailure.credentialInUse,
+        errorCode: e.code,
+        existingAccountPending: true,
+      );
+    }
     final failure = switch (e.code) {
       'network-request-failed' => AuthFailure.network,
       'too-many-requests' => AuthFailure.tooManyRequests,

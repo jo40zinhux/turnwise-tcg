@@ -805,6 +805,106 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsAccount => 'Conta';
 
   @override
+  String get guestBannerTitle => 'Seu progresso está só neste aparelho';
+
+  @override
+  String guestBannerMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Vincule uma conta Google ou Apple para não perder suas $count partidas e conquistas.',
+      one:
+          'Vincule uma conta Google ou Apple para não perder sua partida e suas conquistas.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guestBannerDismiss => 'Agora não';
+
+  @override
+  String get guestLinkAccount => 'Vincular conta';
+
+  @override
+  String get guestLinkSheetMessage =>
+      'Seu histórico continua igual, e você pode entrar com essa conta em outros aparelhos.';
+
+  @override
+  String get guestLinkGoogle => 'Vincular com Google';
+
+  @override
+  String get guestLinkApple => 'Vincular com Apple';
+
+  @override
+  String get guestLinkSuccess => 'Conta vinculada. Seu progresso está salvo.';
+
+  @override
+  String get settingsGuestTitle => 'Conta de convidado';
+
+  @override
+  String get settingsGuestMessage =>
+      'Seu histórico fica só neste aparelho e se perde se você sair.';
+
+  @override
+  String get guestSignOutTitle => 'Sair da conta de convidado?';
+
+  @override
+  String guestSignOutMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Suas $count partidas e conquistas serão apagadas deste aparelho e não poderão ser recuperadas.',
+      one:
+          'Sua partida e suas conquistas serão apagadas deste aparelho e não poderão ser recuperadas.',
+      zero: 'Seus dados de convidado serão apagados deste aparelho.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guestSignOutConfirm => 'Sair e apagar';
+
+  @override
+  String get guestSignOutFailed =>
+      'Não foi possível sair agora. Tente de novo.';
+
+  @override
+  String get guestExistingTitle => 'Essa conta já existe';
+
+  @override
+  String guestExistingMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Levar suas $count partidas de convidado para ela?',
+      one: 'Levar sua partida de convidado para ela?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guestExistingMerge => 'Levar partidas';
+
+  @override
+  String get guestExistingDiscard => 'Não levar';
+
+  @override
+  String guestSwitchedMerged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Você entrou na sua conta e levou $count partidas.',
+      one: 'Você entrou na sua conta e levou 1 partida.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guestSwitchedAccount => 'Você entrou na sua conta.';
+
+  @override
   String get settingsSignOut => 'Sair da conta';
 
   @override
