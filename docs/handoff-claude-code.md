@@ -1,44 +1,133 @@
-# Handoff — Revisão de produto e Sprint 1 (08/12/2026)
+# Handoff — TurnWise TCG (atualizado em 13/12/2026)
 
-Contexto trazido de uma conversa no app do Claude. Leia este arquivo inteiro antes de começar.
-Material de apoio (para humanos): Doc "TurnWise TCG — Revisão de Produto, Roadmap e Plano de Publicação"
-e Whiteboard "TurnWise — Bloqueios, Preocupações e Próximos Passos" (links no histórico do Claude).
+Leia este arquivo inteiro e o `CLAUDE.md` antes de começar. Ele resume o que já foi feito no Sprint 1, as decisões tomadas e o que vem a seguir, na ordem.
 
-## Estado validado (Windows, 08/12)
+Material de apoio (para humanos): Doc "TurnWise TCG — Revisão de Produto, Roadmap e Plano de Publicação" e Whiteboard "TurnWise — Bloqueios, Preocupações e Próximos Passos".
 
-- `flutter analyze`: 0 erros, 0 warnings, 100 infos (~70 `withOpacity` obsoleto, 1 `onPopInvoked`, ~29 `prefer_const_constructors`).
-- `flutter test`: 363 testes passando.
-- Flutter: FVM removido em 11/12; o projeto usa o Flutter global (estável mais recente).
+## Estado atual da `main` (13/12, commit `d5cb9aa`)
+
+- **Flutter 3.50.3** (Dart 3.14.3), instalação global, **sem FVM**.
+- **Android:** Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20, `minSdk` 24, `targetSdk`/`compileSdk` 36.
+- **`flutter analyze`:** 0 erros e 0 warnings, com 226 infos:
+  - 116 de `package:flutter/material.dart` obsoleto (o Flutter recomenda `material_ui`);
+  - 74 de `withOpacity` (trocar por `withValues`);
+  - 1 de `onPopInvoked`;
+  - 2 outros `deprecated_member_use`;
+  - 33 de `prefer_const`.
+- **`flutter test`:** 445 testes passando.
+- **CI** (`.github/workflows/flutter-ci.yml`): roda em cada PR e em todo push na `main`.
+  - Passos: `dart format --set-exit-if-changed lib test` → `flutter analyze --no-fatal-infos` → `flutter test`.
+  - O CI passou em todos os merges.
+- **Textos:** pt-BR via ARB (`lib/l10n/app_pt.arb`; código gerado e versionado em `lib/l10n/generated/`).
+- **PRs #1 a #8:** todos mergeados. Nenhum PR aberto.
 
 ## Decisões já tomadas
 
-- Contas de desenvolvedor (Apple e Google) são **pessoais** → teste fechado na Play obrigatório: 12 testers por 14 dias seguidos antes de pedir produção. Começar a recrutar testers já.
-- **Pode atualizar o Flutter** e dependências.
-- Monetização: freemium + assinatura **TurnWise Pro** via billing das lojas (RevenueCat). Anúncios (AdMob + UMP) só fora da tela de partida. Mercado Pago **não** entra no app.
-- `apps/web` e `apps/api` (TurnWise Events) estão no mesmo repo mas são outro produto: não mexer neles no Sprint 1; planejar separação.
-- Público principal: Brasil → textos em **pt-BR** (hoje estão em pt-PT).
+- **Contas de desenvolvedor (Apple e Google) são pessoais.** Por isso o teste fechado na Play é obrigatório: 12 testers por 14 dias seguidos antes de pedir produção. Começar a recrutar testers já.
+- **Monetização:** freemium + assinatura **TurnWise Pro** pelo billing das lojas (RevenueCat).
+  - Anúncios (AdMob + UMP) só fora da tela de partida.
+  - Mercado Pago **não** entra no app.
+- **`apps/web` e `apps/api` (TurnWise Events)** estão no mesmo repositório, mas são outro produto. Não mexer neles nos sprints do app; planejar a separação.
+- **Público principal:** Brasil. Textos em **pt-BR**, no ARB.
+- **Hive por usuário:** as caixas antigas compartilhadas foram **descartadas, sem migração**.
+  - O que já tinha sido sincronizado volta da nuvem para o dono certo.
+  - Pendentes que nunca foram enviados foram perdidos (decisão de produto).
+- **Convidado que vincula uma conta que já existe:** o app **pergunta antes** se deve levar as partidas.
+- **Convidado que sai:** o app apaga os **dados locais e o usuário anônimo** no Firebase.
+- **Convite para vincular conta:** banner na Home depois da 1ª partida (dispensável, uma vez por convidado) e seção fixa em Configurações. Desenho definido com a skill `impeccable`.
 
-## Sprint 1 — bugs, CI e upgrade (fazer nesta ordem, um PR por item)
+## Sprint 1 — o que foi feito
 
-1. **Wakelock na partida.** Não há wakelock em `lib/`. Adicionar `wakelock_plus`, ativar só na tela de partida (`lib/features/match/presentation/match_screen.dart`), desligar ao sair; opção em Configurações.
-2. **Timer baseado em relógio.** `lib/features/timer/presentation/providers/match_timer_providers.dart` usa `Timer.periodic` e `match_timer_engine.dart` soma +1 por tick → para em segundo plano. Guardar `startedAt`/pausas e calcular o decorrido por `DateTime.now()`; o tick só redesenha. Cobrir com testes (inclusive retomar sessão persistida).
-3. **Dados por usuário no Hive.** `lib/features/match_history/data/hive_initializer.dart` abre caixas fixas (`match_history`, `achievements`) e `signOut()` em `lib/features/auth/data/firebase_auth_repository.dart` não limpa nada → contas diferentes no mesmo aparelho misturam dados. Caixas com sufixo do `uid` (ou limpar após sync confirmado) e migração dos dados atuais.
-4. **Convidado ao sair.** Em `lib/features/settings/presentation/settings_screen.dart`, se o usuário for anônimo: avisar que perde o histórico e oferecer vincular Google/Apple antes.
-5. **`credential-already-in-use`.** Em `_signInOrLink` (`firebase_auth_repository.dart`), quando o link falhar por conta existente: entrar na conta existente e mesclar os dados locais do convidado.
-6. **CI.** GitHub Actions com `flutter analyze` e `flutter test` em cada PR (não há `.github/`).
-7. **Assinatura de release.** `android/app/build.gradle` cai para assinatura debug se `key.properties` não existir → falhar o build de release nesse caso. Não ler keystore nem `key.properties`.
-8. **Upgrade.** Flutter estável mais recente (Flutter global, sem FVM), `targetSdk = 36` em `android/app/build.gradle` (Play exige API 36 para apps novos), Firebase; depois `google_sign_in` 7 (API de login muda), `flutter_riverpod` 3, `go_router` 18. Trocar `withOpacity` → `withValues` e `onPopInvoked` → `onPopInvokedWithResult`. Rodar analyze + test a cada passo.
+| # | Item | PR | Resumo |
+|---|---|---|---|
+| — | Upgrade do Flutter e toolchain | #1 | Flutter 3.32 → 3.50.3, Gradle/AGP/Kotlin, target 36, FVM removido |
+| — | Configuração do Claude Code | #2 | `CLAUDE.md`, `.claude/` (hooks, skills), este handoff |
+| 6 | CI | #3 | Workflow de format + analyze + test |
+| — | Textos em pt-BR via ARB | #4 | gen-l10n, cerca de 230 textos, plurais ICU, `AuthFailure` no auth |
+| 1 | Wakelock na partida | #5 | `wakelock_plus` atrás de `ScreenWakelock`; switch "Manter tela ligada" |
+| 2 | Timer por relógio de parede | #6 | `bankedSeconds` + `runningSince`; corrigida perda de dados no `MatchSessionPersistCoordinator` |
+| 3 | Dados por usuário no Hive | #7 | Caixas `match_history_<hash>` e `achievements_<hash>`; `currentUserIdProvider` |
+| 4 e 5 | Convidado: vincular, conta existente e sair | #8 | Banner, sheet de provedores, diálogos, junção de dados, exclusão do anônimo |
 
-## Sprint 2 — conformidade com as lojas (próximo)
+**Atenção — o que já foi feito do item 8 (upgrade):** Flutter, toolchain e `targetSdk 36`. Ainda falta a parte que quebra API (veja abaixo).
 
-Excluir conta no app (Auth + `users/{uid}` com subcoleções + revogar token Apple) e página web de exclusão; política de privacidade e termos com link no app; `ios/Runner/PrivacyInfo.xcprivacy`; aviso de não afiliação aos TCGs; nome "TurnWise" no lugar de "TW TCG" (AndroidManifest, Info.plist, `CFBundleName`); e-mail de suporte próprio; remover toggle "Sons (em breve)"; textos em ARB com pt-BR; tela Sobre (versão, licenças, links legais).
+## Próximos passos (em ordem; um PR por item)
 
-## Sprint 3 e depois
+### Fechar o Sprint 1
 
-Sprint 3: RevenueCat + paywall Pro, AdMob + UMP fora da partida, Remote Config para flags, materiais de loja, envio. v1.2: decks, oponente/matchup, estatísticas avançadas, card de compartilhamento, mais conquistas. v1.3: regras remotas + reportar regra, modo mesa, ferramentas, notas, exportar, en/es. v2.0: integrar com TurnWise Events.
+1. **Assinatura de release (item 7).**
+   - Hoje `android/app/build.gradle` (linhas ~71–73) usa a assinatura **debug** quando `key.properties` não existe.
+   - A tarefa: fazer o build de **release** falhar com uma mensagem clara nesse caso. O build debug não muda.
+   - **Não ler o keystore nem o `key.properties`** (estão bloqueados em `.claude/settings.json`).
+2. **Learn no ARB.** Há 5 textos escritos direto no código, já em pt-BR, em `lib/features/learn/presentation/learn_prompt_sheet.dart` e `learn_game_screen.dart`. A feature chegou depois da migração para o ARB.
+3. **Upgrades que quebram API (resto do item 8).** Um PR por pacote, rodando analyze e test a cada passo:
+   1. `withOpacity` → `withValues` (74 ocorrências) e `onPopInvoked` → `onPopInvokedWithResult` (1 ocorrência).
+   2. `google_sign_in` 6.2 → 7. A API de login muda; veja `lib/features/auth/data/google_sign_in_gateway.dart` e `signInWithGoogle`.
+   3. `flutter_riverpod` 2.6 → 3. Revisar os `StateNotifier`/`StateNotifierProvider` usados no app.
+   4. `go_router` 15 → 18.
+   5. **Built-in Kotlin.**
+      - Hoje há um contorno: `android.builtInKotlin=false` e `android.newDsl=false` em `android/gradle.properties`.
+      - Migrar seguindo o guia do Flutter e atualizar os plugins que ainda aplicam o plugin Kotlin: `firebase_*` e `sign_in_with_apple`.
+   6. **`material.dart` → `material_ui`** (116 infos).
+   7. Quando os infos zerarem, **remover `--no-fatal-infos`** do CI.
+4. **Smoke test num aparelho de verdade.** Os itens 1 a 5 só foram validados com testes automatizados:
+   - login Google/Apple;
+   - partida com a tela bloqueada (timer e wakelock);
+   - troca de conta;
+   - convidado vinculando uma conta nova e uma já existente;
+   - convidado saindo.
+
+### Sprint 2 — conformidade com as lojas
+
+- **Excluir conta dentro do app:** Auth + `users/{uid}` com subcoleções + revogar o token da Apple. Também uma página web de exclusão.
+- **Política de privacidade e termos**, com link no app.
+- `ios/Runner/PrivacyInfo.xcprivacy`.
+- **Aviso de que o app não é afiliado aos TCGs.**
+- **Nome "TurnWise"** no lugar de "TW TCG" (AndroidManifest, Info.plist, `CFBundleName`).
+- **E-mail de suporte próprio.**
+- **Tela Sobre:** versão, licenças e links legais.
+- **Removido da lista:** o "toggle Sons (em breve)". O som agora existe (`audioplayers`, vindo da `main`), e a descrição já foi atualizada.
+
+### Sprint 3 e depois
+
+- **Sprint 3:** RevenueCat + paywall Pro, AdMob + UMP fora da partida, Remote Config para flags, materiais de loja e envio.
+- **v1.2:** decks, oponente/matchup, estatísticas avançadas, card de compartilhamento, mais conquistas.
+- **v1.3:** regras remotas + reportar regra, modo mesa, ferramentas, notas, exportar, en/es.
+- **v2.0:** integração com o TurnWise Events.
+
+## Pontos técnicos para não quebrar
+
+- **Roteador × auth.** O `routerProvider` (`lib/core/router/app_router.dart`) recria o `GoRouter` sempre que `authStateProvider` muda.
+  - Para a interface do convidado, use `authUserProvider`/`isGuestProvider` (stream `userChanges`), que percebem o vínculo sem recriar o roteador.
+  - `AuthUser` tem `==` por `uid` + `isAnonymous`.
+- **Ações que trocam de conta** (`GuestAccountActions`) usam o `ProviderContainer` do app, porque a tela que começou a ação é descartada no meio dela.
+- **Hive por usuário.**
+  - Os datasources são criados com `HiveMatchHistoryDataSource.forUser(uid)` e `HiveAchievementsDataSource.forUser(uid)`.
+  - O nome da caixa usa um hash do `uid` (`lib/core/storage/user_scoped_box_name.dart`), porque o Hive deixa nomes em minúsculas.
+  - Tudo que lê histórico ou conquistas deve usar `ref.watch`, para acompanhar a troca de conta.
+- **Timer.**
+  - O tempo vem do relógio injetável (`clockProvider`, `lib/core/utils/clock.dart`); o tick só redesenha.
+  - A sessão é salva nas mudanças de estado, com `timerRunningSince`.
+  - Em testes, troque o `clockProvider` por um relógio fixo.
+- **Textos.**
+  - Todo texto novo vai em `lib/l10n/app_pt.arb`; depois rode `flutter gen-l10n` e versione `lib/l10n/generated/`.
+  - Na interface, use `context.l10n.<chave>`.
+  - Nos testes, use `test/support/l10n_test_helpers.dart` (`testL10n`, delegates).
+- **Conquistas** são derivadas do histórico (`EvaluateAchievementsUseCase`): podem ser recalculadas a qualquer momento.
 
 ## Como trabalhar
 
-- Siga o `CLAUDE.md` (comandos via `flutter …`, reutilizar padrões existentes, informar resultados reais de analyze/test).
-- Clean Architecture por feature (`presentation → domain → data`), Riverpod. Skills úteis: `feature-engineer`, `engineering-review`, `qa-engineering`.
-- Commits e pushes só com confirmação.
+- **Siga o `CLAUDE.md`:** comandos `flutter …`, reaproveitar padrões que já existem, informar o resultado real de analyze e test.
+- **Arquitetura:** Clean Architecture por feature (`presentation → domain → data`) com Riverpod.
+- **Skills úteis:** `feature-engineer`, `engineering-review`, `qa-engineering`; `impeccable` para trabalho visual (leia `PRODUCT.md` e `DESIGN.md` antes).
+- **Antes de codar cada item:** mostre o plano e os arquivos que vão mudar.
+- **Ao terminar cada item:**
+  - rode `dart format lib test`, `flutter analyze --no-fatal-infos` e `flutter test`, e mostre o resultado real;
+  - diga como testar no aparelho.
+- **Commit, push e PR só com pedido explícito.**
+- Nunca usar `--no-verify`, `push --force` ou `reset --hard`.
+- **GitHub:** repositório `jo40zinhux/turnwise-tcg`. O `gh` está instalado em `C:\Program Files\GitHub CLI\gh.exe`.
+- **PRs empilhados:** prefira um PR por item, **a partir da `main`**.
+  - No Sprint 1, PRs empilhados foram mergeados cada um na branch de baixo e não chegaram à `main`.
+  - Foi preciso juntar tudo depois, num único PR.
+- **Limpeza pendente:** as branches remotas já mergeadas (`chore/*`, `ci/github-actions`, `feat/*`, `fix/timer-wall-clock`) ainda existem no GitHub e podem ser apagadas.
