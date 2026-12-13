@@ -4,7 +4,9 @@ Leia este arquivo inteiro e o `CLAUDE.md` antes de começar. Ele resume o que j�
 
 Material de apoio (para humanos): Doc "TurnWise TCG — Revisão de Produto, Roadmap e Plano de Publicação" e Whiteboard "TurnWise — Bloqueios, Preocupações e Próximos Passos".
 
-## Estado atual da `main` (13/12, commit `d5cb9aa`)
+## Estado atual da `main` (13/12, commit `92fa182`)
+
+O último código é o de `d5cb9aa` (PR #8). O PR #9 (`92fa182`) só mudou este handoff.
 
 - **Flutter 3.50.3** (Dart 3.14.3), instalação global, **sem FVM**.
 - **Android:** Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20, `minSdk` 24, `targetSdk`/`compileSdk` 36.
@@ -18,8 +20,9 @@ Material de apoio (para humanos): Doc "TurnWise TCG — Revisão de Produto, Roa
 - **CI** (`.github/workflows/flutter-ci.yml`): roda em cada PR e em todo push na `main`.
   - Passos: `dart format --set-exit-if-changed lib test` → `flutter analyze --no-fatal-infos` → `flutter test`.
   - O CI passou em todos os merges.
+  - **Não roda** quando o PR só muda `**.md`, `apps/**` ou `web-page/**` (`paths-ignore`). Por isso o PR #9 não tem execução de CI.
 - **Textos:** pt-BR via ARB (`lib/l10n/app_pt.arb`; código gerado e versionado em `lib/l10n/generated/`).
-- **PRs #1 a #8:** todos mergeados. Nenhum PR aberto.
+- **PRs #1 a #9:** todos mergeados. Nenhum PR aberto.
 
 ## Decisões já tomadas
 
@@ -59,7 +62,9 @@ Material de apoio (para humanos): Doc "TurnWise TCG — Revisão de Produto, Roa
    - Hoje `android/app/build.gradle` (linhas ~71–73) usa a assinatura **debug** quando `key.properties` não existe.
    - A tarefa: fazer o build de **release** falhar com uma mensagem clara nesse caso. O build debug não muda.
    - **Não ler o keystore nem o `key.properties`** (estão bloqueados em `.claude/settings.json`).
-2. **Learn no ARB.** Há 5 textos escritos direto no código, já em pt-BR, em `lib/features/learn/presentation/learn_prompt_sheet.dart` e `learn_game_screen.dart`. A feature chegou depois da migração para o ARB.
+2. **Learn no ARB.** Há 8 textos escritos direto no código, já em pt-BR. A feature chegou depois da migração para o ARB.
+   - `lib/features/learn/presentation/learn_prompt_sheet.dart`: "Você já sabe jogar" + "$gameName?" (um `RichText`; virar uma chave com placeholder), "Podemos mostrar as regras básicas antes da sua primeira partida.", "Não, me ensine!" e "Sim, já sei jogar".
+   - `lib/features/learn/presentation/learn_game_screen.dart`: "Regras Básicas", "$sectionCount tópicos · leitura rápida" (usar **plural ICU**) e "Começar partida".
 3. **Upgrades que quebram API (resto do item 8).** Um PR por pacote, rodando analyze e test a cada passo:
    1. `withOpacity` → `withValues` (74 ocorrências) e `onPopInvoked` → `onPopInvokedWithResult` (1 ocorrência).
    2. `google_sign_in` 6.2 → 7. A API de login muda; veja `lib/features/auth/data/google_sign_in_gateway.dart` e `signInWithGoogle`.
@@ -83,7 +88,9 @@ Material de apoio (para humanos): Doc "TurnWise TCG — Revisão de Produto, Roa
 - **Política de privacidade e termos**, com link no app.
 - `ios/Runner/PrivacyInfo.xcprivacy`.
 - **Aviso de que o app não é afiliado aos TCGs.**
-- **Nome "TurnWise"** no lugar de "TW TCG" (AndroidManifest, Info.plist, `CFBundleName`).
+- **Nome "TurnWise"** no lugar de "TW TCG":
+  - Android: `android:label` em `android/app/src/main/AndroidManifest.xml`;
+  - iOS: `CFBundleDisplayName` em `ios/Runner/Info.plist` (é ele que mostra "TW TCG"; o `CFBundleName` hoje é `turnwise_tcg`).
 - **E-mail de suporte próprio.**
 - **Tela Sobre:** versão, licenças e links legais.
 - **Removido da lista:** o "toggle Sons (em breve)". O som agora existe (`audioplayers`, vindo da `main`), e a descrição já foi atualizada.
@@ -130,4 +137,6 @@ Material de apoio (para humanos): Doc "TurnWise TCG — Revisão de Produto, Roa
 - **PRs empilhados:** prefira um PR por item, **a partir da `main`**.
   - No Sprint 1, PRs empilhados foram mergeados cada um na branch de baixo e não chegaram à `main`.
   - Foi preciso juntar tudo depois, num único PR.
-- **Limpeza pendente:** as branches remotas já mergeadas (`chore/*`, `ci/github-actions`, `feat/*`, `fix/timer-wall-clock`) ainda existem no GitHub e podem ser apagadas.
+- **Limpeza pendente:** 9 branches remotas já mergeadas ainda existem no GitHub e podem ser apagadas:
+  - `chore/claude-config`, `chore/flutter-upgrade`, `ci/github-actions`, `docs/handoff-sprint1`;
+  - `feat/guest-account-link`, `feat/hive-per-user`, `feat/match-wakelock`, `feat/pt-br-arb`, `fix/timer-wall-clock`.
