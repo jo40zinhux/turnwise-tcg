@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../auth/providers/auth_providers.dart';
@@ -40,6 +41,6 @@ final showGuestLinkBannerProvider = Provider<bool>((ref) {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null || !ref.watch(isGuestProvider)) return false;
   if (ref.watch(guestLinkBannerDismissedProvider(userId))) return false;
-  final matchCount = ref.watch(matchHistoryCountProvider).valueOrNull ?? 0;
+  final matchCount = ref.watch(matchHistoryCountProvider).value ?? 0;
   return matchCount > 0;
 });

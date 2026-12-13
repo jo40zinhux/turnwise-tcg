@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 
 import '../../../../core/observability/app_analytics_provider.dart';
 import '../../data/bundled_effects_datasource.dart';
@@ -85,7 +86,7 @@ class MatchStateNotifier extends StateNotifier<MatchState> {
     Future.microtask(_persistPhaseToSession);
   }
 
-  GameRules? get _rules => _ref.read(gameRulesProvider(gameId)).valueOrNull;
+  GameRules? get _rules => _ref.read(gameRulesProvider(gameId)).value;
 
   void nextPhase() {
     final rules = _rules;

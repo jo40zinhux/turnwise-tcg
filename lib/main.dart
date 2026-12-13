@@ -21,6 +21,10 @@ void main() async {
 
   runApp(
     ProviderScope(
+      // O Riverpod 3 refaz providers com erro automaticamente. Desligado para
+      // manter o comportamento anterior: o erro aparece e o usuário escolhe
+      // "Tentar novamente".
+      retry: (retryCount, error) => null,
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
       ],

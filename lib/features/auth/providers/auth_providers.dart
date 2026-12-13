@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/firebase_auth_repository.dart';
@@ -21,13 +22,13 @@ final authUserProvider = StreamProvider<AuthUser?>((ref) {
 
 /// `true` enquanto a conta atual for de convidado (anônima).
 final isGuestProvider = Provider<bool>((ref) {
-  return ref.watch(authUserProvider).valueOrNull?.isAnonymous ?? false;
+  return ref.watch(authUserProvider).value?.isAnonymous ?? false;
 });
 
 /// `uid` da conta atual; `null` sem login. Dados locais por usuário dependem
 /// dele, então trocar de conta recria essas fontes.
 final currentUserIdProvider = Provider<String?>((ref) {
-  return ref.watch(authStateProvider).valueOrNull?.uid;
+  return ref.watch(authStateProvider).value?.uid;
 });
 
 final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 
 import '../../../../core/observability/app_crashlytics_provider.dart';
 import '../../../achievements/presentation/providers/achievements_providers.dart';
@@ -74,7 +75,7 @@ class CloudSyncSessionNotifier extends StateNotifier<String?> {
 /// Listens to auth and triggers background sync for signed-in users.
 final cloudSyncListenerProvider = Provider<void>((ref) {
   ref.listen<AsyncValue<AuthUser?>>(authStateProvider, (previous, next) {
-    final user = next.valueOrNull;
+    final user = next.value;
     if (user == null) {
       ref.read(cloudSyncSessionProvider.notifier).reset();
       return;
