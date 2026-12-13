@@ -64,7 +64,7 @@ class _LearningPromptSheet extends ConsumerWidget {
               width: 36,
               height: 4,
               decoration: BoxDecoration(
-                color: theme.colorScheme.onSurface.withOpacity(0.2),
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -73,9 +73,10 @@ class _LearningPromptSheet extends ConsumerWidget {
               width: 64,
               height: 64,
               decoration: BoxDecoration(
-                color: accent.withOpacity(0.16),
+                color: accent.withValues(alpha: 0.16),
                 borderRadius: const BorderRadius.all(Radius.circular(18)),
-                border: Border.all(color: accent.withOpacity(0.45), width: 1.5),
+                border: Border.all(
+                    color: accent.withValues(alpha: 0.45), width: 1.5),
               ),
               child: Icon(gameIcon, color: accent, size: 30),
             ),
@@ -129,7 +130,8 @@ class _LearningPromptSheet extends ConsumerWidget {
                     borderRadius: AppRadius.mdAll,
                   ),
                   side: BorderSide(
-                    color: theme.colorScheme.outlineVariant.withOpacity(0.5),
+                    color:
+                        theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
                   ),
                 ),
                 child: Text(l10n.learnPromptAlreadyKnow),

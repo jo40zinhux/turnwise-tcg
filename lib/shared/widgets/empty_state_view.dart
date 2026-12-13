@@ -32,7 +32,7 @@ class EmptyStateView extends StatelessWidget {
             Icon(
               icon,
               size: 56,
-              color: theme.colorScheme.onSurface.withOpacity(0.35),
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.35),
             ),
             AppSpacing.gapLg,
             Text(

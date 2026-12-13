@@ -46,13 +46,15 @@ class AchievementsScreen extends ConsumerWidget {
                 return Card(
                   elevation: 0,
                   color: item.isUnlocked
-                      ? theme.colorScheme.primaryContainer.withOpacity(0.25)
+                      ? theme.colorScheme.primaryContainer
+                          .withValues(alpha: 0.25)
                       : theme.colorScheme.surfaceContainerHighest
-                          .withOpacity(0.3),
+                          .withValues(alpha: 0.3),
                   shape: RoundedRectangleBorder(
                     borderRadius: AppRadius.mdAll,
                     side: BorderSide(
-                      color: theme.colorScheme.outlineVariant.withOpacity(0.3),
+                      color: theme.colorScheme.outlineVariant
+                          .withValues(alpha: 0.3),
                     ),
                   ),
                   child: Padding(
@@ -67,7 +69,7 @@ class AchievementsScreen extends ConsumerWidget {
                               color: item.isUnlocked
                                   ? theme.colorScheme.primary
                                   : theme.colorScheme.onSurface
-                                      .withOpacity(0.4),
+                                      .withValues(alpha: 0.4),
                             ),
                             const SizedBox(width: AppSpacing.md),
                             Expanded(

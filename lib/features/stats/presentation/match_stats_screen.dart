@@ -180,8 +180,8 @@ class _GameCountTile extends StatelessWidget {
             child: LinearProgressIndicator(
               value: ratio,
               minHeight: 6,
-              backgroundColor:
-                  theme.colorScheme.surfaceContainerHighest.withOpacity(0.5),
+              backgroundColor: theme.colorScheme.surfaceContainerHighest
+                  .withValues(alpha: 0.5),
             ),
           ),
         ],

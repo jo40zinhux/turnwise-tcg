@@ -73,8 +73,8 @@ class _LearningSectionCardState extends State<LearningSectionCard>
         borderRadius: AppRadius.mdAll,
         border: Border.all(
           color: _expanded
-              ? accent.withOpacity(0.45)
-              : Colors.white.withOpacity(0.08),
+              ? accent.withValues(alpha: 0.45)
+              : Colors.white.withValues(alpha: 0.08),
           width: _expanded ? 1.5 : 1.0,
         ),
       ),
@@ -98,9 +98,10 @@ class _LearningSectionCardState extends State<LearningSectionCard>
                       width: 36,
                       height: 36,
                       decoration: BoxDecoration(
-                        color: accent.withOpacity(0.15),
+                        color: accent.withValues(alpha: 0.15),
                         borderRadius: AppRadius.smAll,
-                        border: Border.all(color: accent.withOpacity(0.3)),
+                        border:
+                            Border.all(color: accent.withValues(alpha: 0.3)),
                       ),
                       child: Icon(
                         _iconFor(widget.section.icon),
@@ -119,7 +120,8 @@ class _LearningSectionCardState extends State<LearningSectionCard>
                       turns: _chevronAngle,
                       child: Icon(
                         Icons.keyboard_arrow_down_rounded,
-                        color: theme.colorScheme.onSurface.withOpacity(0.5),
+                        color:
+                            theme.colorScheme.onSurface.withValues(alpha: 0.5),
                         size: 22,
                       ),
                     ),
@@ -134,7 +136,8 @@ class _LearningSectionCardState extends State<LearningSectionCard>
                   children: [
                     Divider(
                       height: 1,
-                      color: theme.colorScheme.outlineVariant.withOpacity(0.3),
+                      color: theme.colorScheme.outlineVariant
+                          .withValues(alpha: 0.3),
                     ),
                     Padding(
                       padding: const EdgeInsets.all(AppSpacing.md),

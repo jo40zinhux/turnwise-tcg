@@ -21,7 +21,7 @@ class CoachTipBanner extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Material(
-      color: theme.colorScheme.primaryContainer.withOpacity(0.35),
+      color: theme.colorScheme.primaryContainer.withValues(alpha: 0.35),
       borderRadius: AppRadius.mdAll,
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -42,7 +42,7 @@ class CoachTipBanner extends StatelessWidget {
                 message,
                 style: AppTypography.caption(context).copyWith(
                   height: 1.35,
-                  color: theme.colorScheme.onSurface.withOpacity(0.9),
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.9),
                 ),
               ),
             ),
@@ -57,7 +57,7 @@ class CoachTipBanner extends StatelessWidget {
               icon: Icon(
                 Icons.close_rounded,
                 size: 18,
-                color: theme.colorScheme.onSurface.withOpacity(0.55),
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.55),
               ),
             ),
           ],

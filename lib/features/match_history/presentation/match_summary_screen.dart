@@ -60,7 +60,7 @@ class _MatchSummaryScreenState extends ConsumerState<MatchSummaryScreen> {
 
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {
+      onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _goHome(context);
       },
       child: Scaffold(
@@ -156,10 +156,10 @@ class _SummaryActions extends StatelessWidget {
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: theme.colorScheme.surface.withOpacity(0.92),
+        color: theme.colorScheme.surface.withValues(alpha: 0.92),
         borderRadius: AppRadius.mdAll,
         border: Border.all(
-          color: theme.colorScheme.outlineVariant.withOpacity(0.35),
+          color: theme.colorScheme.outlineVariant.withValues(alpha: 0.35),
         ),
       ),
       child: Padding(
@@ -215,7 +215,7 @@ class _OutcomeHero extends StatelessWidget {
           decoration: BoxDecoration(
             color: visual.mutedBackground,
             shape: BoxShape.circle,
-            border: Border.all(color: visual.accent.withOpacity(0.45)),
+            border: Border.all(color: visual.accent.withValues(alpha: 0.45)),
           ),
           child: Icon(visual.icon, color: visual.accent, size: 40),
         ),
@@ -253,11 +253,11 @@ class _StatsCard extends StatelessWidget {
 
     return Card(
       elevation: 0,
-      color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.35),
+      color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
       shape: RoundedRectangleBorder(
         borderRadius: AppRadius.mdAll,
         side: BorderSide(
-          color: theme.colorScheme.outlineVariant.withOpacity(0.3),
+          color: theme.colorScheme.outlineVariant.withValues(alpha: 0.3),
         ),
       ),
       child: Padding(
@@ -312,7 +312,7 @@ class _StatRow extends StatelessWidget {
         Icon(
           icon,
           size: 20,
-          color: theme.colorScheme.onSurface.withOpacity(0.6),
+          color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
         ),
         const SizedBox(width: AppSpacing.md),
         Expanded(
@@ -397,11 +397,11 @@ class _NotesCard extends StatelessWidget {
 
     return Card(
       elevation: 0,
-      color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.25),
+      color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.25),
       shape: RoundedRectangleBorder(
         borderRadius: AppRadius.mdAll,
         side: BorderSide(
-          color: theme.colorScheme.outlineVariant.withOpacity(0.25),
+          color: theme.colorScheme.outlineVariant.withValues(alpha: 0.25),
         ),
       ),
       child: Padding(
@@ -434,7 +434,7 @@ class _AchievementTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: semantic.successMuted,
         borderRadius: AppRadius.mdAll,
-        border: Border.all(color: semantic.success.withOpacity(0.35)),
+        border: Border.all(color: semantic.success.withValues(alpha: 0.35)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -442,7 +442,7 @@ class _AchievementTile extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(AppSpacing.sm),
             decoration: BoxDecoration(
-              color: semantic.success.withOpacity(0.18),
+              color: semantic.success.withValues(alpha: 0.18),
               borderRadius: AppRadius.smAll,
             ),
             child: Icon(

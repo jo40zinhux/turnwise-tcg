@@ -109,7 +109,7 @@ class _AchievementContent extends StatelessWidget {
       decoration: BoxDecoration(
         color: semantic.successMuted,
         borderRadius: AppRadius.smAll,
-        border: Border.all(color: semantic.success.withOpacity(0.4)),
+        border: Border.all(color: semantic.success.withValues(alpha: 0.4)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -117,7 +117,7 @@ class _AchievementContent extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(AppSpacing.xs + 2),
             decoration: BoxDecoration(
-              color: semantic.success.withOpacity(0.18),
+              color: semantic.success.withValues(alpha: 0.18),
               borderRadius: AppRadius.smAll,
             ),
             child: Icon(

@@ -23,10 +23,11 @@ class ResumeMatchBanner extends StatelessWidget {
 
     return Card(
       elevation: 0,
-      color: theme.colorScheme.primary.withOpacity(0.12),
+      color: theme.colorScheme.primary.withValues(alpha: 0.12),
       shape: RoundedRectangleBorder(
         borderRadius: AppRadius.mdAll,
-        side: BorderSide(color: theme.colorScheme.primary.withOpacity(0.35)),
+        side: BorderSide(
+            color: theme.colorScheme.primary.withValues(alpha: 0.35)),
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),

@@ -45,7 +45,8 @@ class WeeklyFrequencyChart extends StatelessWidget {
                             ? 4
                             : (week.count / maxCount) * 72 + 4,
                         decoration: BoxDecoration(
-                          color: theme.colorScheme.primary.withOpacity(0.7),
+                          color:
+                              theme.colorScheme.primary.withValues(alpha: 0.7),
                           borderRadius: AppRadius.smAll,
                         ),
                       ),

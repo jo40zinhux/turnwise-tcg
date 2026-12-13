@@ -51,7 +51,7 @@ class _TimerProfilePickerSheet extends StatelessWidget {
                       color: Theme.of(context)
                           .colorScheme
                           .outlineVariant
-                          .withOpacity(0.4),
+                          .withValues(alpha: 0.4),
                     ),
                   ),
                   child: InkWell(

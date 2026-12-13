@@ -127,11 +127,12 @@ class _GameHeader extends StatelessWidget {
             height: 56,
             decoration: BoxDecoration(
               color: Color.alphaBlend(
-                accent.withOpacity(0.2),
+                accent.withValues(alpha: 0.2),
                 theme.colorScheme.surface,
               ),
               borderRadius: const BorderRadius.all(Radius.circular(16)),
-              border: Border.all(color: accent.withOpacity(0.45), width: 1.5),
+              border:
+                  Border.all(color: accent.withValues(alpha: 0.45), width: 1.5),
             ),
             child: Icon(icon, color: accent, size: 28),
           ),

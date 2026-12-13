@@ -57,25 +57,25 @@ class HomeGameCarouselCard extends StatelessWidget {
 
     final cardColor = isCatalog
         ? Color.alphaBlend(
-            accent.withOpacity(0.14),
-            theme.colorScheme.surfaceContainerHighest.withOpacity(0.35),
+            accent.withValues(alpha: 0.14),
+            theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
           )
-        : theme.colorScheme.surfaceContainerHighest.withOpacity(0.35);
+        : theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.35);
 
     final borderSide = isCatalog
-        ? BorderSide(color: accent.withOpacity(0.5), width: 1.2)
+        ? BorderSide(color: accent.withValues(alpha: 0.5), width: 1.2)
         : BorderSide(
-            color: theme.colorScheme.outlineVariant.withOpacity(0.3),
+            color: theme.colorScheme.outlineVariant.withValues(alpha: 0.3),
           );
 
     final iconDecoration = isCatalog
         ? BoxDecoration(
-            color: accent.withOpacity(0.22),
+            color: accent.withValues(alpha: 0.22),
             borderRadius: AppRadius.smAll,
-            border: Border.all(color: accent.withOpacity(0.55)),
+            border: Border.all(color: accent.withValues(alpha: 0.55)),
           )
         : BoxDecoration(
-            color: accent.withOpacity(0.2),
+            color: accent.withValues(alpha: 0.2),
             borderRadius: AppRadius.smAll,
           );
 
@@ -135,8 +135,9 @@ class HomeGameCarouselCard extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTypography.caption(context).copyWith(
-                              color:
-                                  isCatalog ? accent.withOpacity(0.95) : null,
+                              color: isCatalog
+                                  ? accent.withValues(alpha: 0.95)
+                                  : null,
                               fontWeight:
                                   isCatalog ? FontWeight.w600 : FontWeight.w400,
                             ),
@@ -309,8 +310,8 @@ class _HomeGameCarouselStripState extends State<HomeGameCarouselStrip> {
                       begin: Alignment.centerLeft,
                       end: Alignment.centerRight,
                       colors: [
-                        fadeColor.withOpacity(0),
-                        fadeColor.withOpacity(0.92),
+                        fadeColor.withValues(alpha: 0),
+                        fadeColor.withValues(alpha: 0.92),
                       ],
                     ),
                   ),
