@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/observability/app_analytics_provider.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
@@ -140,7 +141,7 @@ class _GameHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Regras Básicas',
+                  context.l10n.learnBasicRules,
                   style: AppTypography.caption(context),
                   maxLines: 1,
                 ),
@@ -153,7 +154,7 @@ class _GameHeader extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '$sectionCount tópicos · leitura rápida',
+                  context.l10n.learnTopicsSummary(sectionCount),
                   style: AppTypography.caption(context),
                 ),
               ],
@@ -185,7 +186,7 @@ class _StartMatchFab extends ConsumerWidget {
         child: FilledButton.icon(
           onPressed: () => _startMatch(context, ref),
           icon: const Icon(Icons.play_arrow_rounded),
-          label: const Text('Começar partida'),
+          label: Text(context.l10n.learnStartMatch),
           style: FilledButton.styleFrom(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
             shape: const RoundedRectangleBorder(
