@@ -169,6 +169,12 @@ abstract class AppLocalizations {
   /// **'Jogar'**
   String get commonPlay;
 
+  /// No description provided for @commonClose.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar'**
+  String get commonClose;
+
   /// No description provided for @navHistory.
   ///
   /// In pt, this message translates to:
@@ -1590,6 +1596,54 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Retomar partida'**
   String get resumeMatch;
+
+  /// No description provided for @learnPromptQuestionLead.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você já sabe jogar'**
+  String get learnPromptQuestionLead;
+
+  /// No description provided for @learnPromptQuestionGame.
+  ///
+  /// In pt, this message translates to:
+  /// **'{gameName}?'**
+  String learnPromptQuestionGame(String gameName);
+
+  /// No description provided for @learnPromptDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Podemos mostrar as regras básicas antes da sua primeira partida.'**
+  String get learnPromptDescription;
+
+  /// No description provided for @learnPromptTeachMe.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não, me ensine!'**
+  String get learnPromptTeachMe;
+
+  /// No description provided for @learnPromptAlreadyKnow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sim, já sei jogar'**
+  String get learnPromptAlreadyKnow;
+
+  /// No description provided for @learnBasicRules.
+  ///
+  /// In pt, this message translates to:
+  /// **'Regras Básicas'**
+  String get learnBasicRules;
+
+  /// No description provided for @learnTopicsSummary.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 tópico · leitura rápida} other{{count} tópicos · leitura rápida}}'**
+  String learnTopicsSummary(int count);
+
+  /// No description provided for @learnStartMatch.
+  ///
+  /// In pt, this message translates to:
+  /// **'Começar partida'**
+  String get learnStartMatch;
 }
 
 class _AppLocalizationsDelegate

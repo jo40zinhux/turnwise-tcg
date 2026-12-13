@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/color_utils.dart';
@@ -142,7 +143,7 @@ class _SheetHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Regras Básicas',
+                  context.l10n.learnBasicRules,
                   style: AppTypography.cardTitle(context),
                 ),
                 Text(
@@ -155,7 +156,7 @@ class _SheetHeader extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.close_rounded),
             onPressed: () => Navigator.of(context).pop(),
-            tooltip: 'Fechar',
+            tooltip: context.l10n.commonClose,
           ),
         ],
       ),

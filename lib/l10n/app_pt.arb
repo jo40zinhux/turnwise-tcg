@@ -15,6 +15,7 @@
   "commonEmptyValue": "—",
   "commonLoadDataError": "Não foi possível carregar os dados.",
   "commonPlay": "Jogar",
+  "commonClose": "Fechar",
 
   "navHistory": "Histórico",
   "navAchievements": "Conquistas",
@@ -393,5 +394,20 @@
   "@resumeContinueGame": {
     "placeholders": { "gameName": { "type": "String" } }
   },
-  "resumeMatch": "Retomar partida"
+  "resumeMatch": "Retomar partida",
+
+  "learnPromptQuestionLead": "Você já sabe jogar",
+  "learnPromptQuestionGame": "{gameName}?",
+  "@learnPromptQuestionGame": {
+    "placeholders": { "gameName": { "type": "String" } }
+  },
+  "learnPromptDescription": "Podemos mostrar as regras básicas antes da sua primeira partida.",
+  "learnPromptTeachMe": "Não, me ensine!",
+  "learnPromptAlreadyKnow": "Sim, já sei jogar",
+  "learnBasicRules": "Regras Básicas",
+  "learnTopicsSummary": "{count, plural, =1{1 tópico · leitura rápida} other{{count} tópicos · leitura rápida}}",
+  "@learnTopicsSummary": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "learnStartMatch": "Começar partida"
 }

@@ -48,6 +48,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get commonPlay => 'Jogar';
 
   @override
+  String get commonClose => 'Fechar';
+
+  @override
   String get navHistory => 'Histórico';
 
   @override
@@ -930,4 +933,39 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get resumeMatch => 'Retomar partida';
+
+  @override
+  String get learnPromptQuestionLead => 'Você já sabe jogar';
+
+  @override
+  String learnPromptQuestionGame(String gameName) {
+    return '$gameName?';
+  }
+
+  @override
+  String get learnPromptDescription =>
+      'Podemos mostrar as regras básicas antes da sua primeira partida.';
+
+  @override
+  String get learnPromptTeachMe => 'Não, me ensine!';
+
+  @override
+  String get learnPromptAlreadyKnow => 'Sim, já sei jogar';
+
+  @override
+  String get learnBasicRules => 'Regras Básicas';
+
+  @override
+  String learnTopicsSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tópicos · leitura rápida',
+      one: '1 tópico · leitura rápida',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get learnStartMatch => 'Começar partida';
 }

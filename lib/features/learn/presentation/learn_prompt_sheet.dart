@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
@@ -34,6 +35,7 @@ class _LearningPromptSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final catalogAsync = ref.watch(gameCatalogProvider);
     final theme = Theme.of(context);
+    final l10n = context.l10n;
 
     final gameSummary =
         catalogAsync.valueOrNull?.where((g) => g.id == gameId).firstOrNull;
@@ -83,11 +85,11 @@ class _LearningPromptSheet extends ConsumerWidget {
               text: TextSpan(
                 children: [
                   TextSpan(
-                    text: 'Você já sabe jogar\n',
+                    text: '${l10n.learnPromptQuestionLead}\n',
                     style: AppTypography.bodyMuted(context),
                   ),
                   TextSpan(
-                    text: '$gameName?',
+                    text: l10n.learnPromptQuestionGame(gameName),
                     style: AppTypography.headline(context),
                   ),
                 ],
@@ -95,7 +97,7 @@ class _LearningPromptSheet extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'Podemos mostrar as regras básicas antes da sua primeira partida.',
+              l10n.learnPromptDescription,
               style: AppTypography.bodyMuted(context),
               textAlign: TextAlign.center,
             ),
@@ -106,7 +108,7 @@ class _LearningPromptSheet extends ConsumerWidget {
                 onPressed: () =>
                     Navigator.of(context).pop(LearningPromptResult.learnFirst),
                 icon: const Icon(Icons.school_outlined),
-                label: const Text('Não, me ensine!'),
+                label: Text(l10n.learnPromptTeachMe),
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
                   shape: const RoundedRectangleBorder(
@@ -130,7 +132,7 @@ class _LearningPromptSheet extends ConsumerWidget {
                     color: theme.colorScheme.outlineVariant.withOpacity(0.5),
                   ),
                 ),
-                child: const Text('Sim, já sei jogar'),
+                child: Text(l10n.learnPromptAlreadyKnow),
               ),
             ),
           ],
