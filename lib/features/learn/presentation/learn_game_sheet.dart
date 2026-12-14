@@ -37,7 +37,7 @@ class _LearnGameSheet extends ConsumerWidget {
     final theme = Theme.of(context);
 
     final gameSummary =
-        catalogAsync.valueOrNull?.where((g) => g.id == gameId).firstOrNull;
+        catalogAsync.value?.where((g) => g.id == gameId).firstOrNull;
     final accent = gameSummary != null
         ? colorFromHex(gameSummary.accent)
         : theme.colorScheme.primary;

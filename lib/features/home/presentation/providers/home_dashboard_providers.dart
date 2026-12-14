@@ -51,7 +51,7 @@ final resumeGameNameProvider = Provider<String?>((ref) {
   final session = ref.watch(activeMatchSessionProvider);
   if (session == null) return null;
 
-  final catalog = ref.watch(gameCatalogProvider).valueOrNull;
+  final catalog = ref.watch(gameCatalogProvider).value;
   if (catalog == null) return session.gameId;
 
   return catalog

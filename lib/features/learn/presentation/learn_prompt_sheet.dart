@@ -38,7 +38,7 @@ class _LearningPromptSheet extends ConsumerWidget {
     final l10n = context.l10n;
 
     final gameSummary =
-        catalogAsync.valueOrNull?.where((g) => g.id == gameId).firstOrNull;
+        catalogAsync.value?.where((g) => g.id == gameId).firstOrNull;
     final accent = gameSummary != null
         ? colorFromHex(gameSummary.accent)
         : theme.colorScheme.primary;

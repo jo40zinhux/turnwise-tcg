@@ -14,7 +14,9 @@ import 'google_sign_in_gateway.dart';
 class FirebaseAuthRepository implements AuthRepository {
   final FirebaseAuth _auth;
   final FirebaseFirestore _firestore;
-  final GoogleSignIn _googleSignIn;
+
+  /// Devolve o Google Sign-In já inicializado (veja [GoogleSignInGateway]).
+  final Future<GoogleSignIn> Function() _googleSignIn;
 
   /// Credencial de uma conta existente, guardada até o convidado decidir.
   AuthCredential? _pendingCredential;
@@ -22,10 +24,10 @@ class FirebaseAuthRepository implements AuthRepository {
   FirebaseAuthRepository({
     FirebaseAuth? auth,
     FirebaseFirestore? firestore,
-    GoogleSignIn? googleSignIn,
+    Future<GoogleSignIn> Function()? googleSignIn,
   })  : _auth = auth ?? FirebaseAuth.instance,
         _firestore = firestore ?? FirebaseFirestore.instance,
-        _googleSignIn = googleSignIn ?? GoogleSignInGateway.instance;
+        _googleSignIn = googleSignIn ?? GoogleSignInGateway.ready;
 
   @override
   Stream<AuthUser?> authStateChanges() {
@@ -60,14 +62,16 @@ class FirebaseAuthRepository implements AuthRepository {
   @override
   Future<AuthResult> signInWithGoogle() async {
     try {
-      final googleUser = await _googleSignIn.signIn();
-
-      if (googleUser == null) {
-        return const AuthResult.cancelled();
+      final googleSignIn = await _googleSignIn();
+      if (!googleSignIn.supportsAuthenticate()) {
+        debugPrint('Google Sign-In: authenticate() not supported here.');
+        return const AuthResult.failure(AuthFailure.google);
       }
 
-      final googleAuth = await googleUser.authentication;
-      final idToken = googleAuth.idToken;
+      final googleUser = await googleSignIn.authenticate();
+
+      // No google_sign_in 7 só vem o idToken; é o que o Firebase precisa.
+      final idToken = googleUser.authentication.idToken;
       if (idToken == null) {
         debugPrint(
           'Google Sign-In: idToken is null. '
@@ -76,14 +80,17 @@ class FirebaseAuthRepository implements AuthRepository {
         return const AuthResult.failure(AuthFailure.googleToken);
       }
 
-      final credential = GoogleAuthProvider.credential(
-        accessToken: googleAuth.accessToken,
-        idToken: idToken,
-      );
+      final credential = GoogleAuthProvider.credential(idToken: idToken);
 
       final userCredential = await _signInOrLink(credential);
       await _saveUserToFirestore(userCredential.user);
       return AuthResult.success(userId: userCredential.user?.uid);
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) {
+        return const AuthResult.cancelled();
+      }
+      debugPrint('Google Sign-In error: ${e.code} ${e.description}');
+      return const AuthResult.failure(AuthFailure.google);
     } on FirebaseAuthException catch (e) {
       debugPrint('Google FirebaseAuthException: ${e.code} ${e.message}');
       return _mapAuthError(e);
@@ -203,7 +210,13 @@ class FirebaseAuthRepository implements AuthRepository {
   @override
   Future<void> signOut() async {
     _pendingCredential = null;
-    await _googleSignIn.signOut();
+    try {
+      final googleSignIn = await _googleSignIn();
+      await googleSignIn.signOut();
+    } catch (e) {
+      // Sair do Google é best-effort: não pode impedir o signOut do Firebase.
+      debugPrint('Google Sign-In signOut skipped: $e');
+    }
     await _auth.signOut();
   }
 

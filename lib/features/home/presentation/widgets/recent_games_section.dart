@@ -31,7 +31,7 @@ class RecentGamesSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     if (games.isEmpty) return const SizedBox.shrink();
 
-    final catalog = ref.watch(gameCatalogProvider).valueOrNull ?? [];
+    final catalog = ref.watch(gameCatalogProvider).value ?? [];
     final catalogById = {for (final game in catalog) game.id: game};
     final hintNotifier = ref.read(homeCarouselScrollHintSeenProvider.notifier);
     final showSeeAll = games.length > _seeAllThreshold;

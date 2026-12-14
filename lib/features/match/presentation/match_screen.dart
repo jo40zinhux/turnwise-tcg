@@ -158,7 +158,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen> {
                   _confirmEndMatch(context);
                 case _MatchMenuAction.editSetup:
                   final rules =
-                      ref.read(gameRulesProvider(widget.gameId)).valueOrNull;
+                      ref.read(gameRulesProvider(widget.gameId)).value;
                   if (rules == null || !context.mounted) return;
                   final setup = await showMatchSetupSheet(
                     context,
@@ -235,7 +235,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen> {
         ? (session!.bo3PlayerWins + session.bo3OpponentWins)
         : null;
 
-    final rules = ref.read(gameRulesProvider(widget.gameId)).valueOrNull;
+    final rules = ref.read(gameRulesProvider(widget.gameId)).value;
     final gameName = rules?.name ?? widget.gameId;
     final matchState = ref.read(matchStateProvider(widget.gameId));
     final life = matchState.effectsState.life;

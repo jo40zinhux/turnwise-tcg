@@ -72,8 +72,7 @@ class HomeDashboardContent extends ConsumerWidget {
               if (showGuestLink) ...[
                 AppSpacing.gapLg,
                 GuestLinkBanner(
-                  matchCount:
-                      ref.watch(matchHistoryCountProvider).valueOrNull ?? 0,
+                  matchCount: ref.watch(matchHistoryCountProvider).value ?? 0,
                   onLink: () => GuestAccountActions.of(context).link(context),
                   onDismiss: () {
                     final userId = ref.read(currentUserIdProvider);

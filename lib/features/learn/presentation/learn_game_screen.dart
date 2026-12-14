@@ -30,7 +30,7 @@ class LearnGameScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     final gameSummary =
-        catalogAsync.valueOrNull?.where((g) => g.id == gameId).firstOrNull;
+        catalogAsync.value?.where((g) => g.id == gameId).firstOrNull;
     final accent = gameSummary != null
         ? colorFromHex(gameSummary.accent)
         : theme.colorScheme.primary;
@@ -48,7 +48,7 @@ class LearnGameScreen extends ConsumerWidget {
           ? _StartMatchFab(
               gameId: gameId,
               accent: accent,
-              contentVersion: contentAsync.valueOrNull?.version,
+              contentVersion: contentAsync.value?.version,
             )
           : null,
       body: SafeArea(

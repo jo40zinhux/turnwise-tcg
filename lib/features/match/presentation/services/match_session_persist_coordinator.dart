@@ -101,7 +101,9 @@ class MatchSessionPersistCoordinator {
 
       // Só troca se nada mudou durante a gravação; senão manteria dado velho.
       if (identical(_pending, snapshot)) _pending = session;
-      _ref.invalidate(activeMatchSessionProvider);
+      // No Riverpod 3, usar o Ref depois do dispose lança exceção; a gravação
+      // final do dispose() termina com o provider já descartado.
+      if (_ref.mounted) _ref.invalidate(activeMatchSessionProvider);
     } finally {
       _isFlushing = false;
       done.complete();
