@@ -1,28 +1,59 @@
 # Handoff — TurnWise TCG (atualizado em 13/12/2026)
 
-Leia este arquivo inteiro e o `CLAUDE.md` antes de começar. Ele resume o que já foi feito no Sprint 1, as decisões tomadas e o que vem a seguir, na ordem.
+Leia este arquivo inteiro e o `CLAUDE.md` antes de começar. Ele resume o que já foi feito, as decisões tomadas e o que vem a seguir, na ordem.
+
+**A partir daqui o trabalho segue no Mac** (até agora era no Windows). Comece pela seção "Primeira sessão no Mac".
 
 Material de apoio (para humanos): Doc "TurnWise TCG — Revisão de Produto, Roadmap e Plano de Publicação" e Whiteboard "TurnWise — Bloqueios, Preocupações e Próximos Passos".
 
-## Estado atual da `main` (13/12, commit `92fa182`)
+## Primeira sessão no Mac
 
-O último código é o de `d5cb9aa` (PR #8). O PR #9 (`92fa182`) só mudou este handoff.
+1. **Mergear o PR #14** (upgrades de pacotes), se ainda estiver aberto, e atualizar a `main` local (`git pull`).
+2. **Ambiente:**
+   - Flutter global **3.50.3** (Dart 3.14.3), **sem FVM**. Confira com `flutter --version` e `flutter doctor -v`.
+   - **JDK 21** para o Android. No Windows, o Flutter usava o JDK 17 e o `flutter build apk --release` quebrava no `lintVitalAnalyzeRelease` (`NoSuchMethodError: List.removeLast`, que é API do Java 21). Se o `flutter doctor -v` mostrar outro JDK, aponte com `flutter config --jdk-dir <caminho do JDK 21>`.
+   - Xcode e CocoaPods atualizados.
+   - `gh` autenticado (`gh auth status`).
+3. **Dependências e iOS:**
+   - `flutter pub get`.
+   - `cd ios && pod install --repo-update`. O `Podfile.lock` está **desatualizado** depois dos upgrades de Firebase e `sign_in_with_apple` do PR #14.
+   - Commitar o `ios/Podfile.lock` atualizado.
+4. **Arquivos locais que não estão no Git** (copiar com segurança, nunca por chat):
+   - `android/key.properties` e o keystore de upload, para o build de release Android.
+   - `ios/Runner/GoogleService-Info.plist` e `android/app/google-services.json` já estão versionados.
+5. **Validar o que ficou pendente no Windows:**
+   - `flutter build ios` (e rodar no iPhone);
+   - `flutter build apk --release` assinado (fecha a validação do item 7, PR #11);
+   - o smoke test no aparelho (veja "Próximos passos").
+
+## Estado atual
+
+`main` em `1801296` (PR #13). O **PR #14 está aberto** com os upgrades de pacotes. Os números abaixo valem para a `main` com o PR #14.
 
 - **Flutter 3.50.3** (Dart 3.14.3), instalação global, **sem FVM**.
-- **Android:** Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20, `minSdk` 24, `targetSdk`/`compileSdk` 36.
-- **`flutter analyze`:** 0 erros e 0 warnings, com 226 infos:
+- **Android:** Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20 com **Kotlin embutido do AGP** (`android.builtInKotlin=true`), `minSdk` 24, `targetSdk`/`compileSdk` 36. iOS: deployment target 15.0.
+- **Pacotes principais:**
+
+  | Pacote | Versão |
+  |---|---|
+  | `flutter_riverpod` | 3.5.0 |
+  | `go_router` | 18.2.0 |
+  | `google_sign_in` | 7.2.0 |
+  | `firebase_core` / `firebase_auth` / `cloud_firestore` | 5.2.0 / 7.1.0 / 7.2.0 |
+  | `firebase_analytics` / `firebase_crashlytics` | 13.1.0 / 6.1.0 |
+  | `sign_in_with_apple` | 8.2.0 |
+  | Firebase BoM (Android) | 35.2.0 |
+
+- **`flutter analyze`:** 0 erros e 0 warnings, com **151 infos**:
   - 116 de `package:flutter/material.dart` obsoleto (o Flutter recomenda `material_ui`);
-  - 74 de `withOpacity` (trocar por `withValues`);
-  - 1 de `onPopInvoked`;
-  - 2 outros `deprecated_member_use`;
+  - 1 de `GlobalMaterialLocalizations` no código gerado de l10n e 1 de `axisAlignment` em `learning_section_card.dart` (os dois saem junto com o `material_ui`);
   - 33 de `prefer_const`.
-- **`flutter test`:** 445 testes passando.
+- **`flutter test`:** **448 testes** passando.
 - **CI** (`.github/workflows/flutter-ci.yml`): roda em cada PR e em todo push na `main`.
   - Passos: `dart format --set-exit-if-changed lib test` → `flutter analyze --no-fatal-infos` → `flutter test`.
-  - O CI passou em todos os merges.
-  - **Não roda** quando o PR só muda `**.md`, `apps/**` ou `web-page/**` (`paths-ignore`). Por isso o PR #9 não tem execução de CI.
-- **Textos:** pt-BR via ARB (`lib/l10n/app_pt.arb`; código gerado e versionado em `lib/l10n/generated/`).
-- **PRs #1 a #9:** todos mergeados. Nenhum PR aberto.
+  - **Não faz build** Android nem iOS.
+  - **Não roda** quando o PR só muda `**.md`, `apps/**` ou `web-page/**` (`paths-ignore`).
+- **Textos:** pt-BR via ARB (`lib/l10n/app_pt.arb`; código gerado e versionado em `lib/l10n/generated/`). Nenhum texto fixo no código.
 
 ## Decisões já tomadas
 
@@ -38,6 +69,7 @@ O último código é o de `d5cb9aa` (PR #8). O PR #9 (`92fa182`) só mudou este 
 - **Convidado que vincula uma conta que já existe:** o app **pergunta antes** se deve levar as partidas.
 - **Convidado que sai:** o app apaga os **dados locais e o usuário anônimo** no Firebase.
 - **Convite para vincular conta:** banner na Home depois da 1ª partida (dispensável, uma vez por convidado) e seção fixa em Configurações. Desenho definido com a skill `impeccable`.
+- **Upgrades que quebram API foram juntos num PR só (#14)**, porque foram validados em conjunto.
 
 ## Sprint 1 — o que foi feito
 
@@ -51,40 +83,36 @@ O último código é o de `d5cb9aa` (PR #8). O PR #9 (`92fa182`) só mudou este 
 | 2 | Timer por relógio de parede | #6 | `bankedSeconds` + `runningSince`; corrigida perda de dados no `MatchSessionPersistCoordinator` |
 | 3 | Dados por usuário no Hive | #7 | Caixas `match_history_<hash>` e `achievements_<hash>`; `currentUserIdProvider` |
 | 4 e 5 | Convidado: vincular, conta existente e sair | #8 | Banner, sheet de provedores, diálogos, junção de dados, exclusão do anônimo |
-
-**Atenção — o que já foi feito do item 8 (upgrade):** Flutter, toolchain e `targetSdk 36`. Ainda falta a parte que quebra API (veja abaixo).
+| — | Handoff | #9, #10 | Estado do Sprint 1 e correções |
+| 7 | Assinatura de release | #11 | Sem `key.properties`, o build de release falha em `validateReleaseSigning` (antes assinava com a chave debug). Debug e profile não mudam |
+| — | Learn no ARB | #12 | 9 chaves (`learn*`, `commonClose`), plural ICU em "N tópicos" |
+| 8 | `withOpacity` → `withValues`, `onPopInvoked` → `onPopInvokedWithResult` | #13 | 74 + 1 ocorrências; analyze 226 → 151 infos |
+| 8 | Upgrades de pacotes | **#14 (aberto)** | `google_sign_in` 7, Riverpod 3, `go_router` 18, Kotlin embutido + Firebase 5/7/13/6 e `sign_in_with_apple` 8 |
 
 ## Próximos passos (em ordem; um PR por item)
 
 ### Fechar o Sprint 1
 
-1. **Assinatura de release (item 7).**
-   - Hoje `android/app/build.gradle` (linhas ~71–73) usa a assinatura **debug** quando `key.properties` não existe.
-   - A tarefa: fazer o build de **release** falhar com uma mensagem clara nesse caso. O build debug não muda.
-   - **Não ler o keystore nem o `key.properties`** (estão bloqueados em `.claude/settings.json`).
-2. **Learn no ARB.** Há 8 textos escritos direto no código, já em pt-BR. A feature chegou depois da migração para o ARB.
-   - `lib/features/learn/presentation/learn_prompt_sheet.dart`: "Você já sabe jogar" + "$gameName?" (um `RichText`; virar uma chave com placeholder), "Podemos mostrar as regras básicas antes da sua primeira partida.", "Não, me ensine!" e "Sim, já sei jogar".
-   - `lib/features/learn/presentation/learn_game_screen.dart`: "Regras Básicas", "$sectionCount tópicos · leitura rápida" (usar **plural ICU**) e "Começar partida".
-3. **Upgrades que quebram API (resto do item 8).** Um PR por pacote, rodando analyze e test a cada passo:
-   1. `withOpacity` → `withValues` (74 ocorrências) e `onPopInvoked` → `onPopInvokedWithResult` (1 ocorrência).
-   2. `google_sign_in` 6.2 → 7. A API de login muda; veja `lib/features/auth/data/google_sign_in_gateway.dart` e `signInWithGoogle`.
-   3. `flutter_riverpod` 2.6 → 3. Revisar os `StateNotifier`/`StateNotifierProvider` usados no app.
-   4. `go_router` 15 → 18.
-   5. **Built-in Kotlin.**
-      - Hoje há um contorno: `android.builtInKotlin=false` e `android.newDsl=false` em `android/gradle.properties`.
-      - Migrar seguindo o guia do Flutter e atualizar os plugins que ainda aplicam o plugin Kotlin: `firebase_*` e `sign_in_with_apple`.
-   6. **`material.dart` → `material_ui`** (116 infos).
-   7. Quando os infos zerarem, **remover `--no-fatal-infos`** do CI.
-4. **Smoke test num aparelho de verdade.** Os itens 1 a 5 só foram validados com testes automatizados:
-   - login Google/Apple;
-   - partida com a tela bloqueada (timer e wakelock);
-   - troca de conta;
-   - convidado vinculando uma conta nova e uma já existente;
-   - convidado saindo.
+1. **Setup do Mac** (seção acima), incluindo o `pod install` e o build iOS.
+2. **Smoke test num aparelho de verdade** (Android e iPhone). Tudo até aqui só foi validado com testes automatizados e build debug Android:
+   - **Google** no Android (agora via Credential Manager): login novo, cancelar o seletor e sair.
+   - **Apple** no iPhone: primeiro login (pede nome e e-mail), segundo login, cancelamento. No Android também, se for usado.
+   - **Convidado:** vincular uma conta nova e uma já existente, e sair. O banner deve sumir e a navegação não deve reiniciar.
+   - **Troca de conta:** o histórico e as conquistas da conta certa devem aparecer.
+   - **Partida com a tela bloqueada e em segundo plano:** timer correto, wakelock e banner de retomar.
+   - **Modo avião:** o erro aparece uma vez só, sem piscar, e "Tentar novamente" funciona.
+   - **Navegação:** cold start (login, onboarding ou home), Learn e voltar, resumo da partida e voltar para a Home.
+   - **Visual:** bordas e fundos translúcidos iguais a antes do `withValues`.
+   - **Firebase:** crash de teste no Crashlytics, eventos no DebugView do Analytics, leitura e escrita no Firestore.
+3. **Build de release Android assinado**, com o JDK 21. Fecha a validação do item 7.
+4. **`material.dart` → `material_ui`** (116 infos), incluindo o `axisAlignment` em `learning_section_card.dart` (trocar por `alignment` muda a semântica: conferir) e o `GlobalMaterialLocalizations`.
+5. **Zerar os 33 `prefer_const`** e então **remover `--no-fatal-infos`** do CI.
+6. **Considerar build no CI** (pelo menos `flutter build apk --debug`): hoje uma quebra de Gradle ou de plugin nativo passa pelo CI.
 
 ### Sprint 2 — conformidade com as lojas
 
 - **Excluir conta dentro do app:** Auth + `users/{uid}` com subcoleções + revogar o token da Apple. Também uma página web de exclusão.
+  - Para revogar o token da Apple, o app precisa guardar o `authorizationCode` do Sign in with Apple. Hoje o `_signInWithAppleNative` descarta esse valor.
 - **Política de privacidade e termos**, com link no app.
 - `ios/Runner/PrivacyInfo.xcprivacy`.
 - **Aviso de que o app não é afiliado aos TCGs.**
@@ -93,7 +121,6 @@ O último código é o de `d5cb9aa` (PR #8). O PR #9 (`92fa182`) só mudou este 
   - iOS: `CFBundleDisplayName` em `ios/Runner/Info.plist` (é ele que mostra "TW TCG"; o `CFBundleName` hoje é `turnwise_tcg`).
 - **E-mail de suporte próprio.**
 - **Tela Sobre:** versão, licenças e links legais.
-- **Removido da lista:** o "toggle Sons (em breve)". O som agora existe (`audioplayers`, vindo da `main`), e a descrição já foi atualizada.
 
 ### Sprint 3 e depois
 
@@ -106,8 +133,17 @@ O último código é o de `d5cb9aa` (PR #8). O PR #9 (`92fa182`) só mudou este 
 
 - **Roteador × auth.** O `routerProvider` (`lib/core/router/app_router.dart`) recria o `GoRouter` sempre que `authStateProvider` muda.
   - Para a interface do convidado, use `authUserProvider`/`isGuestProvider` (stream `userChanges`), que percebem o vínculo sem recriar o roteador.
-  - `AuthUser` tem `==` por `uid` + `isAnonymous`.
+  - `AuthUser` tem `==` por `uid` + `isAnonymous`. No Riverpod 3 todos os providers filtram por `==`, então emissões repetidas do mesmo usuário não recriam o roteador.
 - **Ações que trocam de conta** (`GuestAccountActions`) usam o `ProviderContainer` do app, porque a tela que começou a ação é descartada no meio dela.
+- **Riverpod 3.**
+  - `StateNotifier`, `StateNotifierProvider` e `StateProvider` vêm de `package:flutter_riverpod/legacy.dart`. Código novo deve usar `Notifier`/`AsyncNotifier`.
+  - Use `.value` (o antigo `valueOrNull`): devolve o valor anterior ou `null` em loading e erro, sem lançar exceção.
+  - O **retry automático está desligado** no `ProviderScope` de `lib/main.dart`, para manter o erro fixo com "Tentar novamente". Não remover sem rever a UX de erro.
+  - Usar um `Ref` depois do dispose lança exceção. Cheque `ref.mounted` em código que roda depois de um `await` ou no `dispose` (exemplo: `MatchSessionPersistCoordinator`).
+  - Em testes, `Override` vem de `package:flutter_riverpod/misc.dart`.
+- **Google Sign-In 7.** Sempre obtenha a instância com `await GoogleSignInGateway.ready()`: o `initialize` tem que rodar uma única vez antes de qualquer chamada, inclusive `signOut`. O cancelamento chega como `GoogleSignInException` com `code == canceled`. Só o `idToken` vai para o Firebase.
+- **Kotlin embutido.** Mantenha `android.builtInKotlin=true` explícito em `android/gradle.properties`: se a linha sumir, o Flutter recoloca `false`. Não reaplique o plugin `kotlin-android` no app.
+- **Assinatura de release.** Sem `android/key.properties`, o build de release falha de propósito em `validateReleaseSigning`. Nunca leia o `key.properties` nem o keystore.
 - **Hive por usuário.**
   - Os datasources são criados com `HiveMatchHistoryDataSource.forUser(uid)` e `HiveAchievementsDataSource.forUser(uid)`.
   - O nome da caixa usa um hash do `uid` (`lib/core/storage/user_scoped_box_name.dart`), porque o Hive deixa nomes em minúsculas.
@@ -130,13 +166,15 @@ O último código é o de `d5cb9aa` (PR #8). O PR #9 (`92fa182`) só mudou este 
 - **Antes de codar cada item:** mostre o plano e os arquivos que vão mudar.
 - **Ao terminar cada item:**
   - rode `dart format lib test`, `flutter analyze --no-fatal-infos` e `flutter test`, e mostre o resultado real;
+  - quando mexer em Gradle, plugins nativos ou dependências, rode também `flutter build apk --debug` e `flutter build ios --no-codesign`;
   - diga como testar no aparelho.
 - **Commit, push e PR só com pedido explícito.**
 - Nunca usar `--no-verify`, `push --force` ou `reset --hard`.
-- **GitHub:** repositório `jo40zinhux/turnwise-tcg`. O `gh` está instalado em `C:\Program Files\GitHub CLI\gh.exe`.
-- **PRs empilhados:** prefira um PR por item, **a partir da `main`**.
-  - No Sprint 1, PRs empilhados foram mergeados cada um na branch de baixo e não chegaram à `main`.
-  - Foi preciso juntar tudo depois, num único PR.
-- **Limpeza pendente:** 9 branches remotas já mergeadas ainda existem no GitHub e podem ser apagadas:
-  - `chore/claude-config`, `chore/flutter-upgrade`, `ci/github-actions`, `docs/handoff-sprint1`;
-  - `feat/guest-account-link`, `feat/hive-per-user`, `feat/match-wakelock`, `feat/pt-br-arb`, `fix/timer-wall-clock`.
+- **GitHub:** repositório `jo40zinhux/turnwise-tcg`, via `gh`.
+- **PRs:** um PR por item, **a partir da `main`**. Evite PRs empilhados: no Sprint 1, eles foram mergeados cada um na branch de baixo e não chegaram à `main`.
+- **Limpeza pendente:** branches remotas já mergeadas que podem ser apagadas:
+  - `chore/claude-config`, `chore/flutter-upgrade`, `ci/github-actions`;
+  - `docs/handoff-fixes`, `docs/handoff-sprint1`;
+  - `feat/guest-account-link`, `feat/hive-per-user`, `feat/learn-arb`, `feat/match-wakelock`, `feat/pt-br-arb`;
+  - `fix/release-signing`, `fix/timer-wall-clock`, `refactor/color-with-values`;
+  - depois dos merges: `chore/package-upgrades` e `docs/handoff-mac`.
