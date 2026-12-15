@@ -37,15 +37,21 @@ fi
 
 echo "Building signed release APK..."
 flutter pub get
+# Escreve versionName/versionCode do pubspec em android/local.properties,
+# que o Gradle lê; sem isto o APK sai com a versão do último `flutter build`.
+flutter build apk --release --config-only
+
+# Remove APKs de builds anteriores para nunca reportar um artefacto antigo.
+rm -f "$APK_FLUTTER" "$APK_GRADLE"
 
 # Gradle directo: mais estável no macOS que `flutter build apk --release`.
 (cd "${ROOT}/android" && ./gradlew assembleRelease --no-daemon --max-workers=1)
 
 APK=""
-if [[ -f "$APK_FLUTTER" ]]; then
-  APK="$APK_FLUTTER"
-elif [[ -f "$APK_GRADLE" ]]; then
+if [[ -f "$APK_GRADLE" ]]; then
   APK="$APK_GRADLE"
+elif [[ -f "$APK_FLUTTER" ]]; then
+  APK="$APK_FLUTTER"
 fi
 
 if [[ -n "$APK" ]]; then
