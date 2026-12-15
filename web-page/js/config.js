@@ -7,6 +7,6 @@
  */
 window.TURNWISE_DOWNLOADS = {
   testflightUrl: 'https://testflight.apple.com/join/ngsN7ZyP',
-  androidApkUrl: 'https://drive.google.com/file/d/1b65IGZsQAAYuVqDX2mj4ky8oEnI4Rcs-/view?usp=sharing',
+  androidApkUrl: 'https://drive.google.com/file/d/1PHuImtSh8rmwP-uTx0vdBInc-JPXYbyX/view?usp=sharing',
   supportEmail: 'jcostan2504@gmail.com',
 };
