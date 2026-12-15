@@ -109,7 +109,7 @@
     "metadata": {
         "themeColor": "redAccent",
         "iconCode": "bloodtype",
-        "firstTurnHint": "Quem joga primeiro actua primeiro na Action Phase. Recebes 1 Action Point por turno (Go Again concede mais).",
+        "firstTurnHint": "Quem joga primeiro age primeiro na Action Phase. Você recebe 1 Action Point por turno (Go Again concede mais).",
         "board": {
             "slotLabels": ["Herói", "Equipamento"],
             "emptyHint": "Slots para referência. FAB usa Action Points, não estados no tabuleiro.",
